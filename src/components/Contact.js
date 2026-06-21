@@ -10,7 +10,7 @@ const Contact = () => {
         <>
             <div className="contact">
                 <div className="flavor">
-                    <p>{/* TODO: add a short, personal blurb here. */}Have a question, an opportunity, or just want to say hi? You're in the right place.</p>
+                    <p>{/* TODO: add a short, personal blurb here. */}Have a question, an opportunity, or just want to say hi?</p>
                     <h2>get in touch &#10230;</h2>
                 </div>
                 <div className="info">

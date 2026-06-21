@@ -1,6 +1,8 @@
 import "../styles.css";
 
-const Card = ({ link, linkText, title, imageUrl, imageAlt, description, tools }) => {
+import ImageCarousel from "./ImageCarousel";
+
+const Card = ({ link, linkText, title, imageUrl, imageAlt, images, video, description, tools }) => {
     return (
         <div className="card">
             <h2>
@@ -15,7 +17,20 @@ const Card = ({ link, linkText, title, imageUrl, imageAlt, description, tools })
                     {linkText}
                 </a>
             </h2>
-                <img src={imageUrl} alt={imageAlt} />
+            {video
+                ? (
+                    <div className="card-video">
+                        <iframe
+                            src={video}
+                            title={title}
+                            allow="autoplay; fullscreen"
+                            allowFullScreen
+                        />
+                    </div>
+                )
+                : images && images.length > 1
+                    ? <ImageCarousel images={images} />
+                    : <img src={imageUrl} alt={imageAlt} />}
             <p>{description}</p>
             <p>{tools}</p>
         </div>

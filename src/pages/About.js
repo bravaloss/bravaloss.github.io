@@ -14,7 +14,7 @@ const About = () => {
                     <h2>Hi, I'm Benjamin!</h2>
                     <br></br>
                     {/* TODO: update your year/major and the details below. */}
-                    <p>I'm a recent graduate <a href="https://www.ucla.edu/" target="_blank" rel="noopener noreferrer">UCLA</a> of UCLA studying Computer Science.</p>
+                    <p>I'm a recent <a href="https://www.ucla.edu/" target="_blank" rel="noopener noreferrer">UCLA</a> 2026  graduate studying Computer Science.</p>
                     <ul>
                         {/* <li>I serve as [role] for <a href="#" target="_blank" rel="noopener noreferrer">Organization Name</a>, where I [what you do].</li> */}
                         {/* <li>Additionally, I am a [role] for <a href="#" target="_blank" rel="noopener noreferrer">Organization Name</a>, where I [what you do].</li> */}
@@ -28,7 +28,7 @@ const About = () => {
                         <li>I was involved with <a href="#" target="_blank" rel="noopener noreferrer">Activity / Lab</a>, where I [what you did].</li>
                     </ul>
                     <br></br>
-                    <p>{/* TODO: list your hobbies and interests. */}Outside of computer science, you can find me playing tennis, trying out foods from all over, and walking my dogs!</p>
+                    <p>{/* TODO: list your hobbies and interests. */}Outside of computer science, you can find me working on my one-handed backhand, trying out different foods, and walking my dogs!</p>
                 </div>
                 
             </div>

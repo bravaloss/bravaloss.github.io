@@ -2,10 +2,15 @@ import "../styles.css";
 
 import Card from "./Card.js";
 
-import wordle from '../assets/wordle.png';
+import wordleGui from '../assets/gui.png';
+import wordleLogo from '../assets/wordle.png';
 import rabbitHole from '../assets/rabbit_hole.png';
-import cabinet from '../assets/188.png';
+import rabbitPoster from '../assets/poster.png';
+import architecture from '../assets/architecture.png';
 import raftWars from '../assets/174a.png';
+import raftWarsFly from '../assets/fly.png';
+import raftWarsTitle from '../assets/title.png';
+import raftWarsPhysics from '../assets/physics.png';
 
 const CardList = () => {
     const projects = [
@@ -13,8 +18,11 @@ const CardList = () => {
             link: "https://github.com/bravaloss/Wordle-Calculator",
             linkText: "GitHub",
             title: "Wordle Solver",
-            imageUrl: wordle,
-            imageAlt: "Screenshot of the Wordle Solver GUI.",
+            images: [
+                { src: wordleLogo, alt: "Wordle Solver logo." },
+                { src: wordleGui, alt: "Screenshot of the Wordle Solver GUI." },
+                
+            ],
             description: (
                 <>
                 A Python solver that reads your Wordle board on-screen in real time and
@@ -30,8 +38,10 @@ const CardList = () => {
             link: "https://github.com/bravaloss/excalidraw",
             linkText: "GitHub",
             title: "Rabbit Hole",
-            imageUrl: rabbitHole,
-            imageAlt: "Screenshot of Rabbit Hole.",
+            images: [
+                { src: rabbitHole, alt: "Screenshot of Rabbit Hole." },
+                { src: rabbitPoster, alt: "Rabbit Hole project poster." },
+            ],
             description: (
                 <>
                 An artist search assistant that keeps inspiration, research, and ideation on a
@@ -49,8 +59,10 @@ const CardList = () => {
             link: "https://github.com/bravaloss/cabinet_door_project",
             linkText: "GitHub",
             title: "Cabinet Door Manipulation",
-            imageUrl: cabinet,
-            imageAlt: "Screenshot of the Cabinet Door Manipulation project.",
+            images: [
+                { src: architecture, alt: "System architecture diagram for the Cabinet Door Manipulation project." },
+                { video: "https://drive.google.com/file/d/1vLa0e5QCIHDddob7dASooVDvOoPPGxYI/preview", alt: "Demo video of the mobile manipulator opening a cabinet door." },
+            ],
             description: (
                 <>
                 An autonomous control policy for a mobile manipulator performing the OpenCabinet
@@ -69,8 +81,12 @@ const CardList = () => {
             link: "https://github.com/bravaloss/CS-174A-Raft-Wars",
             linkText: "GitHub",
             title: "Raft Wars",
-            imageUrl: raftWars,
-            imageAlt: "Screenshot of Raft Wars.",
+            images: [
+                { src: raftWarsTitle, alt: "Screenshot of Raft Wars title screen." },
+                { src: raftWars, alt: "Screenshot of Raft Wars level." },
+                { src: raftWarsFly, alt: "Screenshot of enemy falling off pirate ship after being hit with cannonball" },
+                { src: raftWarsPhysics, alt: "Hand-drawn diagram of the projectile-motion math used for enemy aiming" },
+            ],
             description: (
                 <>
                 A 3D artillery game built for UCLA's CS 174A graphics course, where two brothers
@@ -88,7 +104,7 @@ const CardList = () => {
     return (
         <div className="card-list">
             {projects.map((item, index) => (
-                <Card key={index} link={item.link} linkText={item.linkText} title={item.title} imageUrl={item.imageUrl} imageAlt={item.imageAlt} description={item.description} tools={item.tools}/>
+                <Card key={index} link={item.link} linkText={item.linkText} title={item.title} imageUrl={item.imageUrl} imageAlt={item.imageAlt} images={item.images} video={item.video} description={item.description} tools={item.tools}/>
             )) }
         </div>
     );
