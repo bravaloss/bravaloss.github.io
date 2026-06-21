@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.0248aff9.css",
-    "main.js": "/static/js/main.fb3cd4b4.js",
+    "main.js": "/static/js/main.3cba8acf.js",
     "static/media/poster.png": "/static/media/poster.01eb72c7983c255417c9.png",
     "static/media/fly.png": "/static/media/fly.05de6c7db218584dab33.png",
     "static/media/title.png": "/static/media/title.76b169b85fc53dcc9a54.png",
@@ -11,16 +11,16 @@
     "static/media/gui.png": "/static/media/gui.709cc1c0aa6e62a2f1d4.png",
     "static/media/architecture.png": "/static/media/architecture.57d1105a9a4885f963f6.png",
     "static/media/sloth-modified.png": "/static/media/sloth-modified.262e137cdf4f985e524e.png",
-    "static/media/Benjamin_Avalos_Resume.pdf": "/static/media/Benjamin_Avalos_Resume.44a5580160457ed0a002.pdf",
+    "static/media/Benjamin_Avalos_Resume.pdf": "/static/media/Benjamin_Avalos_Resume.75049a17863f16e994b0.pdf",
     "static/media/rabbit_hole.png": "/static/media/rabbit_hole.3d10115ca8af0d31f7a9.png",
     "static/media/email.png": "/static/media/email.ac53f9a0f6f8afb24968.png",
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "index.html": "/index.html",
     "main.0248aff9.css.map": "/static/css/main.0248aff9.css.map",
-    "main.fb3cd4b4.js.map": "/static/js/main.fb3cd4b4.js.map"
+    "main.3cba8acf.js.map": "/static/js/main.3cba8acf.js.map"
   },
   "entrypoints": [
     "static/css/main.0248aff9.css",
-    "static/js/main.fb3cd4b4.js"
+    "static/js/main.3cba8acf.js"
   ]
 }
