@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom';
 import NavBar from '../components/NavBar';
 import Contact from '../components/Contact';
 
+import msft from '../assets/msft.png';
+
 const Home = () => {
     return (
         <>
@@ -27,6 +29,7 @@ const Home = () => {
                     <br></br>
                     <p className="fadein frame2">While you're here, feel free to check out what I've been up to, from <Link to='/work'>professional projects</Link> to <Link to='/about'>personal passions</Link>.</p>
                 </div>
+                <img className="fadein" src={msft} alt="Benjamin Avalos."></img>
             </div>
         </div>
         <Contact />
