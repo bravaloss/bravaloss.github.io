@@ -1,0 +1,37 @@
+import React from "react";
+import "../styles.css"
+
+import { Link } from 'react-router-dom';
+import NavBar from '../components/NavBar';
+import Contact from '../components/Contact';
+
+const Home = () => {
+    return (
+        <>
+        <NavBar />
+        <div className="content">
+            <div className="home-page">
+                <div className="intro-text">
+                    <h1 className="typed">Hi, I'm Benjamin!</h1>
+                    <h2 className="fadein frame2">Welcome to my personal site.</h2>
+                    <br></br>
+                    <p className="fadein frame2">{/* TODO: update your year/major. */}Right now, I'm a student at <a href="https://www.ucla.edu/" target="_blank" rel="noopener noreferrer">UCLA</a> studying Computer Science.</p>
+                    <br></br>
+                    <p className="fadein frame2">I'm also a</p>
+                    <ul className="fadein frame2">
+                        {/* TODO: replace these with your own roles/experiences. */}
+                        <li>previous intern at <a href="#" target="_blank" rel="noopener noreferrer">Microsoft & Cyborg Mobile</a></li>
+                        <li>member of <a href="https://www.ieeebruins.com/" target="_blank" rel="noopener noreferrer">UCLA IEEE and Bruin Club Tennis</a></li>
+                        <li>and a video game & food enthusiast!</li>
+                    </ul>
+                    <br></br>
+                    <p className="fadein frame2">While you're here, feel free to check out what I've been up to, from <Link to='/work'>professional projects</Link> to <Link to='/about'>personal passions</Link>.</p>
+                </div>
+            </div>
+        </div>
+        <Contact />
+        </>
+    )
+}
+
+export default Home;
