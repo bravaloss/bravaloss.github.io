@@ -1,11 +1,12 @@
 {
   "files": {
     "main.css": "/static/css/main.0248aff9.css",
-    "main.js": "/static/js/main.ec23e49f.js",
+    "main.js": "/static/js/main.8ddef64b.js",
     "static/media/poster.png": "/static/media/poster.01eb72c7983c255417c9.png",
     "static/media/fly.png": "/static/media/fly.05de6c7db218584dab33.png",
     "static/media/title.png": "/static/media/title.76b169b85fc53dcc9a54.png",
     "static/media/174a.png": "/static/media/174a.ff89858f359d6593413f.png",
+    "static/media/msft.png": "/static/media/msft.1f41af66fa0f4f7215e8.png",
     "static/media/physics.png": "/static/media/physics.1eea7e192d0d75003f15.png",
     "static/media/architecture.png": "/static/media/architecture.57d1105a9a4885f963f6.png",
     "static/media/sloth-modified.png": "/static/media/sloth-modified.262e137cdf4f985e524e.png",
@@ -16,10 +17,10 @@
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "index.html": "/index.html",
     "main.0248aff9.css.map": "/static/css/main.0248aff9.css.map",
-    "main.ec23e49f.js.map": "/static/js/main.ec23e49f.js.map"
+    "main.8ddef64b.js.map": "/static/js/main.8ddef64b.js.map"
   },
   "entrypoints": [
     "static/css/main.0248aff9.css",
-    "static/js/main.ec23e49f.js"
+    "static/js/main.8ddef64b.js"
   ]
 }
