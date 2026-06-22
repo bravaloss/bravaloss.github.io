@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.a1b14a5f.css",
-    "main.js": "/static/js/main.bec1fee7.js",
+    "main.css": "/static/css/main.0702cb7b.css",
+    "main.js": "/static/js/main.bc899af7.js",
     "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/colmap_demo.gif": "/static/media/colmap_demo.149654b8b21fa20bfdd5.gif",
     "static/media/poster.png": "/static/media/poster.01eb72c7983c255417c9.png",
@@ -16,6 +16,7 @@
     "static/media/gui2.png": "/static/media/gui2.11dfe8232dd89d1482b0.png",
     "static/media/raftwars_recording.webp": "/static/media/raftwars_recording.aa31f7a5fb865ee05abe.webp",
     "static/media/barista.png": "/static/media/barista.98be14e0f30ea467d671.png",
+    "static/media/barista_dark.png": "/static/media/barista_dark.cad0f36815f23b2a3d42.png",
     "static/media/architecture.png": "/static/media/architecture.57d1105a9a4885f963f6.png",
     "static/media/Benjamin_Avalos_Resume.pdf": "/static/media/Benjamin_Avalos_Resume.75049a17863f16e994b0.pdf",
     "static/media/siggy.png": "/static/media/siggy.f05f077e031c09b27594.png",
@@ -23,11 +24,11 @@
     "static/media/email.png": "/static/media/email.ac53f9a0f6f8afb24968.png",
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "index.html": "/index.html",
-    "main.a1b14a5f.css.map": "/static/css/main.a1b14a5f.css.map",
-    "main.bec1fee7.js.map": "/static/js/main.bec1fee7.js.map"
+    "main.0702cb7b.css.map": "/static/css/main.0702cb7b.css.map",
+    "main.bc899af7.js.map": "/static/js/main.bc899af7.js.map"
   },
   "entrypoints": [
-    "static/css/main.a1b14a5f.css",
-    "static/js/main.bec1fee7.js"
+    "static/css/main.0702cb7b.css",
+    "static/js/main.bc899af7.js"
   ]
 }
