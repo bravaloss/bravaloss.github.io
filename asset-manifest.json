@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.0248aff9.css",
-    "main.js": "/static/js/main.bcb2540c.js",
+    "main.js": "/static/js/main.2e84e18e.js",
     "static/media/poster.png": "/static/media/poster.01eb72c7983c255417c9.png",
     "static/media/fly.png": "/static/media/fly.05de6c7db218584dab33.png",
     "static/media/title.png": "/static/media/title.76b169b85fc53dcc9a54.png",
@@ -9,7 +9,7 @@
     "static/media/msft.png": "/static/media/msft.1f41af66fa0f4f7215e8.png",
     "static/media/grad.JPEG": "/static/media/grad.82adcb2d01f37e25b2e2.JPEG",
     "static/media/physics.png": "/static/media/physics.1eea7e192d0d75003f15.png",
-    "static/media/gui.png": "/static/media/gui.709cc1c0aa6e62a2f1d4.png",
+    "static/media/gui2.png": "/static/media/gui2.11dfe8232dd89d1482b0.png",
     "static/media/architecture.png": "/static/media/architecture.57d1105a9a4885f963f6.png",
     "static/media/Benjamin_Avalos_Resume.pdf": "/static/media/Benjamin_Avalos_Resume.75049a17863f16e994b0.pdf",
     "static/media/siggy.png": "/static/media/siggy.f05f077e031c09b27594.png",
@@ -18,10 +18,10 @@
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "index.html": "/index.html",
     "main.0248aff9.css.map": "/static/css/main.0248aff9.css.map",
-    "main.bcb2540c.js.map": "/static/js/main.bcb2540c.js.map"
+    "main.2e84e18e.js.map": "/static/js/main.2e84e18e.js.map"
   },
   "entrypoints": [
     "static/css/main.0248aff9.css",
-    "static/js/main.bcb2540c.js"
+    "static/js/main.2e84e18e.js"
   ]
 }
