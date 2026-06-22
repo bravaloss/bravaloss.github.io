@@ -4,6 +4,8 @@ import "../styles.css";
 
 import { Link } from 'react-router-dom'
 
+import ThemeToggle from './ThemeToggle';
+
 import logo from '../assets/siggy.png'
 import resume from '../assets/Benjamin_Avalos_Resume.pdf'
 
@@ -37,6 +39,7 @@ const NavBar = () => {
          <ul>
            <li><Link to='/about'>About</Link></li>
            <li><Link to='/work'>Work</Link></li>
+           <li><ThemeToggle /></li>
            <li><a href={resume} target="_blank"
                 rel="noopener noreferrer">Resume</a></li>
          </ul>
@@ -49,6 +52,7 @@ const NavBar = () => {
           <ul>  
             <li><Link to='/about'>About</Link></li>
             <li><Link to='/work'>Work</Link></li>
+            <li><ThemeToggle /></li>
             <li><a href={resume} target="_blank"
                   rel="noopener noreferrer">Resume</a></li>
           </ul>

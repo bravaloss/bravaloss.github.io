@@ -4,6 +4,7 @@
     --nav-bg: rgba(232, 228, 218, 0.82);
     --card-bg: #EDE9F5;
     --border: rgba(160, 170, 148, 0.4);
+    --toggle-active: #FFFFFF;
     --green: #3D8B5A;
     --purple: #6A4D99;
     --purple-mid: #8270B3;
@@ -22,6 +23,46 @@
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Dark theme variable overrides (shared by explicit dark and system-dark) */
+:root[data-theme="dark"] {
+    --bg: #1A1C18;
+    --nav-bg: rgba(30, 32, 28, 0.82);
+    --card-bg: #262232;
+    --border: rgba(150, 160, 140, 0.26);
+    --toggle-active: rgba(255, 255, 255, 0.14);
+    --green: #6FBF8A;
+    --purple: #B3A2E0;
+    --purple-mid: #9C8AD0;
+    --purple-light: #C8BBEC;
+    --text-primary: #ECEAE2;
+    --text-secondary: #C7CCBE;
+    --text-muted: #8E9884;
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.45);
+    --shadow-card-hover: 0 14px 44px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] {
+        --bg: #1A1C18;
+        --nav-bg: rgba(30, 32, 28, 0.82);
+        --card-bg: #262232;
+        --border: rgba(150, 160, 140, 0.26);
+        --green: #6FBF8A;
+        --purple: #B3A2E0;
+        --purple-mid: #9C8AD0;
+        --purple-light: #C8BBEC;
+        --text-primary: #ECEAE2;
+        --text-secondary: #C7CCBE;
+        --text-muted: #8E9884;
+        --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.5);
+        --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.45);
+        --shadow-card-hover: 0 14px 44px rgba(0, 0, 0, 0.6);
+    }
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -29,6 +70,7 @@
     background-color: var(--bg);
     font-family: "Inter", sans-serif;
     color: var(--text-secondary);
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
 
 h1 {
@@ -124,6 +166,17 @@ nav img:hover {
     transform: scale(1.08) rotate(4deg);
 }
 
+/* Invert the black logo so it's visible on the dark navbar */
+:root[data-theme="dark"] nav img {
+    filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] nav img {
+        filter: invert(1);
+    }
+}
+
 nav ul {
     background-color: transparent;
     display: flex;
@@ -156,6 +209,46 @@ nav ul li:last-child a:hover {
     background-color: var(--purple) !important;
     color: #fff !important;
     border-color: var(--purple);
+}
+
+/* Theme switch (segmented control) */
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+}
+
+.theme-switch button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 100px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.theme-switch button:hover {
+    color: var(--text-primary);
+}
+
+.theme-switch button.active {
+    background-color: var(--toggle-active);
+    color: var(--purple);
+    box-shadow: var(--shadow-sm);
+}
+
+.theme-switch button svg {
+    width: 16px;
+    height: 16px;
+    background-color: transparent;
 }
 
 .nav-links {
