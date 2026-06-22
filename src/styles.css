@@ -535,6 +535,19 @@ nav ul li:last-child a:hover {
     gap: 6%;
 }
 
+/* Skip the intro animation on repeat visits: show the final state instantly */
+.home-page.no-anim .typed {
+    width: 100%;
+    animation: none;
+    border-right: none;
+}
+
+.home-page.no-anim .fadein {
+    opacity: 1;
+    transform: none;
+    animation: none;
+}
+
 .home-page .intro-text {
     width: 50%;
 }

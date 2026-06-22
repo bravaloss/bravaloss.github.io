@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "../styles.css"
 
 import { Link } from 'react-router-dom';
@@ -8,11 +8,28 @@ import Contact from '../components/Contact';
 import msft from '../assets/msft.png';
 
 const Home = () => {
+    // Play the intro animation only once per session; skip it on later visits.
+    const [skipIntro] = useState(() => {
+        try {
+            return sessionStorage.getItem("introPlayed") === "true";
+        } catch (e) {
+            return false;
+        }
+    });
+
+    useEffect(() => {
+        try {
+            sessionStorage.setItem("introPlayed", "true");
+        } catch (e) {
+            // ignore storage errors (e.g. private mode)
+        }
+    }, []);
+
     return (
         <>
         <NavBar />
         <div className="content">
-            <div className="home-page">
+            <div className={`home-page${skipIntro ? " no-anim" : ""}`}>
                 <div className="intro-text">
                     <h1 className="typed">Hi, I'm Benjamin!</h1>
                     <h2 className="fadein frame2">Welcome to my personal site.</h2>
