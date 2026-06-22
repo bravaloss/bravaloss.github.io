@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, Fragment } from "react";
 import "../styles.css";
 
 const ImageCarousel = ({ images, interval = 9500 }) => {
@@ -39,7 +39,14 @@ const ImageCarousel = ({ images, interval = 9500 }) => {
                         return (
                             <div key={i} className={`${className} carousel-column`}>
                                 {item.column.map((sub, j) => (
-                                    <img key={j} src={sub.src} alt={sub.alt} />
+                                    sub.srcDark ? (
+                                        <Fragment key={j}>
+                                            <img className="theme-light-img" src={sub.src} alt={sub.alt} />
+                                            <img className="theme-dark-img" src={sub.srcDark} alt={sub.alt} />
+                                        </Fragment>
+                                    ) : (
+                                        <img key={j} src={sub.src} alt={sub.alt} />
+                                    )
                                 ))}
                             </div>
                         );

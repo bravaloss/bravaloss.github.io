@@ -17,10 +17,13 @@ import colmapDemo from '../assets/colmap_demo.gif';
 import colmapDemo2 from '../assets/colmap_demo2.gif';
 import icp2 from '../assets/icp2.gif';
 import barista from '../assets/barista.png';
+import baristaDark from '../assets/barista_dark.png';
 
 // icp.svg is an Inkscape SVG with namespace tags that break CRA's SVGR loader,
 // so it is served as a static file from public/ instead of imported.
+// icp_dark.svg is the same diagram with the black arrows recolored white for dark mode.
 const icp = `${process.env.PUBLIC_URL}/icp.svg`;
+const icpDark = `${process.env.PUBLIC_URL}/icp_dark.svg`;
 
 const CardList = () => {
     const projects = [
@@ -146,6 +149,7 @@ const CardList = () => {
                 { href: "https://cs131-barista.fly.dev/", label: "Demo" },
             ],
             imageUrl: barista,
+            imageUrlDark: baristaDark,
             imageAlt: "Brewin Interpreter web demo.",
             description: (
                 <>
@@ -176,7 +180,7 @@ const CardList = () => {
                 },
                 {
                     column: [
-                        { src: icp, alt: "Diagram of depth-based ICP camera pose estimation." },
+                        { src: icp, srcDark: icpDark, alt: "Diagram of depth-based ICP camera pose estimation." },
                         { src: icp2, alt: "Depth-based ICP camera pose estimation demo." },
                     ],
                 },
@@ -199,7 +203,7 @@ const CardList = () => {
     return (
         <div className="card-list">
             {projects.map((item, index) => (
-                <Card key={index} link={item.link} linkText={item.linkText} title={item.title} imageUrl={item.imageUrl} imageAlt={item.imageAlt} images={item.images} video={item.video} links={item.links} description={item.description} tools={item.tools}/>
+                <Card key={index} link={item.link} linkText={item.linkText} title={item.title} imageUrl={item.imageUrl} imageUrlDark={item.imageUrlDark} imageAlt={item.imageAlt} images={item.images} video={item.video} links={item.links} description={item.description} tools={item.tools}/>
             )) }
         </div>
     );

@@ -106,6 +106,7 @@ a {
     text-decoration: none;
     color: var(--purple);
     font-weight: 500;
+    background-color: transparent;
     transition: color 0.2s var(--ease);
 }
 
@@ -222,6 +223,7 @@ nav ul li:last-child a:hover {
 }
 
 .theme-switch button {
+    position: relative;
     width: 30px;
     height: 30px;
     padding: 0;
@@ -233,6 +235,47 @@ nav ul li:last-child a:hover {
     cursor: pointer;
     color: var(--text-muted);
     transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+/* Hover tooltip */
+.theme-switch button::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 11px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s var(--ease);
+    z-index: 1100;
+}
+
+.theme-switch button::before {
+    content: "";
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-bottom-color: var(--card-bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s var(--ease);
+    z-index: 1101;
+}
+
+.theme-switch button:hover::after,
+.theme-switch button:hover::before {
+    opacity: 1;
 }
 
 .theme-switch button:hover {
@@ -657,6 +700,29 @@ nav ul li:last-child a:hover {
     margin: 2% 2%;
     background-color: transparent;
     border-radius: var(--radius-sm);
+}
+
+/* Theme-dependent card image: show light by default, dark in dark mode */
+.card img.theme-dark-img {
+    display: none;
+}
+
+:root[data-theme="dark"] .card img.theme-light-img {
+    display: none;
+}
+
+:root[data-theme="dark"] .card img.theme-dark-img {
+    display: inline;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] .card img.theme-light-img {
+        display: none;
+    }
+
+    :root[data-theme="system"] .card img.theme-dark-img {
+        display: inline;
+    }
 }
 
 /* Embedded video */

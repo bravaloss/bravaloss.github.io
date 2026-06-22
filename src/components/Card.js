@@ -3,7 +3,7 @@ import "../styles.css";
 
 import ImageCarousel from "./ImageCarousel";
 
-const Card = ({ link, linkText, title, imageUrl, imageAlt, images, video, links, description, tools }) => {
+const Card = ({ link, linkText, title, imageUrl, imageUrlDark, imageAlt, images, video, links, description, tools }) => {
     return (
         <div className="card">
             <h2>
@@ -44,7 +44,14 @@ const Card = ({ link, linkText, title, imageUrl, imageAlt, images, video, links,
                 )
                 : images && images.length > 1
                     ? <ImageCarousel images={images} />
-                    : <img src={imageUrl} alt={imageAlt} />}
+                    : imageUrlDark
+                        ? (
+                            <>
+                                <img className="theme-light-img" src={imageUrl} alt={imageAlt} />
+                                <img className="theme-dark-img" src={imageUrlDark} alt={imageAlt} />
+                            </>
+                        )
+                        : <img src={imageUrl} alt={imageAlt} />}
             <p>{description}</p>
             <p>{tools}</p>
         </div>
