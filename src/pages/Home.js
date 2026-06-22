@@ -23,7 +23,8 @@ const Home = () => {
                     <ul className="fadein frame2">
                         {/* TODO: replace these with your own roles/experiences. */}
                         <li>previous intern at <a href="#" target="_blank" rel="noopener noreferrer">Microsoft & Cyborg Mobile</a></li>
-                        <li>member of <a href="https://www.ieeebruins.com/" target="_blank" rel="noopener noreferrer">UCLA IEEE and Bruin Club Tennis</a></li>
+                        <li>member of <a href="https://www.ieeebruins.com/" target="_blank" rel="noopener noreferrer">UCLA IEEE </a> and 
+                        <a href="https://www.instagram.com/bruinclubtennis/" target="_blank" rel="noopener noreferrer"> Bruin Club Tennis</a></li>
                         <li>and a video game & food enthusiast!</li>
                     </ul>
                     <br></br>

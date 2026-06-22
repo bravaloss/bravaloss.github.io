@@ -2,7 +2,7 @@ import "../styles.css";
 
 import Card from "./Card.js";
 
-import wordleGui from '../assets/gui.png';
+import wordleGui from '../assets/gui2.png';
 import wordleLogo from '../assets/wordle.png';
 import rabbitHole from '../assets/rabbit_hole.png';
 import rabbitPoster from '../assets/poster.png';
@@ -60,8 +60,9 @@ const CardList = () => {
             linkText: "GitHub",
             title: "Cabinet Door Manipulation",
             images: [
-                { src: architecture, alt: "System architecture diagram for the Cabinet Door Manipulation project." },
+                
                 { video: "https://drive.google.com/file/d/1vLa0e5QCIHDddob7dASooVDvOoPPGxYI/preview", alt: "Demo video of the mobile manipulator opening a cabinet door." },
+                { src: architecture, alt: "System architecture diagram for the Cabinet Door Manipulation project." },
             ],
             description: (
                 <>

@@ -4,7 +4,7 @@ import "../styles.css";
 
 import { Link } from 'react-router-dom'
 
-import logo from '../assets/sloth-modified.png'
+import logo from '../assets/siggy.png'
 import resume from '../assets/Benjamin_Avalos_Resume.pdf'
 
 function Hamburger() {
