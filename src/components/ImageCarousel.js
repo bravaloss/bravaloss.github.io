@@ -3,6 +3,7 @@ import "../styles.css";
 
 const ImageCarousel = ({ images, interval = 9500 }) => {
     const [index, setIndex] = useState(0);
+    const [paused, setPaused] = useState(false);
     const count = images.length;
 
     const go = useCallback((to) => {
@@ -11,13 +12,14 @@ const ImageCarousel = ({ images, interval = 9500 }) => {
 
     useEffect(() => {
         if (count <= 1) return undefined;
+        if (paused) return undefined;
         // Don't auto-advance away from a video so playback isn't interrupted.
         if (images[index] && images[index].video) return undefined;
         const id = setTimeout(() => {
             setIndex((i) => (i + 1) % count);
         }, interval);
         return () => clearTimeout(id);
-    }, [count, interval, index, images]);
+    }, [count, interval, index, images, paused]);
 
     return (
         <div className="carousel">
@@ -69,6 +71,16 @@ const ImageCarousel = ({ images, interval = 9500 }) => {
                         onClick={() => setIndex(i)}
                     />
                 ))}
+                {count > 1 && (
+                    <button
+                        type="button"
+                        className="carousel-pause"
+                        aria-label={paused ? "Resume automatic slideshow" : "Pause automatic slideshow"}
+                        onClick={() => setPaused((p) => !p)}
+                    >
+                        {paused ? "▶" : "⏸"}
+                    </button>
+                )}
             </div>
         </div>
     );

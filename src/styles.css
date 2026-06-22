@@ -115,7 +115,7 @@ nav a:hover {
 }
 
 nav img {
-    max-height: 46px;
+    max-height: 58px;
     background-color: transparent;
     transition: transform 0.4s var(--ease);
 }
@@ -659,8 +659,36 @@ nav ul li:last-child a:hover {
 .carousel-arrow.prev { left: 8px; }
 .carousel-arrow.next { right: 8px; }
 
-.carousel-dots {
+/* Carousel pause/play toggle (revertible: remove this block + the button in ImageCarousel.js) */
+.carousel-pause {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 0.6rem;
+    line-height: 1;
+    cursor: pointer;
     display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+    z-index: 2;
+}
+
+.carousel-pause:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.carousel-dots {
+    position: relative;
+    display: flex;
+    align-items: center;
     justify-content: center;
     gap: 7px;
     margin: 10px 0 2%;
