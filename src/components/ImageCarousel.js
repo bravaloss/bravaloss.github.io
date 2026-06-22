@@ -26,6 +26,28 @@ const ImageCarousel = ({ images, interval = 9500 }) => {
             <div className="carousel-viewport">
                 {images.map((item, i) => {
                     const className = `carousel-slide${i === index ? " active" : ""}`;
+                    if (item.row) {
+                        return (
+                            <div key={i} className={`${className} carousel-row`}>
+                                {item.row.map((sub, j) => (
+                                    <img key={j} src={sub.src} alt={sub.alt} />
+                                ))}
+                            </div>
+                        );
+                    }
+                    if (item.videoFile) {
+                        return (
+                            <div key={i} className={className}>
+                                <video
+                                    src={item.videoFile}
+                                    controls
+                                    playsInline
+                                    preload="metadata"
+                                    aria-label={item.alt || "Project video"}
+                                />
+                            </div>
+                        );
+                    }
                     return item.video ? (
                         <div key={i} className={className}>
                             <iframe

@@ -1,8 +1,9 @@
+import { Fragment } from "react";
 import "../styles.css";
 
 import ImageCarousel from "./ImageCarousel";
 
-const Card = ({ link, linkText, title, imageUrl, imageAlt, images, video, description, tools }) => {
+const Card = ({ link, linkText, title, imageUrl, imageAlt, images, video, links, description, tools }) => {
     return (
         <div className="card">
             <h2>
@@ -16,6 +17,19 @@ const Card = ({ link, linkText, title, imageUrl, imageAlt, images, video, descri
                     >
                     {linkText}
                 </a>
+                {links && links.map((l, i) => (
+                    <Fragment key={i}>
+                        <span className="title-separator"> | </span>
+                        <a
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="card-title-link"
+                        >
+                            {l.label}
+                        </a>
+                    </Fragment>
+                ))}
             </h2>
             {video
                 ? (

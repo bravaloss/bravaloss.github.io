@@ -27,7 +27,7 @@ const About = () => {
                     <ul>
                         {/* TODO: replace with your own past experiences. */}
                         <li>I interned at <a href="https://www.microsoft.com/en-us" target="_blank" rel="noopener noreferrer">Microsoft</a>, where I utilized agile methodologies to facilitate ideation and prototyping throughout the product lifecycle.</li>
-                        <li>I worked on <a href="#" target="_blank" rel="noopener noreferrer">Project Name</a>, where I [...].</li>
+                        <li>I was a top 500 player in <a href="https://overwatch.blizzard.com/en-us/" target="_blank" rel="noopener noreferrer">Overwatch</a> in 2016, where I competed in amateur division leagues and peaked in the top 50 players in North America!  </li>
                         <li>I was involved with <a href="https://www.lspace.asu.edu/" target="_blank" rel="noopener noreferrer">NASA L'SPACE Mission Concept Academy</a>, where I was the Science subteam leader and designed a space mission involving in-situ resources in lunar polar regions.</li>
                     </ul>
                     <br></br>

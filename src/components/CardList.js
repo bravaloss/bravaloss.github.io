@@ -6,11 +6,16 @@ import wordleGui from '../assets/gui2.png';
 import wordleLogo from '../assets/wordle.png';
 import rabbitHole from '../assets/rabbit_hole.png';
 import rabbitPoster from '../assets/poster.png';
+import diningDemo from '../assets/demo_gif.gif';
+import diningAiAssist from '../assets/ai_assist.png';
 import architecture from '../assets/architecture.png';
 import raftWars from '../assets/174a.png';
-import raftWarsFly from '../assets/fly.png';
 import raftWarsTitle from '../assets/title.png';
 import raftWarsPhysics from '../assets/physics.png';
+import raftWarsRecording from '../assets/raftwars_recording.webp';
+import colmapDemo from '../assets/colmap_demo.gif';
+import colmapDemo2 from '../assets/colmap_demo2.gif';
+import icp2 from '../assets/icp2.gif';
 
 const CardList = () => {
     const projects = [
@@ -38,6 +43,10 @@ const CardList = () => {
             link: "https://github.com/bravaloss/excalidraw",
             linkText: "GitHub",
             title: "Rabbit Hole",
+            links: [
+                { href: "https://www.figma.com/design/sUyZc3IFrqvRya9qbmkyU5/cs-188---assisting-artists?node-id=46-29&t=4ojJe1FcqVsJhoBN-1", label: "Figma" },
+                { href: "https://www.youtube.com/watch?v=Pe0pbvXv4ao", label: "Demo" },
+            ],
             images: [
                 { src: rabbitHole, alt: "Screenshot of Rabbit Hole." },
                 { src: rabbitPoster, alt: "Rabbit Hole project poster." },
@@ -54,6 +63,30 @@ const CardList = () => {
                 </>
             ),
             tools: "TypeScript, React, Excalidraw, Google Search API"
+        },
+        {
+            link: "https://github.com/bravaloss/ucla-dining-app", 
+            linkText: "GitHub",
+            title: "UCLA Dining",
+            links: [
+                { href: "https://www.youtube.com/watch?v=FXInkTgA32U", label: "Demo" },
+            ],
+            images: [
+                { src: diningDemo, alt: "UCLA Dining app demo." },
+                { src: diningAiAssist, alt: "UCLA Dining AI dining assistant chat." },
+                
+            ],
+            description: (
+                <>
+                A full-stack Progressive Web App for browsing UCLA dining hall menus, saving favorite
+                dishes, and chatting with an AI dining assistant that answers questions and searches the
+                menus via OpenAI tool calling. A daily scraper keeps menus current, while favorite-match
+                alerts and live notifications are pushed over Server-Sent Events with Redis fan-out across
+                replicas. The React frontend and Node/Express backend run on Cloud Firestore, containerized
+                and deployed to Google Kubernetes Engine with managed TLS and a GitHub Actions CI/CD pipeline.
+                </>
+            ),
+            tools: "React, Node.js, Express, Firestore, OpenAI API, Redis, Docker, Kubernetes (GKE)"
         },
         {
             link: "https://github.com/bravaloss/cabinet_door_project",
@@ -85,7 +118,7 @@ const CardList = () => {
             images: [
                 { src: raftWarsTitle, alt: "Screenshot of Raft Wars title screen." },
                 { src: raftWars, alt: "Screenshot of Raft Wars level." },
-                { src: raftWarsFly, alt: "Screenshot of enemy falling off pirate ship after being hit with cannonball" },
+                { src: raftWarsRecording, alt: "Gameplay recording of Raft Wars." },
                 { src: raftWarsPhysics, alt: "Hand-drawn diagram of the projectile-motion math used for enemy aiming" },
             ],
             description: (
@@ -100,12 +133,38 @@ const CardList = () => {
             ),
             tools: "JavaScript, Three.js, GLSL, WebGL"
         },
+        {
+            link: "https://github.com/katieyungchung/CS163-Projects-2025Fall",
+            linkText: "GitHub",
+            title: "Camera Pose Estimation",
+            images: [
+                {
+                    row: [
+                        { src: colmapDemo, alt: "COLMAP camera pose estimation demo." },
+                        { src: colmapDemo2, alt: "Second COLMAP camera pose estimation demo." },
+                    ],
+                },
+                { src: icp2, alt: "Depth-based ICP camera pose estimation demo." },
+            ],
+            description: (
+                <>
+                A computer vision project (UCLA CS163) that implements and benchmarks three
+                approaches to camera pose estimation: <a className="card-content" href="https://colmap.github.io/"
+                target="_blank" rel="noopener noreferrer">COLMAP</a> (classical Structure-from-Motion),
+                VGGSfM (a fully differentiable, learning-based SfM pipeline), and depth-based estimation
+                with Iterative Closest Point (ICP). Each method's recovered camera trajectory is evaluated
+                against ground truth using Absolute Trajectory Error (ATE), Relative Translation Error (RTE),
+                and Relative Orientation Error (ROE) to compare accuracy across techniques.
+                </>
+            ),
+            tools: "Python, COLMAP, VGGSfM, Open3D, ICP, NumPy"
+        },
     ]
 
     return (
         <div className="card-list">
             {projects.map((item, index) => (
-                <Card key={index} link={item.link} linkText={item.linkText} title={item.title} imageUrl={item.imageUrl} imageAlt={item.imageAlt} images={item.images} video={item.video} description={item.description} tools={item.tools}/>
+                <Card key={index} link={item.link} linkText={item.linkText} title={item.title} imageUrl={item.imageUrl} imageAlt={item.imageAlt} images={item.images} video={item.video} links={item.links} description={item.description} tools={item.tools}/>
             )) }
         </div>
     );
