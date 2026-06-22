@@ -35,6 +35,15 @@ const ImageCarousel = ({ images, interval = 9500 }) => {
                             </div>
                         );
                     }
+                    if (item.column) {
+                        return (
+                            <div key={i} className={`${className} carousel-column`}>
+                                {item.column.map((sub, j) => (
+                                    <img key={j} src={sub.src} alt={sub.alt} />
+                                ))}
+                            </div>
+                        );
+                    }
                     if (item.videoFile) {
                         return (
                             <div key={i} className={className}>

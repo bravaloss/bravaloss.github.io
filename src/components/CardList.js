@@ -16,6 +16,11 @@ import raftWarsRecording from '../assets/raftwars_recording.webp';
 import colmapDemo from '../assets/colmap_demo.gif';
 import colmapDemo2 from '../assets/colmap_demo2.gif';
 import icp2 from '../assets/icp2.gif';
+import barista from '../assets/barista.png';
+
+// icp.svg is an Inkscape SVG with namespace tags that break CRA's SVGR loader,
+// so it is served as a static file from public/ instead of imported.
+const icp = `${process.env.PUBLIC_URL}/icp.svg`;
 
 const CardList = () => {
     const projects = [
@@ -134,9 +139,34 @@ const CardList = () => {
             tools: "JavaScript, Three.js, GLSL, WebGL"
         },
         {
+            link: "https://github.com/bravaloss/CS-131",
+            linkText: "GitHub",
+            title: "Brewin Interpreter",
+            links: [
+                { href: "https://cs131-barista.fly.dev/", label: "Demo" },
+            ],
+            imageUrl: barista,
+            imageAlt: "Brewin Interpreter web demo.",
+            description: (
+                <>
+                A tree-walking interpreter for brewin/brewin++/brewin#, a statically typed language, written from
+                scratch for UCLA's CS 131 (Programming Languages) and built up incrementally across
+                four versions. Running on top of a provided lexer and parser, it implements lexical
+                block scoping, first-class functions and function objects, lambdas with closures
+                (variable capture by value), pass-by-reference and pass-by-value parameters, static
+                type checking, short-circuit boolean operators, and interfaces/objects with fields
+                and methods.
+                </>
+            ),
+            tools: "Python"
+        },
+        {
             link: "https://github.com/katieyungchung/CS163-Projects-2025Fall",
             linkText: "GitHub",
             title: "Camera Pose Estimation",
+            links: [
+                { href: "https://ucladeepvision.github.io/CS163-Projects-2025Fall/2025/12/07/team28-camera-pose-estimation.html", label: "Report" },
+            ],
             images: [
                 {
                     row: [
@@ -144,7 +174,12 @@ const CardList = () => {
                         { src: colmapDemo2, alt: "Second COLMAP camera pose estimation demo." },
                     ],
                 },
-                { src: icp2, alt: "Depth-based ICP camera pose estimation demo." },
+                {
+                    column: [
+                        { src: icp, alt: "Diagram of depth-based ICP camera pose estimation." },
+                        { src: icp2, alt: "Depth-based ICP camera pose estimation demo." },
+                    ],
+                },
             ],
             description: (
                 <>

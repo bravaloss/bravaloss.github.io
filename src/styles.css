@@ -644,6 +644,23 @@ nav ul li:last-child a:hover {
     object-fit: contain;
 }
 
+.card .carousel .carousel-slide.carousel-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2%;
+}
+
+.card .carousel .carousel-slide.carousel-column img {
+    position: static;
+    inset: auto;
+    height: auto;
+    max-height: 49%;
+    width: 100%;
+    object-fit: contain;
+}
+
 .card .carousel .carousel-slide.active {
     opacity: 1;
     visibility: visible;
