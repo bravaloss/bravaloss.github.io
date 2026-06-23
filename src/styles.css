@@ -2,6 +2,7 @@
 :root {
     --bg: #F4F1EB;
     --nav-bg: rgba(232, 228, 218, 0.82);
+    --nav-menu-bg: rgba(232, 228, 218, 0.96);
     --card-bg: #EDE9F5;
     --border: rgba(160, 170, 148, 0.4);
     --toggle-active: #FFFFFF;
@@ -27,6 +28,7 @@
 :root[data-theme="dark"] {
     --bg: #1A1C18;
     --nav-bg: rgba(30, 32, 28, 0.82);
+    --nav-menu-bg: rgba(26, 28, 24, 0.97);
     --card-bg: #262232;
     --border: rgba(150, 160, 140, 0.26);
     --toggle-active: rgba(255, 255, 255, 0.14);
@@ -334,7 +336,7 @@ nav ul li:last-child a:hover {
         top: 68px;
         justify-content: flex-end;
         padding: 16px 7%;
-        background-color: rgba(232, 228, 218, 0.96);
+        background-color: var(--nav-menu-bg);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--border);
