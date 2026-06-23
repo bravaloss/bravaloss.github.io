@@ -699,7 +699,13 @@ nav ul li:last-child a:hover {
     background-color: var(--card-bg);
     box-shadow: var(--shadow-card);
     text-align: center;
-    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    transition: transform 0.55s var(--ease), box-shadow 0.35s var(--ease), opacity 0.55s var(--ease);
+}
+
+/* Experiment: scroll-reveal starting state (revert by removing this rule) */
+.card.card-hidden {
+    opacity: 0;
+    transform: translateY(40px);
 }
 
 .card:hover {

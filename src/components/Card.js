@@ -1,11 +1,34 @@
-import { Fragment } from "react";
+import { Fragment, useRef, useState, useEffect } from "react";
 import "../styles.css";
 
 import ImageCarousel from "./ImageCarousel";
 
 const Card = ({ link, linkText, title, imageUrl, imageUrlDark, imageAlt, images, video, links, description, tools }) => {
+    // Experiment: reveal each card as it scrolls into view.
+    const cardRef = useRef(null);
+    const [visible, setVisible] = useState(false);
+
+    useEffect(() => {
+        const el = cardRef.current;
+        if (!el || typeof IntersectionObserver === "undefined") {
+            setVisible(true);
+            return undefined;
+        }
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setVisible(true);
+                    observer.unobserve(el);
+                }
+            },
+            { threshold: 0.15 }
+        );
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+
     return (
-        <div className="card">
+        <div ref={cardRef} className={`card${visible ? "" : " card-hidden"}`}>
             <h2>
                 {title}
                 <span className="title-separator"> | </span>
