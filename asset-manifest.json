@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/static/css/main.c174ece9.css",
+    "main.css": "/static/css/main.ef06588b.css",
     "main.js": "/static/js/main.5fa75d8a.js",
     "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/colmap_demo.gif": "/static/media/colmap_demo.149654b8b21fa20bfdd5.gif",
@@ -24,11 +24,11 @@
     "static/media/email.png": "/static/media/email.ac53f9a0f6f8afb24968.png",
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "index.html": "/index.html",
-    "main.c174ece9.css.map": "/static/css/main.c174ece9.css.map",
+    "main.ef06588b.css.map": "/static/css/main.ef06588b.css.map",
     "main.5fa75d8a.js.map": "/static/js/main.5fa75d8a.js.map"
   },
   "entrypoints": [
-    "static/css/main.c174ece9.css",
+    "static/css/main.ef06588b.css",
     "static/js/main.5fa75d8a.js"
   ]
 }
