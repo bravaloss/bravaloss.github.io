@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "../styles.css"
 
 import NavBar from '../components/NavBar';
@@ -7,11 +7,28 @@ import Contact from '../components/Contact';
 import grad from '../assets/grad.JPEG';
 
 const About = () => {
+    // Play the photo animation only once per session; skip it on later visits.
+    const [skipPhotoAnim] = useState(() => {
+        try {
+            return sessionStorage.getItem("aboutPhotoPlayed") === "true";
+        } catch (e) {
+            return false;
+        }
+    });
+
+    useEffect(() => {
+        try {
+            sessionStorage.setItem("aboutPhotoPlayed", "true");
+        } catch (e) {
+            // ignore storage errors (e.g. private mode)
+        }
+    }, []);
+
     return (
         <>
         <NavBar />
         <div className="content">
-            <div className="about-page">
+            <div className={`about-page${skipPhotoAnim ? " no-anim" : ""}`}>
                 <img src={grad} alt="Benjamin Avalos at graduation."></img>
                 <div className="about-text">
                     <h2>Hi, I'm Benjamin!</h2>

@@ -646,6 +646,17 @@ nav ul li:last-child a:hover {
     box-shadow: var(--shadow-md);
     object-fit: cover;
     flex-shrink: 0;
+    animation: aboutPhotoIn 0.85s var(--ease) both;
+}
+
+@keyframes aboutPhotoIn {
+    0% { clip-path: inset(0 100% 0 0 round var(--radius-lg)); }
+    100% { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
+}
+
+/* Skip the photo animation on repeat visits within a session */
+.about-page.no-anim img {
+    animation: none;
 }
 
 .about-page p {
