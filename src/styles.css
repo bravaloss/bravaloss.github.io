@@ -646,17 +646,70 @@ nav ul li:last-child a:hover {
     box-shadow: var(--shadow-md);
     object-fit: cover;
     flex-shrink: 0;
-    animation: aboutPhotoIn 0.85s var(--ease) both;
+    position: sticky;
+    top: 90px;
+    align-self: flex-start;
+    animation: aboutPhotoIn 0.65s var(--ease) both;
 }
 
 @keyframes aboutPhotoIn {
-    0% { clip-path: inset(0 100% 0 0 round var(--radius-lg)); }
+    0% { clip-path: inset(50% 50% 50% 50% round var(--radius-lg)); }
     100% { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
 }
 
 /* Skip the photo animation on repeat visits within a session */
 .about-page.no-anim img {
     animation: none;
+}
+
+.coursework-toggle {
+    margin-top: 12px;
+    padding: 7px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    background-color: transparent;
+    color: var(--purple);
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.coursework-toggle:hover {
+    background-color: var(--purple);
+    color: #fff;
+    border-color: var(--purple);
+}
+
+.coursework-caret {
+    background-color: transparent;
+    font-size: 0.8em;
+}
+
+.coursework {
+    margin-top: 16px;
+    background-color: transparent;
+}
+
+.coursework-term {
+    margin-bottom: 14px;
+    background-color: transparent;
+}
+
+.coursework-term h4 {
+    color: var(--green);
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.coursework-term ul {
+    padding-left: 5%;
+    line-height: 1.7;
+}
+
+.coursework-term ul li {
+    color: var(--text-secondary);
 }
 
 .about-page p {
@@ -684,6 +737,7 @@ nav ul li:last-child a:hover {
         max-width: 80%;
         height: auto;
         padding: 5% 0;
+        position: static;
     }
 
     .about-page h2 {
