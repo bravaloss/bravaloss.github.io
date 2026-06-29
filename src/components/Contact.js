@@ -32,7 +32,7 @@ const Contact = () => {
                 </div>
 
             </div>
-            <h3>&copy; Benjamin Avalos 2025</h3>
+            <h3>&copy; Benjamin Avalos 2026</h3>
         </>
     )
 }
