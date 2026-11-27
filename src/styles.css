@@ -1044,7 +1044,10 @@ nav ul li:last-child a:hover {
 }
 
 .about-page img {
-    max-width: 40%;
+    max-width: 32%;
+    /* Portrait photo + sticky positioning: keep it inside the viewport below
+       the 68px nav so the bottom never gets cut off. */
+    max-height: calc(100vh - 120px);
     height: auto;
     width: auto;
     border-radius: var(--radius-lg);

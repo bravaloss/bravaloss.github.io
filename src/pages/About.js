@@ -5,7 +5,7 @@ import NavBar from '../components/NavBar';
 import Contact from '../components/Contact';
 import CourseworkModal from '../components/CourseworkModal';
 
-import grad from '../assets/grad.JPEG';
+import tennis from '../assets/tennis.jpg';
 
 
 const About = () => {
@@ -33,7 +33,7 @@ const About = () => {
         <NavBar />
         <div className="content">
             <div className={`about-page${skipPhotoAnim ? " no-anim" : ""}`}>
-                <img src={grad} alt="Benjamin Avalos at graduation."></img>
+                <img src={tennis} alt="Two white and yellow Tecnifibre tennis rackets on a green court."></img>
                 <div className="about-text">
                     <h2>Hi, I'm Benjamin!</h2>
                     <br></br>
