@@ -1,10 +1,10 @@
 /**
  * Coursework data and schedule helpers for the calendar popup.
  *
- * Course times are PLACEHOLDERS: each course gets two weekly lectures and a
- * Friday discussion, laid out so nothing in a term collides. Put real times in
- * SCHEDULE_OVERRIDES (keyed by "<term>|<code>") as they come in; anything
- * without an override falls back to the placeholders.
+ * Meeting times come from SCHEDULE_OVERRIDES (keyed by "<term>|<code>"),
+ * copied from the official enrollment records. A course without an entry
+ * falls back to placeholder times and the popup flags them as unconfirmed.
+ * Real schedules can overlap; the calendar puts clashing blocks side by side.
  *
  * The descriptions below are short summaries written for this site, not
  * verbatim UCLA catalog text — the catalog renders those client-side, so they
@@ -31,6 +31,11 @@ export const TERMS = [
                 code: "COM SCI M51A",
                 name: "Logic Design of Digital Systems",
                 description: "Boolean algebra, combinational and sequential logic, finite state machines, and the design of digital circuits.",
+            },
+            {
+                code: "ENGR 186",
+                name: "Ethics for Computer Scientists",
+                description: "Ethical and social questions raised by computing: privacy, fairness, accountability, and professional responsibility.",
             },
         ],
     },
@@ -151,14 +156,48 @@ export const TERMS = [
     },
 ];
 
-// Real times go here as they're confirmed. List one entry per meeting, so a
-// twice-weekly lecture gets two:
-// "Spring 2026|COM SCI 144": [
-//     { type: "lecture", day: "Tuesday", startTime: "14:00", endTime: "15:50" },
-//     { type: "lecture", day: "Thursday", startTime: "14:00", endTime: "15:50" },
-//     { type: "discussion", day: "Friday", startTime: "10:00", endTime: "10:50" },
-// ],
-export const SCHEDULE_OVERRIDES = {};
+// One entry per meeting. Builders below keep each course to a line or two:
+// `lec(["Monday", "Wednesday"], "12:00", "13:50")` is a twice-weekly lecture.
+const meetings = (type) => (days, startTime, endTime) =>
+    days.map((day) => ({ type, day, startTime, endTime }));
+const lec = meetings("lecture");
+const dis = meetings("discussion");
+const lab = meetings("lab");
+
+const MW = ["Monday", "Wednesday"];
+const TR = ["Tuesday", "Thursday"];
+const F = ["Friday"];
+
+// Official times from the enrollment records.
+export const SCHEDULE_OVERRIDES = {
+    "Fall 2024|COM SCI M51A": [...lec(MW, "12:00", "13:50"), ...dis(F, "08:00", "09:50")],
+    "Fall 2024|COM SCI 174A": [...lec(TR, "18:00", "19:50"), ...dis(F, "14:00", "15:50")],
+    "Fall 2024|COM SCI 180": [...lec(MW, "08:00", "09:50"), ...dis(F, "10:00", "11:50")],
+    "Fall 2024|ENGR 186": [...lec(MW, "16:00", "17:50"), ...dis(["Wednesday"], "14:00", "14:50")],
+
+    "Winter 2025|COM SCI 35L": [...lec(MW, "14:00", "15:50"), ...dis(F, "10:00", "11:50")],
+    "Winter 2025|COM SCI 143": [...lec(TR, "18:00", "19:50"), ...lab(F, "14:00", "15:50")],
+    "Winter 2025|COM SCI M152A": [...lab(TR, "10:00", "11:50")],
+    "Winter 2025|EC ENGR 131A": [...lec(TR, "12:00", "13:50"), ...dis(F, "15:00", "15:50")],
+
+    "Spring 2025|COM SCI 111": [...lec(TR, "14:00", "15:50"), ...lab(F, "12:00", "13:50")],
+    "Spring 2025|COM SCI 161": [...lec(MW, "14:00", "15:50"), ...dis(F, "10:00", "10:50")],
+    "Spring 2025|COM SCI 188": [...lec(TR, "08:00", "09:50"), ...dis(F, "13:00", "13:50")],
+    "Spring 2025|EC ENGR M148": [...lec(TR, "12:00", "13:50"), ...dis(F, "11:00", "11:50")],
+
+    "Summer 2025|COM SCI 181": [...lec(MW, "14:00", "16:00"), ...dis(F, "12:00", "14:00")],
+
+    "Fall 2025|COM SCI 131": [...lec(TR, "12:00", "13:50"), ...lab(F, "12:00", "13:50")],
+    "Fall 2025|COM SCI 163": [...lec(TR, "16:00", "17:50"), ...dis(F, "10:00", "11:50")],
+    "Fall 2025|ENGR 110": [...lec(TR, "10:00", "11:50"), ...dis(F, "09:00", "09:50")],
+
+    "Winter 2026|COM SCI 118": [...lec(TR, "14:00", "15:50"), ...dis(F, "12:00", "13:50")],
+    "Winter 2026|COM SCI 130": [...lec(MW, "10:00", "11:50"), ...lab(F, "14:00", "15:50")],
+    "Winter 2026|COM SCI 188": [...lec(TR, "10:00", "11:50"), ...dis(F, "12:00", "13:50")],
+
+    "Spring 2026|COM SCI 144": [...lec(MW, "16:00", "17:50"), ...dis(F, "14:00", "15:50")],
+    "Spring 2026|COM SCI M151B": [...lec(MW, "10:00", "11:50"), ...dis(F, "10:00", "11:50")],
+};
 
 /**
  * Placeholder slots, cycled by a course's position within its term. Each

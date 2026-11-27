@@ -26,17 +26,17 @@ const CourseworkModal = ({ open, onClose }) => {
     const courses = useMemo(() => buildCourses(), []);
     const years = useMemo(() => groupByYear(courses), [courses]);
 
-    // Years are listed oldest-first, so the most recent term is the last
-    // year's last quarter in academic order.
-    const latest = useMemo(() => {
+    // Open on the first term. Years are listed oldest-first, so that's the
+    // first year's first quarter in academic order.
+    const first = useMemo(() => {
         if (!years.length) {
             return null;
         }
-        const { year, quarters } = years[years.length - 1];
-        return { year, quarter: quarters[quarters.length - 1] };
+        const { year, quarters } = years[0];
+        return { year, quarter: quarters[0] };
     }, [years]);
 
-    const active = selected || latest;
+    const active = selected || first;
 
     const termCourses = useMemo(() => {
         if (!active) {

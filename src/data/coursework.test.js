@@ -1,4 +1,6 @@
 import {
+    DAYS,
+    SCHEDULE_OVERRIDES,
     TERMS,
     assignColumns,
     buildCourses,
@@ -14,7 +16,7 @@ const courses = buildCourses();
 test("flattens every term entry into a course", () => {
     const expected = TERMS.reduce((sum, t) => sum + t.courses.length, 0);
     expect(courses).toHaveLength(expected);
-    expect(expected).toBe(20);
+    expect(expected).toBe(21);
 });
 
 test("carries each course's term, title and description", () => {
@@ -72,64 +74,62 @@ describe("catalogLink", () => {
     });
 });
 
-test("gives every course two weekly lectures and one discussion", () => {
+test("every course uses its official times, not placeholders", () => {
     courses.forEach((course) => {
-        const types = course.schedule.map((s) => s.type).sort();
-        expect(types).toEqual(["discussion", "lecture", "lecture"]);
+        expect(SCHEDULE_OVERRIDES[course.id]).toBeDefined();
+        expect(course.isPlaceholder).toBe(false);
+    });
+});
+
+test("every meeting is a valid weekday slot", () => {
+    courses.forEach((course) => {
+        expect(course.schedule.length).toBeGreaterThan(0);
         course.schedule.forEach((slot) => {
+            expect(DAYS).toContain(slot.day);
+            expect(["lecture", "discussion", "lab"]).toContain(slot.type);
+            expect(slot.startTime).toMatch(/^\d{2}:\d{2}$/);
             expect(timeToMinutes(slot.endTime)).toBeGreaterThan(timeToMinutes(slot.startTime));
         });
     });
 });
 
-test("lectures meet on two different days", () => {
-    courses.forEach((course) => {
-        const days = course.schedule.filter((s) => s.type === "lecture").map((s) => s.day);
-        expect(new Set(days).size).toBe(2);
-        // Mon/Wed or Tue/Thu, never Friday — that's reserved for discussions.
-        expect(days).not.toContain("Friday");
-    });
+test("matches the enrollment records for a few spot checks", () => {
+    const find = (term, code) => courses.find((c) => c.id === `${term}|${code}`).schedule;
+
+    // Lab-only course: two lab meetings, nothing else.
+    expect(find("Winter 2025", "COM SCI M152A")).toEqual([
+        { type: "lab", day: "Tuesday", startTime: "10:00", endTime: "11:50" },
+        { type: "lab", day: "Thursday", startTime: "10:00", endTime: "11:50" },
+    ]);
+    // Mid-week discussion rather than the usual Friday one.
+    expect(find("Fall 2024", "ENGR 186")).toContainEqual(
+        { type: "discussion", day: "Wednesday", startTime: "14:00", endTime: "14:50" }
+    );
+    // Summer session runs on the hour.
+    expect(find("Summer 2025", "COM SCI 181")).toContainEqual(
+        { type: "lecture", day: "Monday", startTime: "14:00", endTime: "16:00" }
+    );
 });
 
-test("every discussion is on Friday", () => {
-    courses.forEach((course) => {
-        const discussions = course.schedule.filter((s) => s.type === "discussion");
-        expect(discussions).toHaveLength(1);
-        expect(discussions[0].day).toBe("Friday");
-    });
-});
+// Real schedules clash (Spring 2025 Friday: the 111 lab runs into the 188
+// discussion), and the calendar should split those blocks, not stack them.
+test("overlapping official meetings are laid out side by side", () => {
+    const friday = courses
+        .filter((c) => c.term === "Spring 2025")
+        .flatMap((c) => c.schedule
+            .filter((s) => s.day === "Friday")
+            .map((s) => ({
+                key: `${c.code} ${s.type}`,
+                startMinutes: timeToMinutes(s.startTime),
+                endMinutes: timeToMinutes(s.endTime),
+            })));
+    const layout = assignColumns(friday);
 
-// The placeholder slots are cycled by index specifically so a term's blocks
-// never land on top of each other; a bad cycle would silently stack them.
-test("placeholder times never collide within a term", () => {
-    const collisions = [];
-
-    TERMS.forEach(({ term }) => {
-        const byDay = {};
-        courses
-            .filter((c) => c.term === term)
-            .forEach((course) => {
-                course.schedule.forEach((slot) => {
-                    byDay[slot.day] = byDay[slot.day] || [];
-                    byDay[slot.day].push({
-                        start: timeToMinutes(slot.startTime),
-                        end: timeToMinutes(slot.endTime),
-                        label: `${course.code} ${slot.type}`,
-                    });
-                });
-            });
-
-        Object.entries(byDay).forEach(([day, slots]) => {
-            slots.sort((a, b) => a.start - b.start);
-            for (let i = 1; i < slots.length; i += 1) {
-                if (slots[i].start < slots[i - 1].end) {
-                    collisions.push(`${term} ${day}: ${slots[i - 1].label} / ${slots[i].label}`);
-                }
-            }
-        });
-    });
-
-    expect(collisions).toEqual([]);
+    const lab = layout.get("COM SCI 111 lab");
+    const dis = layout.get("COM SCI 188 discussion");
+    expect(lab.columns).toBe(2);
+    expect(dis.columns).toBe(2);
+    expect(lab.column).not.toBe(dis.column);
 });
 
 test("distinct courses in a term get distinct colours", () => {
@@ -147,27 +147,6 @@ test("groups years oldest-first with quarters in academic order", () => {
     expect(grouped[2].quarters).toEqual(["Winter", "Spring"]);
 });
 
-// A class should read as one class: every meeting at the same time of day,
-// differing only in which day it falls on.
-test("all of a course's meetings share one start time", () => {
-    courses.forEach((course) => {
-        const starts = new Set(course.schedule.map((s) => s.startTime));
-        expect(starts.size).toBe(1);
-
-        const days = course.schedule.map((s) => s.day);
-        expect(new Set(days).size).toBe(days.length);
-    });
-});
-
-test("every course in a term starts at a different hour", () => {
-    TERMS.forEach(({ term }) => {
-        const starts = courses
-            .filter((c) => c.term === term)
-            .map((c) => c.schedule[0].startTime);
-        expect(new Set(starts).size).toBe(starts.length);
-    });
-});
-
 test("builds hour rows covering the term's earliest and latest class", () => {
     const fall2024 = courses.filter((c) => c.term === "Fall 2024");
     const { slots, startMinutes } = buildTimeSlots(fall2024);
@@ -177,7 +156,9 @@ test("builds hour rows covering the term's earliest and latest class", () => {
 
     expect(startMinutes).toBeLessThanOrEqual(Math.min(...starts));
     expect(timeToMinutes(slots[slots.length - 1]) + 60).toBeGreaterThanOrEqual(Math.max(...ends));
-    expect(slots[0]).toBe("10:00");
+    // M51A discussion and 180 lecture start at 8am; 174A runs to 7:50pm.
+    expect(slots[0]).toBe("08:00");
+    expect(slots[slots.length - 1]).toBe("19:00");
 });
 
 test("falls back to a default range with no courses", () => {

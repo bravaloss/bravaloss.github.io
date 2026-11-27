@@ -10,16 +10,16 @@ test("renders nothing while closed", () => {
     expect(container).toBeEmptyDOMElement();
 });
 
-test("opens on the calendar for the most recent term", () => {
+test("opens on the calendar for the first term", () => {
     const { container } = render(<CourseworkModal open onClose={noop} />);
 
     expect(screen.getByRole("dialog", { name: "Coursework" })).toBeInTheDocument();
-    // "Spring 2026" is also a term pill, so check the header specifically.
-    expect(container.querySelector(".cw-head-title span")).toHaveTextContent("Spring 2026");
+    // "Fall 2024" is also a term pill, so check the header specifically.
+    expect(container.querySelector(".cw-head-title span")).toHaveTextContent("Fall 2024");
     expect(screen.getByRole("button", { name: "Calendar" })).toHaveClass("active");
     // One block per meeting: 2 lectures + 1 discussion each.
-    expect(screen.getAllByText("COM SCI 144")).toHaveLength(3);
-    expect(screen.getAllByText("COM SCI M151B")).toHaveLength(3);
+    expect(screen.getAllByText("COM SCI 174A")).toHaveLength(3);
+    expect(screen.getAllByText("ENGR 186")).toHaveLength(3);
 });
 
 describe("calendar/list toggle", () => {
@@ -42,7 +42,7 @@ describe("calendar/list toggle", () => {
         fireEvent.click(screen.getByRole("button", { name: "List" }));
 
         expect(screen.getByRole("button", { name: "List" })).toHaveClass("active");
-        expect(container.querySelectorAll(".cw-list-card")).toHaveLength(20);
+        expect(container.querySelectorAll(".cw-list-card")).toHaveLength(21);
         // Courses from terms other than the selected one are now present.
         expect(screen.getByText("COM SCI 174A")).toBeInTheDocument();
         expect(screen.getByText("COM SCI 144")).toBeInTheDocument();
@@ -65,7 +65,7 @@ describe("calendar/list toggle", () => {
         const { container } = render(<CourseworkModal open onClose={noop} />);
         fireEvent.click(screen.getByRole("button", { name: "List" }));
 
-        expect(container.querySelectorAll(".cw-list-desc")).toHaveLength(20);
+        expect(container.querySelectorAll(".cw-list-desc")).toHaveLength(21);
         expect(
             screen.getByText(/Geometric modeling, 3D viewing and projection/)
         ).toBeInTheDocument();
@@ -86,33 +86,43 @@ describe("calendar/list toggle", () => {
         expect(card).toHaveAttribute("rel", expect.stringContaining("noopener"));
 
         // Every card is a link, not just the first.
-        expect(screen.getAllByRole("link")).toHaveLength(20);
+        expect(screen.getAllByRole("link")).toHaveLength(21);
     });
 });
 
-test("renders two lectures plus a Friday discussion per course", () => {
+test("renders the official Spring 2026 meetings", () => {
     const { container } = render(<CourseworkModal open onClose={noop} />);
+    fireEvent.click(screen.getByRole("button", { name: "Spring 2026" }));
 
     const types = Array.from(container.querySelectorAll(".cw-block-type")).map((n) => n.textContent);
-    // Spring 2026 has 2 courses x (2 lectures + 1 discussion).
+    // 144 and M151B both lecture Mon/Wed with a Friday discussion.
     expect(types.filter((t) => t === "lecture")).toHaveLength(4);
+    expect(types.filter((t) => t === "discussion")).toHaveLength(2);
     expect(container.querySelectorAll(".cw-block")).toHaveLength(6);
-    // Discussions are the short blocks, and all of them sit in the Friday column.
-    expect(container.querySelectorAll(".cw-block-short")).toHaveLength(2);
 
     const friday = container.querySelectorAll(".cw-day")[4];
     expect(friday.querySelectorAll(".cw-block")).toHaveLength(2);
-    expect(friday.querySelectorAll(".cw-block-short")).toHaveLength(2);
+});
+
+test("puts clashing meetings side by side", () => {
+    const { container } = render(<CourseworkModal open onClose={noop} />);
+    // Winter 2026 Friday: 118 and 188 discussions are both 12-1:50pm.
+    fireEvent.click(screen.getByRole("button", { name: "Winter 2026" }));
+
+    const friday = container.querySelectorAll(".cw-day")[4];
+    const halves = Array.from(friday.querySelectorAll(".cw-block")).filter((b) => b.style.width === "50%");
+    expect(halves).toHaveLength(2);
+    expect(halves.map((b) => b.style.left).sort()).toEqual(["0%", "50%"]);
 });
 
 test("switching terms swaps the courses shown", () => {
     render(<CourseworkModal open onClose={noop} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Fall 2024" }));
+    fireEvent.click(screen.getByRole("button", { name: "Spring 2026" }));
 
-    expect(screen.getAllByText("COM SCI 174A")).toHaveLength(3);
-    expect(screen.getAllByText("COM SCI M51A")).toHaveLength(3);
-    expect(screen.queryByText("COM SCI 144")).not.toBeInTheDocument();
+    expect(screen.getAllByText("COM SCI 144")).toHaveLength(3);
+    expect(screen.getAllByText("COM SCI M151B")).toHaveLength(3);
+    expect(screen.queryByText("COM SCI 174A")).not.toBeInTheDocument();
 });
 
 test("marks the active term in the sidebar", () => {
@@ -120,12 +130,14 @@ test("marks the active term in the sidebar", () => {
 
     const active = container.querySelectorAll(".cw-quarter.active");
     expect(active).toHaveLength(1);
-    expect(active[0]).toHaveTextContent("Spring");
+    expect(active[0]).toHaveTextContent("Fall");
 });
 
-test("flags that the times are placeholders", () => {
+test("drops the placeholder note once every time is official", () => {
     const { container } = render(<CourseworkModal open onClose={noop} />);
-    expect(container.querySelector(".cw-note")).toBeInTheDocument();
+    expect(container.querySelector(".cw-note")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "List" }));
+    expect(container.querySelector(".cw-note")).not.toBeInTheDocument();
 });
 
 test("closes on the close button, Escape, and backdrop click", () => {
