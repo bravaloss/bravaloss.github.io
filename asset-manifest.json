@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.1261ea34.css",
-    "main.js": "/static/js/main.aafcdea9.js",
+    "main.css": "/static/css/main.cb313e82.css",
+    "main.js": "/static/js/main.39ec7434.js",
     "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/colmap_demo.gif": "/static/media/colmap_demo.149654b8b21fa20bfdd5.gif",
     "static/media/poster.png": "/static/media/poster.01eb72c7983c255417c9.png",
@@ -10,11 +10,11 @@
     "static/media/174a.png": "/static/media/174a.ff89858f359d6593413f.png",
     "static/media/msft.png": "/static/media/msft.1f41af66fa0f4f7215e8.png",
     "static/media/demo_gif.gif": "/static/media/demo_gif.498ef04ef5acf9a257fb.gif",
-    "static/media/grad.JPEG": "/static/media/grad.82adcb2d01f37e25b2e2.JPEG",
     "static/media/ai_assist.png": "/static/media/ai_assist.edd66a5ac47cb8c4e575.png",
     "static/media/physics.png": "/static/media/physics.1eea7e192d0d75003f15.png",
     "static/media/gui2.png": "/static/media/gui2.11dfe8232dd89d1482b0.png",
     "static/media/raftwars_recording.webp": "/static/media/raftwars_recording.aa31f7a5fb865ee05abe.webp",
+    "static/media/tennis.jpg": "/static/media/tennis.02a3699438afe124beb1.jpg",
     "static/media/barista.png": "/static/media/barista.98be14e0f30ea467d671.png",
     "static/media/barista_dark.png": "/static/media/barista_dark.cad0f36815f23b2a3d42.png",
     "static/media/architecture.png": "/static/media/architecture.57d1105a9a4885f963f6.png",
@@ -24,11 +24,11 @@
     "static/media/email.png": "/static/media/email.ac53f9a0f6f8afb24968.png",
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "index.html": "/index.html",
-    "main.1261ea34.css.map": "/static/css/main.1261ea34.css.map",
-    "main.aafcdea9.js.map": "/static/js/main.aafcdea9.js.map"
+    "main.cb313e82.css.map": "/static/css/main.cb313e82.css.map",
+    "main.39ec7434.js.map": "/static/js/main.39ec7434.js.map"
   },
   "entrypoints": [
-    "static/css/main.1261ea34.css",
-    "static/js/main.aafcdea9.js"
+    "static/css/main.cb313e82.css",
+    "static/js/main.39ec7434.js"
   ]
 }
