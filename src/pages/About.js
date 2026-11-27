@@ -3,66 +3,10 @@ import "../styles.css"
 
 import NavBar from '../components/NavBar';
 import Contact from '../components/Contact';
+import CourseworkModal from '../components/CourseworkModal';
 
 import grad from '../assets/grad.JPEG';
 
-const COURSEWORK = [
-    {
-        term: "Fall 2024",
-        courses: [
-            "COM SCI 174A: Introduction to Computer Graphics",
-            "COM SCI 180: Introduction to Algorithms and Complexity",
-            "COM SCI M51A: Logic Design of Digital Systems",
-        ],
-    },
-    {
-        term: "Winter 2025",
-        courses: [
-            "COM SCI 143: Data Management Systems",
-            "COM SCI 35L: Software Construction",
-            "COM SCI M152A: Introductory Digital Design Laboratory",
-            "EC ENGR 131A: Probability and Statistics",
-        ],
-    },
-    {
-        term: "Spring 2025",
-        courses: [
-            "COM SCI 111: Operating Systems Principles",
-            "COM SCI 161: Fundamentals of Artificial Intelligence",
-            "COM SCI 188: Human-Computer Interaction",
-            "EC ENGR M148: Introduction to Data Science",
-        ],
-    },
-    {
-        term: "Summer 2025",
-        courses: [
-            "COM SCI 181: Theory of Computing",
-        ],
-    },
-    {
-        term: "Fall 2025",
-        courses: [
-            "COM SCI 131: Programming Languages",
-            "COM SCI 163: Deep Learning for Computer Vision",
-            "ENGR 110: Introduction to Technology Management and Economics for Engineers",
-        ],
-    },
-    {
-        term: "Winter 2026",
-        courses: [
-            "COM SCI 118: Computer Network Fundamentals",
-            "COM SCI 130: Software Engineering",
-            "COM SCI 188: Introduction to Robotics",
-        ],
-    },
-    {
-        term: "Spring 2026",
-        courses: [
-            "COM SCI 144: Web Applications",
-            "COM SCI M151B: Computer Systems Architecture",
-        ],
-    },
-];
 
 const About = () => {
     // Play the photo animation only once per session; skip it on later visits.
@@ -109,33 +53,19 @@ const About = () => {
                     </ul>
                     <br></br>
                     <p>{/* TODO: list your hobbies and interests. */}Outside of computer science, you can find me working on my one-handed backhand, trying out different foods, and walking my dogs!</p>
-                                        <button
+                    <button
                         type="button"
                         className="coursework-toggle"
-                        aria-expanded={showCoursework}
-                        onClick={() => setShowCoursework((v) => !v)}
+                        onClick={() => setShowCoursework(true)}
                     >
-                        Coursework <span className="coursework-caret">{showCoursework ? "▾" : "▸"}</span>
+                        View Coursework <span aria-hidden="true">&rarr;</span>
                     </button>
-                    {showCoursework && (
-                        <div className="coursework">
-                            {COURSEWORK.map((group) => (
-                                <div className="coursework-term" key={group.term}>
-                                    <h4>{group.term}</h4>
-                                    <ul>
-                                        {group.courses.map((course) => (
-                                            <li key={course}>{course}</li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))}
-                        </div>
-                    )}
                 </div>
                 
                 
             </div>
         </div>
+        <CourseworkModal open={showCoursework} onClose={() => setShowCoursework(false)} />
         <Contact />
         </>
     )
