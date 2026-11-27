@@ -563,6 +563,181 @@ nav ul li:last-child a:hover {
     opacity: 1;
 }
 
+/* Preview play button, centred over the artwork. Faint until hovered so the
+   art stays the focus; always visible while playing or on touch screens. */
+.np-play {
+    position: absolute;
+    /* .np-meta is positioned, comes later in the DOM and stretches back over
+       the art panel (its padding only pushes the text aside), so without this
+       it sits on top and swallows every click aimed at the button. */
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background-color: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    cursor: pointer;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.np-card:hover .np-play,
+.np-play:focus-visible,
+.np-play.np-play-active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.np-play:hover {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.np-play:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Volume slider pinned to the bottom-right of the screen, only rendered
+   while a preview plays. The dark pill keeps the white-grey slider readable
+   on both themes. The filled part of the track follows --np-volume. */
+.np-volume-dock {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    background-color: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    color: #e5e7eb;
+    animation: npVolumeIn 0.2s ease;
+}
+
+@keyframes npVolumeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.np-dock-pause {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background-color: rgba(229, 231, 235, 0.15);
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.np-dock-pause:hover {
+    background-color: rgba(229, 231, 235, 0.3);
+}
+
+.np-dock-pause:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.np-volume-icon {
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+.np-volume {
+    width: 110px;
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.np-volume::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(
+        to right,
+        rgba(229, 231, 235, 0.95) 0%,
+        rgba(229, 231, 235, 0.95) var(--np-volume, 50%),
+        rgba(229, 231, 235, 0.3) var(--np-volume, 50%),
+        rgba(229, 231, 235, 0.3) 100%
+    );
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+.np-volume::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    margin-top: -3px;
+    border: none;
+    border-radius: 9999px;
+    background: #f3f4f6;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.np-volume::-moz-range-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(229, 231, 235, 0.3);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+.np-volume::-moz-range-progress {
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(229, 231, 235, 0.95);
+}
+
+.np-volume::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 9999px;
+    background: #f3f4f6;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.np-volume:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .np-volume-dock {
+        animation: none;
+    }
+}
+
+@media (hover: none) {
+    .np-play {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
 .np-meta {
     position: relative;
     flex: 1;

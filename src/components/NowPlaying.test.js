@@ -7,6 +7,9 @@ process.env.REACT_APP_LASTFM_API_KEY = "test-key";
 process.env.REACT_APP_LASTFM_USER = "testuser";
 
 const NowPlaying = require("./NowPlaying").default;
+const { PreviewPlayerProvider } = require("./PreviewPlayer");
+
+const renderWithPlayer = (ui) => render(ui, { wrapper: PreviewPlayerProvider });
 
 const PLACEHOLDER = "https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png";
 
@@ -185,4 +188,132 @@ test("renders nothing when the user has never scrobbled", async () => {
     await flush();
     expect(global.fetch).toHaveBeenCalled();
     expect(container).toBeEmptyDOMElement();
+});
+
+// Route Last.fm and iTunes requests to separate bodies.
+const mockFetchByHost = (lastfmBody, itunesBody) => {
+    global.fetch = jest.fn((url) => Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve(url.startsWith("https://itunes.apple.com/") ? itunesBody : lastfmBody),
+    }));
+};
+
+const itunesResult = (overrides = {}) => ({
+    resultCount: 1,
+    results: [{
+        artistName: "Mitski",
+        trackName: "Nobody",
+        previewUrl: "https://audio-ssl.itunes.apple.com/preview.m4a",
+        ...overrides,
+    }],
+});
+
+test("offers a preview button when iTunes has a matching clip", async () => {
+    mockFetchByHost(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })), itunesResult());
+    renderWithPlayer(<NowPlaying />);
+
+    const button = await screen.findByRole("button", { name: /play 30-second preview of nobody/i });
+    expect(button).toBeInTheDocument();
+    const itunesUrl = global.fetch.mock.calls.map((c) => c[0]).find((u) => u.startsWith("https://itunes.apple.com/"));
+    expect(itunesUrl).toContain("term=Mitski+Nobody");
+});
+
+test("toggles preview playback", async () => {
+    const play = jest.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(function () {
+        this.dispatchEvent(new Event("play"));
+        return Promise.resolve();
+    });
+    const pause = jest.spyOn(window.HTMLMediaElement.prototype, "pause").mockImplementation(function () {
+        this.dispatchEvent(new Event("pause"));
+    });
+    jest.spyOn(window.HTMLMediaElement.prototype, "paused", "get").mockImplementation(() => pause.mock.calls.length >= play.mock.calls.length);
+
+    mockFetchByHost(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })), itunesResult());
+    renderWithPlayer(<NowPlaying />);
+
+    const button = await screen.findByRole("button", { name: /play 30-second preview/i });
+    act(() => { button.click(); });
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole("button", { name: /pause preview/i, pressed: true })).toHaveAttribute("aria-pressed", "true");
+
+    act(() => { screen.getByRole("button", { name: /pause preview/i, pressed: true }).click(); });
+    expect(pause).toHaveBeenCalled();
+    expect(await screen.findByRole("button", { name: /play 30-second preview/i })).toBeInTheDocument();
+});
+
+test("hides the preview button when iTunes only has other artists", async () => {
+    mockFetchByHost(
+        response(trackFixture({ date: { uts: "1700000000", "#text": "" } })),
+        itunesResult({ artistName: "Someone Else" })
+    );
+    renderWithPlayer(<NowPlaying />);
+
+    expect(await screen.findByText("Nobody")).toBeInTheDocument();
+    await flush();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+});
+
+test("shows a volume slider only while the preview plays", async () => {
+    const { fireEvent } = require("@testing-library/react");
+    let isPaused = true;
+    jest.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(function () {
+        isPaused = false;
+        this.dispatchEvent(new Event("play"));
+        return Promise.resolve();
+    });
+    jest.spyOn(window.HTMLMediaElement.prototype, "pause").mockImplementation(function () {
+        isPaused = true;
+        this.dispatchEvent(new Event("pause"));
+    });
+    jest.spyOn(window.HTMLMediaElement.prototype, "paused", "get").mockImplementation(() => isPaused);
+
+    mockFetchByHost(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })), itunesResult());
+    renderWithPlayer(<NowPlaying />);
+
+    const button = await screen.findByRole("button", { name: /play 30-second preview/i });
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+
+    act(() => { button.click(); });
+    const slider = await screen.findByRole("slider", { name: /preview volume/i });
+    expect(slider).toHaveValue("0.5");
+    // Docked to the viewport corner, not inside the widget card.
+    expect(slider.closest(".np-volume-dock")).toBeInTheDocument();
+    expect(slider.closest(".np-card")).toBeNull();
+
+    fireEvent.change(slider, { target: { value: "0.2" } });
+    expect(screen.getByRole("slider")).toHaveValue("0.2");
+
+    act(() => { screen.getByRole("button", { name: /pause preview/i, pressed: true }).click(); });
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+});
+
+test("keeps playing after the widget unmounts, with the dock still in control", async () => {
+    let isPaused = true;
+    jest.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(function () {
+        isPaused = false;
+        this.dispatchEvent(new Event("play"));
+        return Promise.resolve();
+    });
+    const pause = jest.spyOn(window.HTMLMediaElement.prototype, "pause").mockImplementation(function () {
+        isPaused = true;
+        this.dispatchEvent(new Event("pause"));
+    });
+    jest.spyOn(window.HTMLMediaElement.prototype, "paused", "get").mockImplementation(() => isPaused);
+
+    mockFetchByHost(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })), itunesResult());
+    // Stand-in for navigating away: the provider stays, the widget goes.
+    const { rerender } = render(<PreviewPlayerProvider><NowPlaying /></PreviewPlayerProvider>);
+
+    const button = await screen.findByRole("button", { name: /play 30-second preview/i });
+    act(() => { button.click(); });
+    await screen.findByRole("slider", { name: /preview volume/i });
+
+    rerender(<PreviewPlayerProvider><div>About page</div></PreviewPlayerProvider>);
+    expect(screen.queryByText("Nobody")).not.toBeInTheDocument();
+    expect(pause).not.toHaveBeenCalled();
+    expect(screen.getByRole("slider", { name: /preview volume/i })).toBeInTheDocument();
+
+    act(() => { screen.getByRole("button", { name: /pause preview of nobody/i }).click(); });
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
 });

@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 // Point at the browser bundle so both webpack and Jest get the canvas version.
 import ColorThief from "colorthief/dist/color-thief.umd.js";
 import "../styles.css";
+import { usePreviewPlayer } from "./PreviewPlayer";
 
 const API_URL = "https://ws.audioscrobbler.com/2.0/";
 const API_KEY = process.env.REACT_APP_LASTFM_API_KEY;
@@ -162,6 +163,70 @@ const useDominantColor = (artUrl) => {
     return color;
 };
 
+const ITUNES_SEARCH_URL = "https://itunes.apple.com/search";
+
+const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+// Look up a 30-second preview clip on the iTunes Search API (no key needed).
+// Resolves to null when nothing matches the artist closely enough.
+const usePreviewUrl = (artist, name) => {
+    const [previewUrl, setPreviewUrl] = useState(null);
+
+    useEffect(() => {
+        setPreviewUrl(null);
+        if (!artist || !name) {
+            return undefined;
+        }
+
+        let cancelled = false;
+        const controller = new AbortController();
+        const params = new URLSearchParams({
+            term: `${artist} ${name}`,
+            media: "music",
+            entity: "song",
+            limit: "5",
+        });
+
+        (async () => {
+            try {
+                const res = await fetch(`${ITUNES_SEARCH_URL}?${params.toString()}`, { signal: controller.signal });
+                const data = await res.json();
+                if (cancelled || !data || !Array.isArray(data.results)) {
+                    return;
+                }
+                // Search is fuzzy, so require the artist to match before
+                // trusting a result — a wrong song is worse than no button.
+                const wanted = normalize(artist);
+                const match = data.results.find((r) => r.previewUrl && r.artistName && (
+                    normalize(r.artistName).includes(wanted) || wanted.includes(normalize(r.artistName))
+                ));
+                setPreviewUrl(match ? match.previewUrl : null);
+            } catch (e) {
+                // No preview is a fine outcome; the widget works without it.
+            }
+        })();
+
+        return () => {
+            cancelled = true;
+            controller.abort();
+        };
+    }, [artist, name]);
+
+    return previewUrl;
+};
+
+const PlayIcon = () => (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <path d="M8 5v14l11-7z" fill="currentColor" />
+    </svg>
+);
+
+const PauseIcon = () => (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor" />
+    </svg>
+);
+
 const NowPlaying = ({ introDelay = 0 }) => {
     const [track, setTrack] = useState(null);
     const [artLoaded, setArtLoaded] = useState(false);
@@ -169,6 +234,9 @@ const NowPlaying = ({ introDelay = 0 }) => {
     const fadeDelayRef = useRef(null);
     const isDark = useIsDark();
     const dominantColor = useDominantColor(track && track.art);
+    const previewUrl = usePreviewUrl(track && track.artist, track && track.name);
+    // Null when rendered outside PreviewPlayerProvider; the button just hides.
+    const player = usePreviewPlayer();
 
     // Fixed per mount so the columns don't re-randomise on every render.
     const columns = useMemo(
@@ -296,6 +364,21 @@ const NowPlaying = ({ introDelay = 0 }) => {
                             onLoad={() => setArtLoaded(true)}
                         />
                     )}
+                    {previewUrl && player && (() => {
+                        const playing = player.isPlaying(previewUrl);
+                        return (
+                            <button
+                                type="button"
+                                className={`np-play${playing ? " np-play-active" : ""}`}
+                                onClick={() => player.toggle(previewUrl, track.name)}
+                                aria-label={playing ? `Pause preview of ${track.name}` : `Play 30-second preview of ${track.name}`}
+                                aria-pressed={playing}
+                                title={playing ? "Pause preview" : "Play 30s preview"}
+                            >
+                                {playing ? <PauseIcon /> : <PlayIcon />}
+                            </button>
+                        );
+                    })()}
                 </div>
                 <div className="np-meta">
                     <div className="np-status">{label}</div>
