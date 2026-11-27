@@ -2,6 +2,21 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Environment variables
+
+The home page "now playing / last played" widget reads from the Last.fm API. Copy
+`.env.example` to `.env.local` and fill in:
+
+| Variable | Description |
+| --- | --- |
+| `REACT_APP_LASTFM_API_KEY` | API key from https://www.last.fm/api/account/create |
+| `REACT_APP_LASTFM_USER` | Your Last.fm username |
+
+The widget renders nothing if either is unset, so the site still builds without
+them. Because this is a static site, `npm run build` inlines these values into
+the bundle — the key is public once deployed, which is acceptable for the
+read-only `user.getrecenttracks` call.
+
 ## Available Scripts
 
 In the project directory, you can run:

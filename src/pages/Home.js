@@ -4,6 +4,7 @@ import "../styles.css"
 import { Link } from 'react-router-dom';
 import NavBar from '../components/NavBar';
 import Contact from '../components/Contact';
+import NowPlaying from '../components/NowPlaying';
 
 import msft from '../assets/msft.png';
 
@@ -47,7 +48,11 @@ const Home = () => {
                     <br></br>
                     <p className="fadein frame2">While you're here, feel free to check out what I've been up to, from <Link to='/work'>professional projects</Link> to <Link to='/about'>personal passions</Link>.</p>
                 </div>
-                <img className="fadein" src={msft} alt="Benjamin Avalos."></img>
+                <div className="home-photo">
+                    <img className="fadein" src={msft} alt="Benjamin Avalos."></img>
+                    {/* The photo finishes fading at 4.5s; leave a beat after it. */}
+                    <NowPlaying introDelay={skipIntro ? 0 : 5400} />
+                </div>
             </div>
         </div>
         <Contact />

@@ -487,6 +487,211 @@ nav ul li:last-child a:hover {
     }
 }
 
+/* ========================= Now Playing ========================= */
+
+.now-playing {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    background-color: transparent;
+}
+
+.np-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 448px;
+    padding: 12px;
+    border-radius: 16px;
+    overflow: visible;
+    /* Overridden inline with the album art's dominant colour. */
+    background-color: transparent;
+    color: var(--np-fg, var(--text-primary));
+}
+
+/* Shown until the artwork's dominant colour is available. */
+.np-card.np-card-plain {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid #e5e7eb;
+    color: #000000;
+}
+
+:root[data-theme="dark"] .np-card.np-card-plain {
+    background-color: rgba(42, 42, 42, 0.8);
+    border-color: #374151;
+    color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] .np-card.np-card-plain {
+        background-color: rgba(42, 42, 42, 0.8);
+        border-color: #374151;
+        color: #ffffff;
+    }
+}
+
+/* Artwork fills the left quarter of the card, flush to its edges. */
+.np-art-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 25%;
+    border-radius: 16px 0 0 16px;
+    overflow: hidden;
+    background-color: rgba(75, 85, 99, 0.4);
+}
+
+/* Scoped to outrank `.home-page img`, which would otherwise impose the
+   landing photo's own sizing (height: 28vw) on the artwork and blow it up
+   far past the panel. */
+.np-art-panel .np-art {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+}
+
+.np-art-panel .np-art.np-art-loaded {
+    opacity: 1;
+}
+
+.np-meta {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding-left: calc(25% + 0.5rem);
+    background-color: transparent;
+    color: inherit;
+}
+
+.np-status {
+    margin-bottom: 4px;
+    background-color: transparent;
+    color: inherit;
+    opacity: 0.8;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+}
+
+.np-title {
+    display: block;
+    background-color: transparent;
+    color: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 28px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: filter 0.3s ease;
+}
+
+.np-title:hover {
+    color: inherit;
+    filter: blur(3px);
+}
+
+.np-artist {
+    background-color: transparent;
+    color: inherit;
+    opacity: 0.9;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.np-album {
+    background-color: transparent;
+    color: inherit;
+    opacity: 0.7;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Dot-matrix visualizer, only rendered while a track is live. */
+.np-visualizer {
+    position: absolute;
+    bottom: 0;
+    left: calc(25% + 0.5rem);
+    right: 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2px;
+    height: 24px;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: transparent;
+    color: inherit;
+}
+
+.np-vis-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2px;
+    padding-bottom: 4px;
+    background-color: transparent;
+}
+
+.np-vis-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0;
+}
+
+@keyframes npVisualizer1 {
+    0%, 5% { opacity: 0; }
+    6%, 100% { opacity: 0.15; }
+}
+
+@keyframes npVisualizer2 {
+    0%, 20% { opacity: 0; }
+    21%, 100% { opacity: 0.15; }
+}
+
+@keyframes npVisualizer3 {
+    0%, 40% { opacity: 0; }
+    41%, 100% { opacity: 0.15; }
+}
+
+@keyframes npVisualizer4 {
+    0%, 65% { opacity: 0; }
+    66%, 100% { opacity: 0.15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .np-vis-dot {
+        animation: none !important;
+        opacity: 0.15;
+    }
+}
+
+@media (max-width: 800px) {
+    /* Match the stacked landing image, which drops to 80% width. */
+    .now-playing {
+        width: 80%;
+    }
+}
+
+
 /* ========================= General ========================= */
 
 .content {
@@ -597,6 +802,21 @@ nav ul li:last-child a:hover {
     box-shadow: var(--shadow-md);
 }
 
+/* The landing photo and the Last.fm widget stack as one column. The 46% cap
+   lives here so the image keeps the width it had before it was wrapped. */
+.home-page .home-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 46%;
+}
+
+/* Direct child only, so the widget's album art is left alone. */
+.home-page .home-photo > img {
+    max-width: 100%;
+}
+
 @media (max-width: 800px) {
     .home-page {
         flex-direction: column-reverse;
@@ -608,6 +828,16 @@ nav ul li:last-child a:hover {
         height: auto;
         animation-delay: 0s;
         padding-top: 0;
+    }
+
+    .home-page .home-photo {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Re-assert the 80% cap, which the wrapper rule above outranks. */
+    .home-page .home-photo > img {
+        max-width: 80%;
     }
 
     .home-page .intro-text {
