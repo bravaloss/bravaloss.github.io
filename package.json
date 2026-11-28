@@ -1,7 +1,7 @@
 {
   "name": "bravalos-portfolio",
   "version": "0.1.0",
-  "homepage": "https://bravaloss.github.io",
+  "homepage": "https://www.bravalos.com",
   "private": true,
   "dependencies": {
     "@testing-library/jest-dom": "^5.17.0",

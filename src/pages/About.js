@@ -37,7 +37,7 @@ const About = () => {
                 <div className="about-text">
                     <h2>Hi, I'm Benjamin!</h2>
                     <br></br>
-                    {/* TODO: update your year/major and the details below. */}
+                    
                     <p>I'm a recent <a href="https://www.ucla.edu/" target="_blank" rel="noopener noreferrer">UCLA</a> 2026  graduate studying Computer Science.</p>
                     <ul>
                         {/* <li>I serve as [role] for <a href="#" target="_blank" rel="noopener noreferrer">Organization Name</a>, where I [what you do].</li> */}
@@ -46,13 +46,13 @@ const About = () => {
                     <br></br>
                     <p>In the past,</p>
                     <ul>
-                        {/* TODO: replace with your own past experiences. */}
+                        
                         <li>I interned at <a href="https://www.microsoft.com/en-us" target="_blank" rel="noopener noreferrer">Microsoft</a>, where I utilized agile methodologies to facilitate ideation and prototyping throughout the product lifecycle.</li>
-                        <li>I was a top 500 player in <a href="https://overwatch.blizzard.com/en-us/" target="_blank" rel="noopener noreferrer">Overwatch</a> in 2016, where I competed in amateur division leagues and peaked in the top 50 players in North America!  </li>
+                        {/* <li>I was a top 500 player in <a href="https://overwatch.blizzard.com/en-us/" target="_blank" rel="noopener noreferrer">Overwatch</a> in 2016, where I competed in amateur division leagues and peaked in the top 50 players in North America!  </li> */}
                         <li>I was involved with <a href="https://www.lspace.asu.edu/" target="_blank" rel="noopener noreferrer">NASA L'SPACE Mission Concept Academy</a>, where I was the Science subteam leader and designed a space mission involving in-situ resources in lunar polar regions.</li>
                     </ul>
                     <br></br>
-                    <p>{/* TODO: list your hobbies and interests. */}Outside of computer science, you can find me working on my one-handed backhand, trying out different foods, and walking my dogs!</p>
+                    <p>Outside of computer science, you can find me working on my one-handed backhand, trying out different foods, and walking my dogs!</p>
                     <button
                         type="button"
                         className="coursework-toggle"

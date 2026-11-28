@@ -39,8 +39,7 @@ const Home = () => {
                     <br></br>
                     <p className="fadein frame2">I'm also a</p>
                     <ul className="fadein frame2">
-                        {/* TODO: replace these with your own roles/experiences. */}
-                        <li>previous intern at <a href="microsoft.com" target="_blank" rel="noopener noreferrer">Microsoft & Cyborg Mobile</a></li>
+                        <li>previous intern at <a href="https://microsoft.com" target="_blank" rel="noopener noreferrer">Microsoft</a> &  <a href="https://www.cyborgmobile.com/" target="_blank" rel="noopener noreferrer">Cyborg Mobile</a></li>
                         <li>member of <a href="https://www.ieeebruins.com/" target="_blank" rel="noopener noreferrer">UCLA IEEE </a> and 
                         <a href="https://www.instagram.com/bruinclubtennis/" target="_blank" rel="noopener noreferrer"> Bruin Club Tennis</a></li>
                         <li>and a video game & food enthusiast!</li>

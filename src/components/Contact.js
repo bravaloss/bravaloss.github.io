@@ -10,7 +10,7 @@ const Contact = () => {
         <>
             <div className="contact">
                 <div className="flavor">
-                    <p>{/* TODO: add a short, personal blurb here. */}Have a question, an opportunity, or just want to say hi?</p>
+                    <p>Have a question, an opportunity, or just want to say hi?</p>
                     <h2>get in touch &#10230;</h2>
                 </div>
                 <div className="info">
@@ -18,7 +18,7 @@ const Contact = () => {
                     <div className="contactList">
                         <div className="item">
                             <img src={email} alt="email icon"></img>
-                            <a href= "mailto:bravalos@ucla.edu">bravalos@ucla.edu</a>
+                            <a href= "mailto:bravalos@ucla.edu">ben@bravalos.com</a>
                         </div>
                         <div className="item">
                             <img src={linkedin} alt="linkedin logo"></img>
