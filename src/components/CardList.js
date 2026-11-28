@@ -28,26 +28,6 @@ const icpDark = `${process.env.PUBLIC_URL}/icp_dark.svg`;
 const CardList = () => {
     const projects = [
         {
-            link: "https://github.com/bravaloss/Wordle-Calculator",
-            linkText: "GitHub",
-            title: "Wordle Solver",
-            images: [
-                { src: wordleLogo, alt: "Wordle Solver logo." },
-                { src: wordleGui, alt: "Screenshot of the Wordle Solver GUI." },
-                
-            ],
-            description: (
-                <>
-                A Python solver that reads your Wordle board on-screen in real time and
-                suggests optimal guesses. It captures a screenshot, detects tile colors
-                (green/yellow/gray) with computer vision, filters the word list against the
-                accumulated constraints, and ranks candidates by positional letter frequency.
-                Includes a GUI with a hands-free auto-monitor mode and Retina/high-DPI support.
-                </>
-            ),
-            tools: "Python, OpenCV, PyAutoGUI, NumPy, PyQt5"
-        },
-        {
             link: "https://github.com/bravaloss/excalidraw",
             linkText: "GitHub",
             title: "Rabbit Hole",
@@ -71,6 +51,26 @@ const CardList = () => {
                 </>
             ),
             tools: "TypeScript, React, Excalidraw, Google Search API"
+        },
+        {
+            link: "https://github.com/bravaloss/Wordle-Calculator",
+            linkText: "GitHub",
+            title: "Wordle Solver",
+            images: [
+                { src: wordleLogo, alt: "Wordle Solver logo." },
+                { src: wordleGui, alt: "Screenshot of the Wordle Solver GUI." },
+                
+            ],
+            description: (
+                <>
+                A Python solver that reads your Wordle board on-screen in real time and
+                suggests optimal guesses. It captures a screenshot, detects tile colors
+                (green/yellow/gray) with computer vision, filters the word list against the
+                accumulated constraints, and ranks candidates by positional letter frequency.
+                Includes a GUI with a hands-free auto-monitor mode and Retina/high-DPI support.
+                </>
+            ),
+            tools: "Python, OpenCV, PyAutoGUI, NumPy, PyQt5"
         },
         {
             link: "https://github.com/bravaloss/ucla-dining-app", 
