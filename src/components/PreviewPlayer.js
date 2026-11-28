@@ -6,6 +6,9 @@ import React, { createContext, useContext, useEffect, useRef, useState } from "r
 // leaving the page the widget is on.
 const PreviewPlayerContext = createContext(null);
 
+// Keep in step with the npVolumeIn duration in styles.css.
+const DOCK_EXIT_MS = 200;
+
 export const usePreviewPlayer = () => useContext(PreviewPlayerContext);
 
 const PauseIcon = () => (
@@ -29,6 +32,28 @@ export const PreviewPlayerProvider = ({ children }) => {
     // Kept across clips so a chosen level sticks for the next preview.
     const [volume, setVolumeState] = useState(0.5);
     const volumeRef = useRef(volume);
+    // The dock outlives `playing` by one animation so it can fade out instead
+    // of being unmounted mid-frame.
+    const [dockMounted, setDockMounted] = useState(false);
+    const [dockClosing, setDockClosing] = useState(false);
+
+    useEffect(() => {
+        if (playing) {
+            setDockClosing(false);
+            setDockMounted(true);
+            return undefined;
+        }
+        if (!dockMounted) {
+            return undefined;
+        }
+        setDockClosing(true);
+        const timer = setTimeout(() => {
+            setDockMounted(false);
+            setDockClosing(false);
+        }, DOCK_EXIT_MS);
+        // Resuming before it finishes cancels the exit.
+        return () => clearTimeout(timer);
+    }, [playing, dockMounted]);
 
     useEffect(() => () => {
         if (audioRef.current) {
@@ -88,8 +113,12 @@ export const PreviewPlayerProvider = ({ children }) => {
             {children}
             {/* Rendered here, outside every page, so no transformed ancestor
                 (like the widget's fade-in) can capture position: fixed. */}
-            {playing && current && (
-                <div className="np-volume-dock" role="group" aria-label="Preview player">
+            {dockMounted && current && (
+                <div
+                    className={`np-volume-dock${dockClosing ? " np-dock-closing" : ""}`}
+                    role="group"
+                    aria-label="Preview player"
+                >
                     <button
                         type="button"
                         className="np-dock-pause"

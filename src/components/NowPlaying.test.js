@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 
 // NowPlaying reads these at module load, so they must be set before the require
 // below (ES imports are hoisted, so this file can't use `import` for it).
@@ -284,7 +284,9 @@ test("shows a volume slider only while the preview plays", async () => {
     expect(screen.getByRole("slider")).toHaveValue("0.2");
 
     act(() => { screen.getByRole("button", { name: /pause preview/i, pressed: true }).click(); });
-    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+    // The dock is held briefly so it can fade out, then unmounts.
+    expect(screen.getByRole("slider").closest(".np-volume-dock")).toHaveClass("np-dock-closing");
+    await waitFor(() => expect(screen.queryByRole("slider")).not.toBeInTheDocument());
 });
 
 test("keeps playing after the widget unmounts, with the dock still in control", async () => {
@@ -315,5 +317,5 @@ test("keeps playing after the widget unmounts, with the dock still in control", 
 
     act(() => { screen.getByRole("button", { name: /pause preview of nobody/i }).click(); });
     expect(pause).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("slider")).not.toBeInTheDocument());
 });

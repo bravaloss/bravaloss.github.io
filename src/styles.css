@@ -75,6 +75,14 @@
     transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
 
+/* The `*` reset above hits inline SVGs too: its background turns them into
+   solid squares, and its color overrides the colour their button sets, so
+   fill="currentColor" resolves to --text-secondary instead of inheriting. */
+svg {
+    background-color: transparent;
+    color: inherit;
+}
+
 h1 {
     margin-top: 10%;
     font-weight: 700;
@@ -608,7 +616,22 @@ nav ul li:last-child a:hover {
 /* Volume slider pinned to the bottom-right of the screen, only rendered
    while a preview plays. The dark pill keeps the white-grey slider readable
    on both themes. The filled part of the track follows --np-volume. */
+/* The dock floats over the page, so it carries its own light/dark tokens
+   rather than the site's surface variables. Light theme gets a pale pill with
+   dark controls; dark theme keeps the charcoal pill. */
 .np-volume-dock {
+    --np-dock-bg: rgba(255, 255, 255, 0.92);
+    --np-dock-border: var(--border);
+    --np-dock-shadow: var(--shadow-md);
+    --np-dock-fg: var(--text-primary);
+    --np-dock-btn: rgba(56, 63, 48, 0.1);
+    --np-dock-btn-hover: rgba(56, 63, 48, 0.2);
+    --np-dock-fill: var(--purple);
+    --np-dock-track: rgba(56, 63, 48, 0.18);
+    --np-dock-thumb: var(--purple);
+    --np-dock-thumb-ring: rgba(56, 63, 48, 0.25);
+    --np-dock-focus: var(--purple);
+
     position: fixed;
     right: 20px;
     bottom: 20px;
@@ -617,13 +640,60 @@ nav ul li:last-child a:hover {
     align-items: center;
     gap: 8px;
     padding: 8px 14px;
+    border: 1px solid var(--np-dock-border);
     border-radius: 9999px;
-    background-color: rgba(17, 24, 39, 0.7);
+    background-color: var(--np-dock-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-    color: #e5e7eb;
-    animation: npVolumeIn 0.2s ease;
+    box-shadow: var(--np-dock-shadow);
+    color: var(--np-dock-fg);
+    /* `both` holds the keyframe styles outside the run, so the dock can't
+       flash at full opacity before the animation starts. */
+    animation: npVolumeIn 0.2s ease both;
+}
+
+:root[data-theme="dark"] .np-volume-dock {
+    --np-dock-bg: rgba(17, 24, 39, 0.7);
+    --np-dock-border: rgba(255, 255, 255, 0.08);
+    --np-dock-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    --np-dock-fg: #e5e7eb;
+    --np-dock-btn: rgba(229, 231, 235, 0.15);
+    --np-dock-btn-hover: rgba(229, 231, 235, 0.3);
+    --np-dock-fill: rgba(229, 231, 235, 0.95);
+    --np-dock-track: rgba(229, 231, 235, 0.3);
+    --np-dock-thumb: #f3f4f6;
+    --np-dock-thumb-ring: rgba(0, 0, 0, 0.5);
+    --np-dock-focus: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] .np-volume-dock {
+        --np-dock-bg: rgba(17, 24, 39, 0.7);
+        --np-dock-border: rgba(255, 255, 255, 0.08);
+        --np-dock-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        --np-dock-fg: #e5e7eb;
+        --np-dock-btn: rgba(229, 231, 235, 0.15);
+        --np-dock-btn-hover: rgba(229, 231, 235, 0.3);
+        --np-dock-fill: rgba(229, 231, 235, 0.95);
+        --np-dock-track: rgba(229, 231, 235, 0.3);
+        --np-dock-thumb: #f3f4f6;
+        --np-dock-thumb-ring: rgba(0, 0, 0, 0.5);
+        --np-dock-focus: #ffffff;
+    }
+}
+
+/* Must be its own @keyframes, not `npVolumeIn ... reverse`: changing any
+   animation property except the NAME does not restart a finished animation,
+   so reversing it would just snap to opacity 0 with no fade. */
+.np-volume-dock.np-dock-closing {
+    animation: npVolumeOut 0.2s ease both;
+    /* Don't let a fading-out dock swallow clicks. */
+    pointer-events: none;
+}
+
+@keyframes npVolumeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(6px); }
 }
 
 @keyframes npVolumeIn {
@@ -641,18 +711,18 @@ nav ul li:last-child a:hover {
     padding: 0;
     border: none;
     border-radius: 9999px;
-    background-color: rgba(229, 231, 235, 0.15);
+    background-color: var(--np-dock-btn);
     color: inherit;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
 .np-dock-pause:hover {
-    background-color: rgba(229, 231, 235, 0.3);
+    background-color: var(--np-dock-btn-hover);
 }
 
 .np-dock-pause:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--np-dock-focus);
     outline-offset: 2px;
 }
 
@@ -677,12 +747,11 @@ nav ul li:last-child a:hover {
     border-radius: 9999px;
     background: linear-gradient(
         to right,
-        rgba(229, 231, 235, 0.95) 0%,
-        rgba(229, 231, 235, 0.95) var(--np-volume, 50%),
-        rgba(229, 231, 235, 0.3) var(--np-volume, 50%),
-        rgba(229, 231, 235, 0.3) 100%
+        var(--np-dock-fill) 0%,
+        var(--np-dock-fill) var(--np-volume, 50%),
+        var(--np-dock-track) var(--np-volume, 50%),
+        var(--np-dock-track) 100%
     );
-    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
 }
 
 .np-volume::-webkit-slider-thumb {
@@ -693,21 +762,20 @@ nav ul li:last-child a:hover {
     margin-top: -3px;
     border: none;
     border-radius: 9999px;
-    background: #f3f4f6;
-    box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+    background: var(--np-dock-thumb);
+    box-shadow: 0 0 0 1px var(--np-dock-thumb-ring);
 }
 
 .np-volume::-moz-range-track {
     height: 4px;
     border-radius: 9999px;
-    background: rgba(229, 231, 235, 0.3);
-    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+    background: var(--np-dock-track);
 }
 
 .np-volume::-moz-range-progress {
     height: 4px;
     border-radius: 9999px;
-    background: rgba(229, 231, 235, 0.95);
+    background: var(--np-dock-fill);
 }
 
 .np-volume::-moz-range-thumb {
@@ -715,18 +783,20 @@ nav ul li:last-child a:hover {
     height: 10px;
     border: none;
     border-radius: 9999px;
-    background: #f3f4f6;
-    box-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+    background: var(--np-dock-thumb);
+    box-shadow: 0 0 0 1px var(--np-dock-thumb-ring);
 }
 
 .np-volume:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--np-dock-focus);
     outline-offset: 2px;
     border-radius: 9999px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .np-volume-dock {
+    .np-volume-dock,
+    /* Needs the same specificity as the .np-dock-closing rule to win. */
+    .np-volume-dock.np-dock-closing {
         animation: none;
     }
 }
@@ -1204,7 +1274,7 @@ nav ul li:last-child a:hover {
 }
 
 .cw-overlay.cw-closing {
-    animation: cwOverlayIn 0.2s var(--ease) reverse both;
+    animation: cwOverlayOut 0.2s var(--ease) both;
 }
 
 .cw-panel {
@@ -1223,7 +1293,7 @@ nav ul li:last-child a:hover {
 }
 
 .cw-overlay.cw-closing .cw-panel {
-    animation: cwPanelIn 0.2s var(--ease) reverse both;
+    animation: cwPanelOut 0.2s var(--ease) both;
 }
 
 @keyframes cwOverlayIn {
@@ -1234,6 +1304,17 @@ nav ul li:last-child a:hover {
 @keyframes cwPanelIn {
     from { opacity: 0; transform: translateY(12px) scale(0.985); }
     to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Separate names so the exits actually run — see the note on npVolumeOut. */
+@keyframes cwOverlayOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes cwPanelOut {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(12px) scale(0.985); }
 }
 
 /* ---- header ---- */
