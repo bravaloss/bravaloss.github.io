@@ -20,7 +20,7 @@ export const TERMS = [
             {
                 code: "COM SCI 174A",
                 name: "Introduction to Computer Graphics",
-                description: "Geometric modeling, 3D viewing and projection, rasterization, visibility, shading, and texture mapping, with hands-on graphics programming.",
+                description: "Geometric modeling, 3D viewing and projection, rasterization, visibility, shading, with rendering, modeling, & animation.",
             },
             {
                 code: "COM SCI 180",
@@ -85,7 +85,7 @@ export const TERMS = [
             {
                 code: "EC ENGR M148",
                 name: "Introduction to Data Science",
-                description: "Data wrangling, exploratory analysis, regression and classification, model validation, and the end-to-end data science workflow.",
+                description: "Covers topics in machine learning, data analytics, and statistical modeling classically employed for prediction.",
             },
         ],
     },
