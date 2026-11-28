@@ -65,3 +65,24 @@ test("every control holding an icon sets its own colour", () => {
         expect(css.slice(at, css.indexOf("}", at))).toMatch(/^\s+color:/m);
     });
 });
+
+// The system-dark theme repeats the dark theme's variables by hand (CSS can't
+// share one block between a [data-theme] selector and a media query). A
+// variable added to one block but not the other makes system mode fall back
+// to the light value — that's how the mobile menu rendered beige on a dark
+// page. Keep the two blocks in lockstep.
+test("system-dark defines exactly the same variables as explicit dark", () => {
+    const blockAfter = (marker) => {
+        const start = css.indexOf("{", css.indexOf(marker)) + 1;
+        return css.slice(start, css.indexOf("}", start));
+    };
+    const declarations = (block) => Object.fromEntries(
+        Array.from(block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g), ([, name, value]) => [name, value.trim()])
+    );
+
+    const dark = declarations(blockAfter(':root[data-theme="dark"] {'));
+    const systemDark = declarations(blockAfter('@media (prefers-color-scheme: dark) {\n    :root[data-theme="system"]'));
+
+    expect(Object.keys(dark).length).toBeGreaterThan(10);
+    expect(systemDark).toEqual(dark);
+});

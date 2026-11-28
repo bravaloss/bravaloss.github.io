@@ -49,8 +49,10 @@
     :root[data-theme="system"] {
         --bg: #1A1C18;
         --nav-bg: rgba(30, 32, 28, 0.82);
+        --nav-menu-bg: rgba(26, 28, 24, 0.97);
         --card-bg: #262232;
         --border: rgba(150, 160, 140, 0.26);
+        --toggle-active: rgba(255, 255, 255, 0.14);
         --green: #6FBF8A;
         --purple: #B3A2E0;
         --purple-mid: #9C8AD0;
