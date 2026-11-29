@@ -2194,3 +2194,448 @@ nav ul li:last-child a:hover {
         object-fit: cover;
     }
 }
+
+/* ========================= Project detail ========================= */
+/* Every rule here restates `background-color: transparent`, because the `*`
+   reset paints var(--bg) onto each element (see styles.test.js). */
+
+.project-page {
+    width: 100%;
+    max-width: 820px;
+    background-color: transparent;
+}
+
+.project-back {
+    display: inline-block;
+    margin-bottom: 18px;
+    background-color: transparent;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 0.2s var(--ease);
+}
+
+.project-back:hover {
+    color: var(--purple);
+}
+
+.project-detail {
+    background-color: transparent;
+}
+
+.project-detail h1 {
+    background-color: transparent;
+    color: var(--text-primary);
+}
+
+/* Links and tools sit on one row each and wrap on narrow screens. */
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 0;
+    background-color: transparent;
+}
+
+.project-link {
+    padding: 7px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--purple);
+    transition: transform 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.project-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    color: var(--purple-light);
+}
+
+.project-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    background-color: transparent;
+}
+
+.project-tool {
+    padding: 4px 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text-muted);
+}
+
+.project-body {
+    margin-top: 26px;
+    background-color: transparent;
+}
+
+.project-body p {
+    margin-bottom: 16px;
+    background-color: transparent;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+}
+
+.project-body a {
+    background-color: transparent;
+}
+
+/* Gallery: one item per row, each centred and capped so a tall still can't
+   push the rest of the page off-screen. */
+.project-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 34px;
+    background-color: transparent;
+}
+
+.project-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.project-media img {
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    background-color: transparent;
+    border-radius: var(--radius-sm);
+}
+
+.project-media-video {
+    position: relative;
+    padding: 0;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+}
+
+.project-media-video iframe,
+.project-media-video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background-color: #000;
+    object-fit: contain;
+}
+
+/* Same light/dark pairing the cards use, scoped to the gallery. */
+.project-media img.theme-dark-img {
+    display: none;
+}
+
+:root[data-theme="dark"] .project-media img.theme-light-img {
+    display: none;
+}
+
+:root[data-theme="dark"] .project-media img.theme-dark-img {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] .project-media img.theme-light-img {
+        display: none;
+    }
+
+    :root[data-theme="system"] .project-media img.theme-dark-img {
+        display: block;
+    }
+}
+
+/* ===== Previous/next, at the foot of every write-up ===== */
+
+.project-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 44px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    background-color: transparent;
+}
+
+/* With one neighbour only (a single-project site) the lone link still sits on
+   its own side rather than stretching across the row. */
+.project-nav-next:only-child {
+    grid-column: 2;
+}
+
+.project-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.project-nav-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.project-nav-link:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+.project-nav-next {
+    text-align: right;
+}
+
+.project-nav-dir {
+    background-color: transparent;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.project-nav-title {
+    background-color: transparent;
+    font-size: 0.97rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+    transition: color 0.2s var(--ease);
+}
+
+.project-nav-link:hover .project-nav-title {
+    color: var(--purple);
+}
+
+.project-missing {
+    background-color: transparent;
+}
+
+.project-missing h1,
+.project-missing p {
+    background-color: transparent;
+}
+
+.project-missing p {
+    margin: 12px 0 22px;
+    color: var(--text-secondary);
+}
+
+/* The whole card opens the write-up, so it reads as one target — except the
+   carousel and the outbound links, which Card.js lets through. */
+.card-clickable {
+    cursor: pointer;
+}
+
+/* The carousel is the one region that is not a way in, so it drops the
+   card's pointer. Links keep theirs by inheriting it. */
+.card-clickable .carousel {
+    cursor: auto;
+}
+
+.card .card-title-detail {
+    background-color: transparent;
+    color: var(--text-primary);
+    font-weight: 600;
+    transition: color 0.2s var(--ease);
+}
+
+.card-clickable:hover .card-title-detail {
+    color: var(--purple);
+}
+
+@media (max-width: 800px) {
+    .project-media {
+        padding: 8px;
+    }
+
+    .project-media img {
+        max-height: 50vh;
+    }
+
+    /* Side by side leaves nothing but a truncated title on a phone. */
+    .project-nav {
+        grid-template-columns: 1fr;
+        margin-top: 32px;
+    }
+
+    .project-nav-next,
+    .project-nav-next:only-child {
+        grid-column: 1;
+        text-align: left;
+    }
+}
+
+/* ========================= Project popup ========================= */
+/* Opened by clicking a card on /work. It shows the same ProjectDetail the
+   standalone page does, so only the frame is styled here. */
+
+.pm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5vh 2.5vw;
+    background-color: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: pmOverlayIn 0.2s var(--ease) both;
+}
+
+.pm-overlay.pm-closing {
+    animation: pmOverlayOut 0.2s var(--ease) both;
+}
+
+.pm-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1200px;
+    max-height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+    animation: pmPanelIn 0.24s var(--ease) both;
+}
+
+.pm-overlay.pm-closing .pm-panel {
+    animation: pmPanelOut 0.2s var(--ease) both;
+}
+
+/* Separate names so the exits actually run — see the note on npVolumeOut. */
+@keyframes pmOverlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pmOverlayOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes pmPanelIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pmPanelOut {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(12px) scale(0.985); }
+}
+
+/* Floats over the scrolling body so it stays reachable at any offset. */
+.pm-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.pm-close:hover {
+    color: var(--text-primary);
+    transform: scale(1.06);
+}
+
+/* Focus lands here when the popup opens, so the ring shows on every keyboard
+   open — the browser default is a blue that belongs to no theme here. */
+.pm-close:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+.pm-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 40px 52px 52px;
+    background-color: transparent;
+}
+
+/* The panel is wider than a comfortable line, so the prose keeps its own
+   measure while the gallery spreads into the extra room. */
+.pm-scroll .project-body p {
+    max-width: 78ch;
+}
+
+/* The popup supplies its own padding, so the detail body starts flush. */
+.pm-scroll .project-detail h1 {
+    /* The global h1 sets `margin-top: 10%`, and a percentage margin resolves
+       against the container's WIDTH — about 120px in a panel this wide, which
+       pushed the title most of a screen down. The popup supplies its own top
+       padding instead. */
+    margin-top: 0;
+    /* Clear the close button on the same line. */
+    padding-right: 44px;
+}
+
+.pm-scroll .project-media img {
+    max-height: 68vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pm-overlay,
+    .pm-overlay .pm-panel,
+    .pm-overlay.pm-closing,
+    .pm-overlay.pm-closing .pm-panel {
+        animation: none;
+    }
+}
+
+@media (max-width: 800px) {
+    .pm-overlay {
+        padding: 0;
+    }
+
+    .pm-panel {
+        max-width: none;
+        height: 100%;
+        border: none;
+        border-radius: 0;
+    }
+
+    .pm-scroll {
+        padding: 26px 20px 36px;
+    }
+}
