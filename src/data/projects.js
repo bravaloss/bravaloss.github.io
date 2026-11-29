@@ -28,6 +28,7 @@ import colmapDemo2 from '../assets/colmap_demo2.gif';
 import icp2 from '../assets/icp2.gif';
 import barista from '../assets/barista.png';
 import baristaDark from '../assets/barista_dark.png';
+import bottleScene from '../assets/bottle.csplat';
 
 // icp.svg is an Inkscape SVG with namespace tags that break CRA's SVGR loader,
 // so it is served as a static file from public/ instead of imported.
@@ -37,9 +38,11 @@ const icpDark = `${process.env.PUBLIC_URL}/icp_dark.svg`;
 
 // The splat viewer is a separate static app built into public/splat/ (from the
 // Video-to-3D-Gaussian-Splat repo); projects embed it with an iframe like a video.
-// Scene files live in public/splat/scenes/. `up`/`cam` come from pressing C in the viewer.
-const splatEmbed = (scene, view = "") =>
-    `${process.env.PUBLIC_URL}/splat/index.html?url=scenes/${scene}&embed=1&spin=1${view ? `&${view}` : ""}`;
+// Scene files are imported from src/assets, which gives a root-absolute URL
+// (/static/media/<name>.<hash>.csplat) that the viewer fetches as-is — don't
+// prefix it with a folder. `up`/`cam` come from pressing C in the viewer.
+const splatEmbed = (sceneUrl, view = "") =>
+    `${process.env.PUBLIC_URL}/splat/index.html?url=${encodeURIComponent(sceneUrl)}&embed=1&spin=1${view ? `&${view}` : ""}`;
 
 export const PROJECTS = [
     {
@@ -47,7 +50,7 @@ export const PROJECTS = [
         link: "https://github.com/bravaloss/Video-to-3D-Gaussian-Splat",
         linkText: "GitHub",
         title: "Video to 3D Gaussian Splat",
-        video: splatEmbed("bottle.csplat", "up=-z"),
+        video: splatEmbed(bottleScene, "up=-z"),
         imageAlt: "Interactive 3D Gaussian Splat reconstructed from an iPhone video. Drag to orbit.",
         description: (
             <>
