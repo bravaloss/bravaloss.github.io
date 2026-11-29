@@ -10,7 +10,7 @@ const Contact = () => {
         <>
             <div className="contact">
                 <div className="flavor">
-                    <p>Have a question, an opportunity, or just want to say hi?</p>
+                    {/* <p>Have a question, an opportunity, or just want to say hi?</p> */}
                     <h2>get in touch &#10230;</h2>
                 </div>
                 <div className="info">
@@ -32,7 +32,7 @@ const Contact = () => {
                 </div>
 
             </div>
-            <h3>&copy; Benjamin Avalos 2026</h3>
+            {/* <h3>&copy; Benjamin Avalos 2026</h3> */}
         </>
     )
 }
