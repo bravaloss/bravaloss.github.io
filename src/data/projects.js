@@ -35,7 +35,31 @@ import baristaDark from '../assets/barista_dark.png';
 const icp = `${process.env.PUBLIC_URL}/icp.svg`;
 const icpDark = `${process.env.PUBLIC_URL}/icp_dark.svg`;
 
+// The splat viewer is a separate static app built into public/splat/ (from the
+// Video-to-3D-Gaussian-Splat repo); projects embed it with an iframe like a video.
+// Scene files live in public/splat/scenes/. `up`/`cam` come from pressing C in the viewer.
+const splatEmbed = (scene, view = "") =>
+    `${process.env.PUBLIC_URL}/splat/index.html?url=scenes/${scene}&embed=1&spin=1${view ? `&${view}` : ""}`;
+
 export const PROJECTS = [
+    {
+        slug: "gaussian-splatting",
+        link: "https://github.com/bravaloss/Video-to-3D-Gaussian-Splat",
+        linkText: "GitHub",
+        title: "Video to 3D Gaussian Splat",
+        video: splatEmbed("bottle.csplat", "up=-z"),
+        imageAlt: "Interactive 3D Gaussian Splat reconstructed from an iPhone video. Drag to orbit.",
+        description: (
+            <>
+            An end-to-end pipeline that turns a phone video into an interactive, photorealistic
+            3D scene. COLMAP recovers camera poses from the video frames, a 3D Gaussian Splatting
+            model is trained on them, and the result is compressed ~15x and rendered by a WebGL2
+            splat renderer written from scratch: per-splat covariance projection, GPU instancing,
+            and a depth sort running in a Web Worker. Drag the scene above to orbit it.
+            </>
+        ),
+        tools: "JavaScript, WebGL2, GLSL, COLMAP, Gaussian Splatting, Web Workers"
+    },
     {
         slug: "rabbit-hole",
         link: "https://github.com/bravaloss/excalidraw",
