@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.744e6c0a.css",
-    "main.js": "/static/js/main.257535ca.js",
+    "main.css": "/static/css/main.6000446c.css",
+    "main.js": "/static/js/main.d12056ef.js",
     "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/colmap_demo.gif": "/static/media/colmap_demo.149654b8b21fa20bfdd5.gif",
     "static/media/poster.png": "/static/media/poster.01eb72c7983c255417c9.png",
@@ -25,11 +25,11 @@
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "static/media/Wordle_Logo.svg.webp": "/static/media/Wordle_Logo.svg.89364c07498b22ffb99c.webp",
     "index.html": "/index.html",
-    "main.744e6c0a.css.map": "/static/css/main.744e6c0a.css.map",
-    "main.257535ca.js.map": "/static/js/main.257535ca.js.map"
+    "main.6000446c.css.map": "/static/css/main.6000446c.css.map",
+    "main.d12056ef.js.map": "/static/js/main.d12056ef.js.map"
   },
   "entrypoints": [
-    "static/css/main.744e6c0a.css",
-    "static/js/main.257535ca.js"
+    "static/css/main.6000446c.css",
+    "static/js/main.d12056ef.js"
   ]
 }
