@@ -57,6 +57,7 @@ test("every control holding an icon sets its own colour", () => {
         ".np-dock-pause",
         ".np-play",
         ".cw-close",
+        ".pm-close",
         ".theme-switch button",
     ];
     owners.forEach((selector) => {
