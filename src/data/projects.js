@@ -220,6 +220,24 @@ export const getProject = (slug) =>
     PROJECTS.find((project) => project.slug === slug) || null;
 
 /**
+ * The projects either side of `slug`, for the previous/next links on a
+ * write-up. PROJECTS order is the order shown on /work, so this walks the
+ * grid in the order a visitor sees it.
+ *
+ * Both ends wrap: seven projects is few enough that a loop reads as "keep
+ * going" rather than as a jump, and a dead end on the first and last card is
+ * more annoying than it is informative.
+ */
+export const projectNeighbors = (slug) => {
+    const index = PROJECTS.findIndex((project) => project.slug === slug);
+    if (index === -1 || PROJECTS.length < 2) {
+        return { previous: null, next: null };
+    }
+    const at = (i) => PROJECTS[(i + PROJECTS.length) % PROJECTS.length];
+    return { previous: at(index - 1), next: at(index + 1) };
+};
+
+/**
  * Flattens a project's media into one list for the detail page gallery.
  *
  * The card packs media into `row`/`column` groups because each group is one

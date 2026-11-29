@@ -2366,6 +2366,72 @@ nav ul li:last-child a:hover {
     }
 }
 
+/* ===== Previous/next, at the foot of every write-up ===== */
+
+.project-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 44px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    background-color: transparent;
+}
+
+/* With one neighbour only (a single-project site) the lone link still sits on
+   its own side rather than stretching across the row. */
+.project-nav-next:only-child {
+    grid-column: 2;
+}
+
+.project-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.project-nav-link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.project-nav-link:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+.project-nav-next {
+    text-align: right;
+}
+
+.project-nav-dir {
+    background-color: transparent;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.project-nav-title {
+    background-color: transparent;
+    font-size: 0.97rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+    transition: color 0.2s var(--ease);
+}
+
+.project-nav-link:hover .project-nav-title {
+    color: var(--purple);
+}
+
 .project-missing {
     background-color: transparent;
 }
@@ -2410,6 +2476,18 @@ nav ul li:last-child a:hover {
 
     .project-media img {
         max-height: 50vh;
+    }
+
+    /* Side by side leaves nothing but a truncated title on a phone. */
+    .project-nav {
+        grid-template-columns: 1fr;
+        margin-top: 32px;
+    }
+
+    .project-nav-next,
+    .project-nav-next:only-child {
+        grid-column: 1;
+        text-align: left;
     }
 }
 
@@ -2523,6 +2601,11 @@ nav ul li:last-child a:hover {
 
 /* The popup supplies its own padding, so the detail body starts flush. */
 .pm-scroll .project-detail h1 {
+    /* The global h1 sets `margin-top: 10%`, and a percentage margin resolves
+       against the container's WIDTH — about 120px in a panel this wide, which
+       pushed the title most of a screen down. The popup supplies its own top
+       padding instead. */
+    margin-top: 0;
     /* Clear the close button on the same line. */
     padding-right: 44px;
 }

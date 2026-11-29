@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 import Project from "./Project";
 import CardList from "../components/CardList";
-import { PROJECTS, projectMedia } from "../data/projects";
+import { PROJECTS, projectMedia, projectNeighbors } from "../data/projects";
 
 // jsdom has no layout, so its scrollTo only logs "Not implemented".
 beforeEach(() => {
@@ -75,6 +75,45 @@ test("defers gallery images", () => {
 
     container.querySelectorAll(".project-gallery img").forEach((img) => {
         expect(img).toHaveAttribute("loading", "lazy");
+    });
+});
+
+describe("previous/next", () => {
+    test("links to the projects either side of this one", () => {
+        renderAt("ucla-dining");
+        const { previous, next } = projectNeighbors("ucla-dining");
+
+        expect(screen.getByRole("link", { name: `Previous project: ${previous.title}` }))
+            .toHaveAttribute("href", `/work/${previous.slug}`);
+        expect(screen.getByRole("link", { name: `Next project: ${next.title}` }))
+            .toHaveAttribute("href", `/work/${next.slug}`);
+    });
+
+    // The wrap is what makes the links a complete tour of the grid; the first
+    // and last write-up would otherwise each show only one.
+    test("gives the first and last project both links too", () => {
+        [PROJECTS[0], PROJECTS[PROJECTS.length - 1]].forEach((project) => {
+            const { unmount } = renderAt(project.slug);
+            const nav = screen.getByRole("navigation", { name: "Other projects" });
+            expect(nav.querySelectorAll("a")).toHaveLength(2);
+            unmount();
+        });
+    });
+
+    // styles.css claims the bare `nav` selector for the site header: fixed to
+    // the top of the viewport, with `background-color: ... !important`. A <nav>
+    // here renders under the header rather than at the foot of the write-up,
+    // and both roles read as a navigation landmark, so nothing else catches it.
+    test("is not a <nav>, which the site header's styles would capture", () => {
+        renderAt("raft-wars");
+        expect(screen.getByRole("navigation", { name: "Other projects" }).tagName)
+            .toBe("DIV");
+    });
+
+    // Nothing sensible to step to from a slug that is not in the list.
+    test("is left out of the not-found page", () => {
+        renderAt("not-a-project");
+        expect(screen.queryByRole("navigation", { name: "Other projects" })).not.toBeInTheDocument();
     });
 });
 

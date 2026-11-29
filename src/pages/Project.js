@@ -5,6 +5,7 @@ import "../styles.css";
 import NavBar from '../components/NavBar';
 import Contact from '../components/Contact';
 import ProjectDetail from '../components/ProjectDetail';
+import ProjectNav from '../components/ProjectNav';
 import { getProject } from '../data/projects';
 
 const SITE_TITLE = "Benjamin Avalos";
@@ -41,7 +42,10 @@ const Project = () => {
                 </Link>
 
                 {project ? (
-                    <ProjectDetail project={project} />
+                    <>
+                        <ProjectDetail project={project} />
+                        <ProjectNav slug={project.slug} />
+                    </>
                 ) : (
                     <div className="project-missing">
                         <h1>Project not found</h1>

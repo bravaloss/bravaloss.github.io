@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import "../styles.css";
 
 import ProjectDetail from "./ProjectDetail";
+import ProjectNav, { useProjectNavigation } from "./ProjectNav";
 
 // Keep in step with the pmPanelOut/pmOverlayOut animations in styles.css.
 const EXIT_MS = 200;
@@ -28,11 +29,21 @@ const ProjectModal = ({ project, open, onClose }) => {
     // Held so the exit animation still has something to draw after the project
     // goes away (closing clears the route that supplies it).
     const shownRef = useRef(project);
+    // Callers rebuild onClose every render (App's is an inline arrow), and the
+    // effect below captures focus when it runs. Reading the handler through a
+    // ref keeps that effect off onClose, so stepping between projects does not
+    // yank focus back to the close button on each re-render.
+    const onCloseRef = useRef(onClose);
 
     if (project) {
         shownRef.current = project;
     }
     const shown = project || shownRef.current;
+    const { previous, next, go } = useProjectNavigation(shown ? shown.slug : null);
+
+    useEffect(() => {
+        onCloseRef.current = onClose;
+    }, [onClose]);
 
     // Hold the node through its exit animation instead of unmounting at once.
     useEffect(() => {
@@ -61,7 +72,7 @@ const ProjectModal = ({ project, open, onClose }) => {
 
         const onKeyDown = (e) => {
             if (e.key === "Escape") {
-                onClose();
+                onCloseRef.current();
             }
         };
         document.addEventListener("keydown", onKeyDown);
@@ -82,7 +93,29 @@ const ProjectModal = ({ project, open, onClose }) => {
                 restoreFocusRef.current.focus();
             }
         };
-    }, [open, rendered, onClose]);
+    }, [open, rendered]);
+
+    // The write-ups are a browsable set here, so the arrow keys step through
+    // them. Kept in its own effect: it re-binds whenever the neighbours change,
+    // which must not re-run the focus and scroll-lock work above.
+    useEffect(() => {
+        if (!open || !rendered) {
+            return undefined;
+        }
+        const onArrow = (e) => {
+            // Leave the browser's own Cmd/Alt+Arrow history shortcuts alone.
+            if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) {
+                return;
+            }
+            if (e.key === "ArrowLeft") {
+                go(previous);
+            } else if (e.key === "ArrowRight") {
+                go(next);
+            }
+        };
+        document.addEventListener("keydown", onArrow);
+        return () => document.removeEventListener("keydown", onArrow);
+    }, [open, rendered, go, previous, next]);
 
     // Reopening on another card must not inherit the last one's scroll offset.
     useEffect(() => {
@@ -124,6 +157,7 @@ const ProjectModal = ({ project, open, onClose }) => {
                 </button>
                 <div className="pm-scroll" ref={scrollRef}>
                     <ProjectDetail project={shown} titleId="pm-title" />
+                    <ProjectNav slug={shown.slug} />
                 </div>
             </div>
         </div>

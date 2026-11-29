@@ -1,4 +1,4 @@
-import { PROJECTS, getProject, projectMedia, toolList } from "./projects";
+import { PROJECTS, getProject, projectMedia, projectNeighbors, toolList } from "./projects";
 
 test("every project carries the fields the card and detail page read", () => {
     PROJECTS.forEach((project) => {
@@ -34,6 +34,42 @@ describe("getProject", () => {
     test("returns null for an unknown slug", () => {
         expect(getProject("nope")).toBeNull();
         expect(getProject(undefined)).toBeNull();
+    });
+});
+
+describe("projectNeighbors", () => {
+    test("walks the list in the order /work shows it", () => {
+        const { previous, next } = projectNeighbors("ucla-dining");
+        expect(previous.slug).toBe("wordle-solver");
+        expect(next.slug).toBe("cabinet-door-manipulation");
+    });
+
+    // Both ends wrap, so neither the first nor the last write-up is a dead end.
+    test("wraps round at both ends", () => {
+        const first = PROJECTS[0].slug;
+        const last = PROJECTS[PROJECTS.length - 1].slug;
+
+        expect(projectNeighbors(first).previous.slug).toBe(last);
+        expect(projectNeighbors(last).next.slug).toBe(first);
+    });
+
+    // Every project is reachable from any other by stepping forward, which is
+    // what makes the links worth having at all.
+    test("stepping next through the whole list returns to the start", () => {
+        let slug = PROJECTS[0].slug;
+        const seen = [slug];
+        for (let i = 1; i < PROJECTS.length; i += 1) {
+            slug = projectNeighbors(slug).next.slug;
+            seen.push(slug);
+        }
+        expect(seen).toEqual(PROJECTS.map((project) => project.slug));
+        expect(projectNeighbors(slug).next.slug).toBe(PROJECTS[0].slug);
+    });
+
+    // The not-found page renders no links rather than guessing a position.
+    test("has no neighbours for an unknown slug", () => {
+        expect(projectNeighbors("nope")).toEqual({ previous: null, next: null });
+        expect(projectNeighbors(null)).toEqual({ previous: null, next: null });
     });
 });
 

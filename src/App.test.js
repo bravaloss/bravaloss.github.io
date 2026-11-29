@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 
 import { AppRoutes } from "./App";
+import { projectNeighbors } from "./data/projects";
 
 const Url = () => <div data-testid="url">{useLocation().pathname}</div>;
 
@@ -48,6 +49,77 @@ test("each card opens its own project", () => {
     fireEvent.click(card("UCLA Dining"));
     expect(screen.getByRole("dialog").querySelector("h1")).toHaveTextContent("UCLA Dining");
     expect(url()).toBe("/work/ucla-dining");
+});
+
+describe("stepping between write-ups in the popup", () => {
+    const step = (direction, project) =>
+        screen.getByRole("link", { name: `${direction} project: ${project.title}` });
+
+    test("the next link swaps the popup's contents without leaving the grid", () => {
+        at("/work");
+        fireEvent.click(card("Raft Wars"));
+        const { next } = projectNeighbors("raft-wars");
+
+        fireEvent.click(step("Next", next));
+
+        expect(screen.getByRole("dialog").querySelector("h1")).toHaveTextContent(next.title);
+        expect(url()).toBe(`/work/${next.slug}`);
+        // Still a popup over the grid, not the standalone page.
+        expect(screen.getByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
+    });
+
+    // The close button is navigate(-1), so each step has to replace its history
+    // entry. Pushing instead would make closing walk back project by project.
+    test("closing after several steps still lands on the grid", () => {
+        at("/work");
+        fireEvent.click(card("Raft Wars"));
+
+        let slug = "raft-wars";
+        for (let i = 0; i < 3; i += 1) {
+            const { next } = projectNeighbors(slug);
+            fireEvent.click(step("Next", next));
+            slug = next.slug;
+        }
+        expect(url()).toBe(`/work/${slug}`);
+
+        fireEvent.keyDown(document, { key: "Escape" });
+
+        // One step out of the popup, not back through the projects visited.
+        expect(url()).toBe("/work");
+        expect(document.querySelector(".pm-overlay")).toHaveClass("pm-closing");
+    });
+
+    test("the arrow keys step through the set", () => {
+        at("/work");
+        fireEvent.click(card("Raft Wars"));
+        const { previous, next } = projectNeighbors("raft-wars");
+
+        fireEvent.keyDown(document, { key: "ArrowRight" });
+        expect(url()).toBe(`/work/${next.slug}`);
+
+        fireEvent.keyDown(document, { key: "ArrowLeft" });
+        expect(url()).toBe("/work/raft-wars");
+
+        fireEvent.keyDown(document, { key: "ArrowLeft" });
+        expect(url()).toBe(`/work/${previous.slug}`);
+    });
+
+    // Cmd/Ctrl+Arrow is the browser's own back and forward.
+    test("leaves modified arrow presses to the browser", () => {
+        at("/work");
+        fireEvent.click(card("Raft Wars"));
+
+        fireEvent.keyDown(document, { key: "ArrowRight", metaKey: true });
+        expect(url()).toBe("/work/raft-wars");
+    });
+
+    // Nothing is open, so the keys belong to the page.
+    test("the arrow keys do nothing on the grid itself", () => {
+        at("/work");
+
+        fireEvent.keyDown(document, { key: "ArrowRight" });
+        expect(url()).toBe("/work");
+    });
 });
 
 // A shared link or a refresh has no grid to sit on, so it gets the page.

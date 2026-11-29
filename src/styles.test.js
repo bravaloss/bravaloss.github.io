@@ -87,3 +87,13 @@ test("system-dark defines exactly the same variables as explicit dark", () => {
     expect(Object.keys(dark).length).toBeGreaterThan(10);
     expect(systemDark).toEqual(dark);
 });
+
+// `h1 { margin-top: 10% }` is a percentage, so it resolves against the
+// container's WIDTH, not its height. In the 1200px-wide popup panel that is
+// ~120px of blank space above the title, growing with every screen size. The
+// popup owns its own top spacing and has to cancel it.
+test("the popup's title cancels the global percentage margin", () => {
+    const at = css.indexOf(".pm-scroll .project-detail h1 {");
+    expect(at).toBeGreaterThan(-1);
+    expect(css.slice(at, css.indexOf("}", at))).toMatch(/margin-top:\s*0;/);
+});
