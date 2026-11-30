@@ -101,7 +101,7 @@ export const PROJECTS = [
                 view: "up=-0.3677,-0.451,-0.8133&cam=-3.5225,3.212,2.5223,7.7235,-2.7206,0.0606",
                 alt: "Interactive Gaussian splat of the Pochita figure.",
                 label: "Gaussian splat",
-                caption: "Training grows those points into 205,904 Gaussians that look like the photos. Drag it.",
+                caption: "Training grows those points into 205,904 Gaussians that look like the photos. Drag it around!",
             },
         ],
         imageAlt: "Interactive 3D Gaussian Splat reconstructed from an iPhone video. Drag to orbit.",
