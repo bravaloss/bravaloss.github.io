@@ -29,6 +29,7 @@ import icp2 from '../assets/icp2.gif';
 import barista from '../assets/barista.png';
 import baristaDark from '../assets/barista_dark.png';
 import bottleScene from '../assets/bottle.csplat';
+import killjoyScene from '../assets/killjoy.csplat';
 
 // icp.svg is an Inkscape SVG with namespace tags that break CRA's SVGR loader,
 // so it is served as a static file from public/ instead of imported.
@@ -37,32 +38,6 @@ const icp = `${process.env.PUBLIC_URL}/icp.svg`;
 const icpDark = `${process.env.PUBLIC_URL}/icp_dark.svg`;
 
 export const PROJECTS = [
-    {
-        slug: "gaussian-splatting",
-        link: "https://github.com/bravaloss/Video-to-3D-Gaussian-Splat",
-        linkText: "GitHub",
-        title: "Video to 3D Gaussian Splat",
-        // Live 3D scenes, shown one at a time with their caption (SplatGallery.js).
-        // `scene` is an imported .csplat from src/assets; `view` is the string the
-        // viewer copies when you press C in it (up axis + starting camera).
-        // Placeholders: every slide is the bottle until the real captures exist.
-        splats: [
-            { scene: bottleScene, view: "up=-z", caption: "my dog olly :)" },
-            { scene: bottleScene, view: "up=-z", caption: "popmart killjoy figure" },
-            { scene: bottleScene, view: "up=-z", caption: "spicy tamarindo liqueur" },
-        ],
-        imageAlt: "Interactive 3D Gaussian Splat reconstructed from an iPhone video. Drag to orbit.",
-        description: (
-            <>
-            An end-to-end pipeline that turns a phone video into an interactive, photorealistic
-            3D scene. COLMAP recovers camera poses from the video frames, a 3D Gaussian Splatting
-            model is trained on them, and the result is compressed ~15x and rendered by a WebGL2
-            splat renderer written from scratch: per-splat covariance projection, GPU instancing,
-            and a depth sort running in a Web Worker. Drag the scene above to orbit it.
-            </>
-        ),
-        tools: "JavaScript, WebGL2, GLSL, COLMAP, Gaussian Splatting, Web Workers"
-    },
     {
         slug: "rabbit-hole",
         link: "https://github.com/bravaloss/excalidraw",
@@ -88,6 +63,32 @@ export const PROJECTS = [
             </>
         ),
         tools: "TypeScript, React, Excalidraw, Google Search API"
+    },
+    {
+        slug: "gaussian-splatting",
+        link: "https://github.com/bravaloss/Video-to-3D-Gaussian-Splat",
+        linkText: "GitHub",
+        title: "Video to 3D Gaussian Splat",
+        // Live 3D scenes, shown one at a time with their caption (SplatGallery.js).
+        // `scene` is an imported .csplat from src/assets; `view` is the string the
+        // viewer copies when you press C in it (up axis + starting camera).
+        // Placeholders: every slide is the bottle until the real captures exist.
+        splats: [
+            { scene: bottleScene, view: "up=-z", caption: "my dog olly :)" },
+            { scene: killjoyScene, view: "up=0.5076,-0.7371,-0.4461&cam=-0.8979,0.6237,1.6892,4.4315,-2.1436,-0.5521", caption: "popmart killjoy figure" },
+            { scene: bottleScene, view: "up=-z", caption: "spicy tamarindo liqueur" },
+        ],
+        imageAlt: "Interactive 3D Gaussian Splat reconstructed from an iPhone video. Drag to orbit.",
+        description: (
+            <>
+            An end-to-end pipeline that turns a phone video into an interactive, photorealistic
+            3D scene. COLMAP recovers camera poses from the video frames, a 3D Gaussian Splatting
+            model is trained on them, and the result is compressed ~15x and rendered by a WebGL2
+            splat renderer written from scratch: per-splat covariance projection, GPU instancing,
+            and a depth sort running in a Web Worker. Drag the scene above to orbit it.
+            </>
+        ),
+        tools: "JavaScript, WebGL2, GLSL, COLMAP, Gaussian Splatting, Web Workers"
     },
     {
         slug: "wordle-solver",
