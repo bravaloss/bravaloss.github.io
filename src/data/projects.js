@@ -77,7 +77,7 @@ export const PROJECTS = [
         splats: [
             { scene: pochitaScene, view: "up=-0.3677,-0.451,-0.8133&cam=-3.5225,3.212,2.5223,7.7235,-2.7206,0.0606", caption: "pochita and his 3D-printed friends :)" },
             { scene: killjoyScene, view: "up=0.5076,-0.7371,-0.4461&cam=-0.8979,0.6237,1.6892,4.4315,-2.1436,-0.5521", caption: "popmart killjoy figure" },
-            { scene: bottleScene, view: "up=-z", caption: "spicy tamarindo liqueur" },
+            // { scene: bottleScene, view: "up=-z", caption: "spicy tamarindo liqueur" },
         ],
         imageAlt: "Interactive 3D Gaussian Splat reconstructed from an iPhone video. Drag to orbit.",
         description: (
