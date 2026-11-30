@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.3c4c61c5.css",
-    "main.js": "/static/js/main.777eef13.js",
+    "main.css": "/static/css/main.6c6f833a.css",
+    "main.js": "/static/js/main.ba820f9c.js",
     "static/media/bottle.csplat": "/static/media/bottle.80ce7ffe3fd68bd5a1f9.csplat",
     "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/colmap_demo.gif": "/static/media/colmap_demo.149654b8b21fa20bfdd5.gif",
@@ -21,18 +21,20 @@
     "static/media/barista.png": "/static/media/barista.98be14e0f30ea467d671.png",
     "static/media/barista_dark.png": "/static/media/barista_dark.cad0f36815f23b2a3d42.png",
     "static/media/architecture.png": "/static/media/architecture.57d1105a9a4885f963f6.png",
+    "static/media/pochita_colmap.jpg": "/static/media/pochita_colmap.e09f439bd548f8f13b0d.jpg",
     "static/media/Benjamin_Avalos_Resume.pdf": "/static/media/Benjamin_Avalos_Resume.379b6de44a774ae86324.pdf",
+    "static/media/pochita_frame.jpg": "/static/media/pochita_frame.130f88dba5f3ef6be52f.jpg",
     "static/media/siggy.png": "/static/media/siggy.f05f077e031c09b27594.png",
     "static/media/rabbit_hole.png": "/static/media/rabbit_hole.3d10115ca8af0d31f7a9.png",
     "static/media/email.png": "/static/media/email.ac53f9a0f6f8afb24968.png",
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "static/media/Wordle_Logo.svg.webp": "/static/media/Wordle_Logo.svg.89364c07498b22ffb99c.webp",
     "index.html": "/index.html",
-    "main.3c4c61c5.css.map": "/static/css/main.3c4c61c5.css.map",
-    "main.777eef13.js.map": "/static/js/main.777eef13.js.map"
+    "main.6c6f833a.css.map": "/static/css/main.6c6f833a.css.map",
+    "main.ba820f9c.js.map": "/static/js/main.ba820f9c.js.map"
   },
   "entrypoints": [
-    "static/css/main.3c4c61c5.css",
-    "static/js/main.777eef13.js"
+    "static/css/main.6c6f833a.css",
+    "static/js/main.ba820f9c.js"
   ]
 }
