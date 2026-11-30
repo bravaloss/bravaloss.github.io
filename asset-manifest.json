@@ -1,10 +1,13 @@
 {
   "files": {
-    "main.css": "/static/css/main.6000446c.css",
-    "main.js": "/static/js/main.d12056ef.js",
+    "main.css": "/static/css/main.3c4c61c5.css",
+    "main.js": "/static/js/main.777eef13.js",
+    "static/media/bottle.csplat": "/static/media/bottle.80ce7ffe3fd68bd5a1f9.csplat",
     "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/colmap_demo.gif": "/static/media/colmap_demo.149654b8b21fa20bfdd5.gif",
+    "static/media/killjoy.csplat": "/static/media/killjoy.ed8743e240baf25007d4.csplat",
     "static/media/poster.png": "/static/media/poster.01eb72c7983c255417c9.png",
+    "static/media/pochita.csplat": "/static/media/pochita.ccaa95689ed4dd30d30a.csplat",
     "static/media/icp2.gif": "/static/media/icp2.93bf1d33d32047f6cbc1.gif",
     "static/media/title.png": "/static/media/title.76b169b85fc53dcc9a54.png",
     "static/media/174a.png": "/static/media/174a.ff89858f359d6593413f.png",
@@ -25,11 +28,11 @@
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "static/media/Wordle_Logo.svg.webp": "/static/media/Wordle_Logo.svg.89364c07498b22ffb99c.webp",
     "index.html": "/index.html",
-    "main.6000446c.css.map": "/static/css/main.6000446c.css.map",
-    "main.d12056ef.js.map": "/static/js/main.d12056ef.js.map"
+    "main.3c4c61c5.css.map": "/static/css/main.3c4c61c5.css.map",
+    "main.777eef13.js.map": "/static/js/main.777eef13.js.map"
   },
   "entrypoints": [
-    "static/css/main.6000446c.css",
-    "static/js/main.d12056ef.js"
+    "static/css/main.3c4c61c5.css",
+    "static/js/main.777eef13.js"
   ]
 }
