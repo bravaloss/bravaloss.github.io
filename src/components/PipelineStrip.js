@@ -15,7 +15,8 @@ const PipelineStrip = ({ steps, title = "How it works" }) => (
                 <li key={i} className="pipeline-step">
                     <div className="pipeline-frame">
                         {step.scene ? (
-                            <SplatGallery scenes={[{ scene: step.scene, view: step.view, caption: step.alt }]} hideCaption />
+                            // No auto-orbit: the panel is narrow, so it holds the framing set in `view`.
+                            <SplatGallery scenes={[{ scene: step.scene, view: step.view, caption: step.alt }]} hideCaption spin={false} />
                         ) : (
                             <img src={step.src} alt={step.alt} loading="lazy" />
                         )}
