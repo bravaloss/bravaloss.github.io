@@ -30,6 +30,7 @@ import barista from '../assets/barista.png';
 import baristaDark from '../assets/barista_dark.png';
 import bottleScene from '../assets/bottle.csplat';
 import killjoyScene from '../assets/killjoy.csplat';
+import pochitaScene from '../assets/pochita.csplat';
 
 // icp.svg is an Inkscape SVG with namespace tags that break CRA's SVGR loader,
 // so it is served as a static file from public/ instead of imported.
@@ -74,7 +75,7 @@ export const PROJECTS = [
         // viewer copies when you press C in it (up axis + starting camera).
         // Placeholders: every slide is the bottle until the real captures exist.
         splats: [
-            { scene: bottleScene, view: "up=-z", caption: "my dog olly :)" },
+            { scene: pochitaScene, view: "up=-0.3677,-0.451,-0.8133&cam=-3.5225,3.212,2.5223,7.7235,-2.7206,0.0606", caption: "pochita and his 3D-printed friends :)" },
             { scene: killjoyScene, view: "up=0.5076,-0.7371,-0.4461&cam=-0.8979,0.6237,1.6892,4.4315,-2.1436,-0.5521", caption: "popmart killjoy figure" },
             { scene: bottleScene, view: "up=-z", caption: "spicy tamarindo liqueur" },
         ],
