@@ -1,0 +1,32 @@
+import { render, screen } from "@testing-library/react";
+import PipelineStrip from "./PipelineStrip";
+import { getProject } from "../data/projects";
+
+const steps = [
+    { src: "/frame.jpg", alt: "a frame", label: "iPhone video", caption: "video caption" },
+    { src: "/points.jpg", alt: "points", label: "COLMAP", caption: "colmap caption" },
+    { scene: "/static/media/p.csplat", view: "up=-z", alt: "live splat", label: "Gaussian splat", caption: "splat caption" },
+];
+
+test("renders each step in order with its label and caption", () => {
+    const { container } = render(<PipelineStrip steps={steps} />);
+    const items = container.querySelectorAll(".pipeline-step");
+    expect(items).toHaveLength(3);
+    expect(items[0].textContent).toContain("iPhone video");
+    expect(items[2].textContent).toContain("splat caption");
+    expect(screen.getByText("How it works")).toBeTruthy();
+});
+
+test("stills are images and the splat step is a live viewer", () => {
+    const { container } = render(<PipelineStrip steps={steps} />);
+    expect(container.querySelectorAll(".pipeline-step img")).toHaveLength(2);
+    const frame = container.querySelector(".pipeline-step iframe");
+    expect(frame.src).toContain("p.csplat");
+    expect(frame.title).toBe("live splat");
+});
+
+test("the splat project's strip goes video -> COLMAP -> splat", () => {
+    const steps = getProject("gaussian-splatting").pipeline;
+    expect(steps.map((s) => s.label)).toEqual(["iPhone video", "COLMAP", "Gaussian splat"]);
+    expect(steps[2].scene).toBeTruthy();
+});

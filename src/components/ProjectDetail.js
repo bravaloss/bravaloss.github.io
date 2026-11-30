@@ -3,6 +3,7 @@ import "../styles.css";
 
 import { projectMedia, toolList } from "../data/projects";
 import SplatGallery from "./SplatGallery";
+import PipelineStrip from "./PipelineStrip";
 
 // Google Drive embeds and the recorded clips are all 16:9; the stills are not,
 // so only the video frames get a fixed aspect ratio.
@@ -116,6 +117,10 @@ const ProjectDetail = ({ project, titleId }) => {
                         <Media key={i} item={item} title={project.title} />
                     ))}
                 </div>
+            )}
+
+            {project.pipeline && project.pipeline.length > 0 && (
+                <PipelineStrip steps={project.pipeline} />
             )}
         </div>
     );

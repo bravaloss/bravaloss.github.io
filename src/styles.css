@@ -2667,3 +2667,87 @@ nav ul li:last-child a:hover {
     width: 100%;
     margin: 0;
 }
+
+/* "How it works" strip (PipelineStrip.js): equal panels, stacked on phones */
+.pipeline {
+    margin-top: 40px;
+}
+
+.pipeline-title {
+    margin: 0 0 16px;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+.pipeline-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pipeline-frame {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: #000;
+    border: 1px solid var(--border);
+}
+
+.pipeline-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* A live splat fills its panel instead of keeping the gallery's 16:9 */
+.pipeline-frame .splat-gallery {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.pipeline-frame .splat-viewport {
+    aspect-ratio: auto;
+    height: 100%;
+    border-radius: 0;
+}
+
+.pipeline-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.pipeline-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    color: #fff;
+    background-color: var(--purple);
+}
+
+.pipeline-caption {
+    margin: 6px 0 0;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+    .pipeline-steps {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}

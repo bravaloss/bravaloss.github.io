@@ -21,7 +21,7 @@ export const splatEmbed = (sceneUrl, view = "") =>
  * The root carries the `carousel` class so a card treats it like the image
  * carousel — clicks and drags inside it don't open the project.
  */
-const SplatGallery = ({ scenes }) => {
+const SplatGallery = ({ scenes, hideCaption = false }) => {
     const [index, setIndex] = useState(0);
     const count = scenes.length;
     const go = (to) => setIndex((to + count) % count);
@@ -35,6 +35,7 @@ const SplatGallery = ({ scenes }) => {
                     key={index}
                     src={splatEmbed(scene.scene, scene.view)}
                     title={scene.caption || "Interactive 3D scene"}
+                    loading="lazy"
                     allow="fullscreen"
                     allowFullScreen
                 />
@@ -59,7 +60,7 @@ const SplatGallery = ({ scenes }) => {
                     </>
                 )}
             </div>
-            {scene.caption && <div className="splat-caption">{scene.caption}</div>}
+            {scene.caption && !hideCaption && <div className="splat-caption">{scene.caption}</div>}
             {count > 1 && (
                 <div className="carousel-dots">
                     {scenes.map((s, i) => (

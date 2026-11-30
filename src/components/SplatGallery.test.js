@@ -49,7 +49,13 @@ test("a single scene has no controls", () => {
 });
 
 test("the splat project's detail media is the gallery", () => {
-    const media = projectMedia(getProject("gaussian-splatting"));
+    const project = getProject("gaussian-splatting");
+    const media = projectMedia(project);
     expect(media[0].kind).toBe("splats");
-    expect(media[0].scenes.map((s) => s.caption)).toContain("my dog olly :)");
+    expect(media[0].scenes).toBe(project.splats);
+});
+
+test("hideCaption keeps the caption out of the gallery", () => {
+    render(<SplatGallery scenes={[scenes[0]]} hideCaption />);
+    expect(screen.queryByText("my dog olly :)")).toBeNull();
 });

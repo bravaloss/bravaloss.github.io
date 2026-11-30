@@ -31,6 +31,8 @@ import baristaDark from '../assets/barista_dark.png';
 import bottleScene from '../assets/bottle.csplat';
 import killjoyScene from '../assets/killjoy.csplat';
 import pochitaScene from '../assets/pochita.csplat';
+import pochitaFrame from '../assets/pochita_frame.jpg';
+import pochitaColmap from '../assets/pochita_colmap.jpg';
 
 // icp.svg is an Inkscape SVG with namespace tags that break CRA's SVGR loader,
 // so it is served as a static file from public/ instead of imported.
@@ -78,6 +80,29 @@ export const PROJECTS = [
             { scene: pochitaScene, view: "up=-0.3677,-0.451,-0.8133&cam=-3.5225,3.212,2.5223,7.7235,-2.7206,0.0606", caption: "pochita and his 3D-printed friends :)" },
             { scene: killjoyScene, view: "up=0.5076,-0.7371,-0.4461&cam=-0.8979,0.6237,1.6892,4.4315,-2.1436,-0.5521", caption: "popmart killjoy figure" },
             // { scene: bottleScene, view: "up=-z", caption: "spicy tamarindo liqueur" },
+        ],
+        // "How it works" strip on the detail page (PipelineStrip.js): one capture
+        // followed from video frame to point cloud to the trained splat.
+        pipeline: [
+            {
+                src: pochitaFrame,
+                alt: "Frame 21 of the iPhone video of the Pochita figure.",
+                label: "iPhone video",
+                caption: "A 45-second walk-around video, split into 225 frames.",
+            },
+            {
+                src: pochitaColmap,
+                alt: "COLMAP sparse point cloud of the Pochita figure.",
+                label: "COLMAP",
+                caption: "Features matched across frames give every camera's position and 28,304 sparse 3D points.",
+            },
+            {
+                scene: pochitaScene,
+                view: "up=-0.3677,-0.451,-0.8133&cam=-3.5225,3.212,2.5223,7.7235,-2.7206,0.0606",
+                alt: "Interactive Gaussian splat of the Pochita figure.",
+                label: "Gaussian splat",
+                caption: "Training grows those points into 205,904 Gaussians that look like the photos. Drag it.",
+            },
         ],
         imageAlt: "Interactive 3D Gaussian Splat reconstructed from an iPhone video. Drag to orbit.",
         description: (
