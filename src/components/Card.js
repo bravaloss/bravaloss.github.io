@@ -3,13 +3,14 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import "../styles.css";
 
 import ImageCarousel from "./ImageCarousel";
+import SplatGallery from "./SplatGallery";
 
 // Clicks on these do their own thing rather than opening the write-up: the
 // carousel's arrows/dots sit inside the card, and the title and description
 // carry real links out to GitHub, Figma and the demos.
 const INTERACTIVE = "a, button, .carousel";
 
-const Card = ({ slug, link, linkText, title, imageUrl, imageUrlDark, imageAlt, images, video, links, description, tools }) => {
+const Card = ({ slug, link, linkText, title, imageUrl, imageUrlDark, imageAlt, images, video, splats, links, description, tools }) => {
     // Experiment: reveal each card as it scrolls into view.
     const cardRef = useRef(null);
     const [visible, setVisible] = useState(false);
@@ -86,7 +87,9 @@ const Card = ({ slug, link, linkText, title, imageUrl, imageUrlDark, imageAlt, i
                     </Fragment>
                 ))}
             </h2>
-            {video
+            {splats && splats.length > 0
+                ? <SplatGallery scenes={splats} />
+                : video
                 ? (
                     <div className="card-video">
                         <iframe

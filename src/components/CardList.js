@@ -18,6 +18,7 @@ const CardList = () => {
                     imageAlt={item.imageAlt}
                     images={item.images}
                     video={item.video}
+                    splats={item.splats}
                     links={item.links}
                     description={item.description}
                     tools={item.tools}

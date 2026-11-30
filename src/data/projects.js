@@ -36,21 +36,21 @@ import bottleScene from '../assets/bottle.csplat';
 const icp = `${process.env.PUBLIC_URL}/icp.svg`;
 const icpDark = `${process.env.PUBLIC_URL}/icp_dark.svg`;
 
-// The splat viewer is a separate static app built into public/splat/ (from the
-// Video-to-3D-Gaussian-Splat repo); projects embed it with an iframe like a video.
-// Scene files are imported from src/assets, which gives a root-absolute URL
-// (/static/media/<name>.<hash>.csplat) that the viewer fetches as-is — don't
-// prefix it with a folder. `up`/`cam` come from pressing C in the viewer.
-const splatEmbed = (sceneUrl, view = "") =>
-    `${process.env.PUBLIC_URL}/splat/index.html?url=${encodeURIComponent(sceneUrl)}&embed=1&spin=1${view ? `&${view}` : ""}`;
-
 export const PROJECTS = [
     {
         slug: "gaussian-splatting",
         link: "https://github.com/bravaloss/Video-to-3D-Gaussian-Splat",
         linkText: "GitHub",
         title: "Video to 3D Gaussian Splat",
-        video: splatEmbed(bottleScene, "up=-z"),
+        // Live 3D scenes, shown one at a time with their caption (SplatGallery.js).
+        // `scene` is an imported .csplat from src/assets; `view` is the string the
+        // viewer copies when you press C in it (up axis + starting camera).
+        // Placeholders: every slide is the bottle until the real captures exist.
+        splats: [
+            { scene: bottleScene, view: "up=-z", caption: "my dog olly :)" },
+            { scene: bottleScene, view: "up=-z", caption: "popmart killjoy figure" },
+            { scene: bottleScene, view: "up=-z", caption: "spicy tamarindo liqueur" },
+        ],
         imageAlt: "Interactive 3D Gaussian Splat reconstructed from an iPhone video. Drag to orbit.",
         description: (
             <>
@@ -277,6 +277,9 @@ export const projectMedia = (project) => {
     }
 
     const media = [];
+    if (Array.isArray(project.splats) && project.splats.length > 0) {
+        media.push({ kind: "splats", scenes: project.splats, alt: project.imageAlt });
+    }
     const push = (item) => {
         if (!item) {
             return;
