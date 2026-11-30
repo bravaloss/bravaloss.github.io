@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.6c6f833a.css",
-    "main.js": "/static/js/main.ba820f9c.js",
+    "main.js": "/static/js/main.239b195d.js",
     "static/media/bottle.csplat": "/static/media/bottle.80ce7ffe3fd68bd5a1f9.csplat",
     "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/colmap_demo.gif": "/static/media/colmap_demo.149654b8b21fa20bfdd5.gif",
@@ -31,10 +31,10 @@
     "static/media/Wordle_Logo.svg.webp": "/static/media/Wordle_Logo.svg.89364c07498b22ffb99c.webp",
     "index.html": "/index.html",
     "main.6c6f833a.css.map": "/static/css/main.6c6f833a.css.map",
-    "main.ba820f9c.js.map": "/static/js/main.ba820f9c.js.map"
+    "main.239b195d.js.map": "/static/js/main.239b195d.js.map"
   },
   "entrypoints": [
     "static/css/main.6c6f833a.css",
-    "static/js/main.ba820f9c.js"
+    "static/js/main.239b195d.js"
   ]
 }
