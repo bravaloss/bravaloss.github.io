@@ -110,7 +110,6 @@ export const PROJECTS = [
     // Live 3D scenes, shown one at a time with their caption (SplatGallery.js).
     // `scene` is an imported .csplat from src/assets; `view` is the string the
     // viewer copies when you press C in it (up axis + starting camera).
-    // Placeholders: every slide is the bottle until the real captures exist.
     splats: [
       {
         scene: pochitaScene,
@@ -124,8 +123,7 @@ export const PROJECTS = [
       },
       // { scene: bottleScene, view: "up=-z", caption: "spicy tamarindo liqueur" },
     ],
-    // "How it works" strip on the detail page (PipelineStrip.js): one capture
-    // followed from video frame to point cloud to the trained splat.
+
     pipeline: [
       {
         src: pochitaFrame,
@@ -154,7 +152,7 @@ export const PROJECTS = [
     description: (
       <>
         Turns a phone video into an interactive 3D scene, rendered in the
-        browser by a WebGL2 Gaussian splat renderer written from scratch.
+        browser by a WebGL2 Gaussian splat renderer.
       </>
     ),
     details: [

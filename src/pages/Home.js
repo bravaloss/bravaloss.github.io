@@ -35,7 +35,7 @@ const Home = () => {
                     <h1 className="typed">Hi, I'm Benjamin!</h1>
                     <h2 className="fadein frame2">Welcome to my personal site.</h2>
                     <br></br>
-                    <p className="fadein frame2">{/* TODO: update your year/major. */}Right now, I'm a student at <a href="https://www.ucla.edu/" target="_blank" rel="noopener noreferrer">UCLA</a> studying Computer Science.</p>
+                    <p className="fadein frame2">I'm a recent <a href="https://www.ucla.edu/" target="_blank" rel="noopener noreferrer">UCLA</a> Computer Science Graduate interested in full-stack web development, computer graphics, and 3D vision.</p>
                     <br></br>
                     <p className="fadein frame2">I'm also a</p>
                     <ul className="fadein frame2">
