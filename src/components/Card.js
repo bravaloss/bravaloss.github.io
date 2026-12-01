@@ -111,7 +111,13 @@ const Card = ({ slug, link, linkText, title, imageUrl, imageUrlDark, imageAlt, i
                         )
                         : <img src={imageUrl} alt={imageAlt} />}
             <p>{description}</p>
-            <p>{tools}</p>
+            {tools && (
+                <ul className="card-tools" aria-label="Tools used">
+                    {tools.split(",").map((t) => t.trim()).filter(Boolean).map((tool) => (
+                        <li key={tool} className="card-tool">{tool}</li>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 }

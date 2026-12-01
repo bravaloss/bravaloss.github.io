@@ -2134,10 +2134,10 @@ nav ul li:last-child a:hover {
     padding: 3% 4% 1%;
     background-color: transparent;
     text-align: left;
-    font-size: 1.05rem;
-    font-weight: 600;
+    font-size: 1.2rem;
+    font-weight: 650;
     color: var(--text-primary);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
 }
 
 .card .title-separator {
@@ -2172,9 +2172,29 @@ nav ul li:last-child a:hover {
     padding: 1% 4% 3%;
     background-color: transparent;
     text-align: left;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     line-height: 1.65;
     color: var(--text-secondary);
+}
+
+/* Tools as small tags, matching the project page's .project-tool. */
+.card-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 4% 4%;
+    list-style: none;
+    background-color: transparent;
+}
+
+.card-tool {
+    padding: 3px 9px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background-color: transparent;
 }
 
 @media (max-width: 800px) {

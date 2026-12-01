@@ -45,10 +45,11 @@ test("opens the project from a click anywhere on the card body", () => {
     expect(at()).toHaveAttribute("data-background", "yes");
 });
 
-test("opens it from the tools line and the card's empty space too", () => {
+test("opens it from the tool tags and the card's empty space too", () => {
     const { container } = setup();
 
-    fireEvent.click(screen.getByText("JavaScript, Three.js"));
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["JavaScript", "Three.js"]);
+    fireEvent.click(screen.getByText("Three.js"));
     expect(at()).toHaveTextContent("/work/raft-wars");
 
     fireEvent.click(container.querySelector(".card"));
