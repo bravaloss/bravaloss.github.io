@@ -17,10 +17,13 @@ test("lists the featured projects in order, with a write-up link each", () => {
     expect(writeUps.map((a) => a.getAttribute("href"))).toEqual(FEATURED.map(({ slug }) => `/work/${slug}`));
 });
 
-test("the splat project shows its live viewer, Rabbit Hole its poster", () => {
+test("the splat project shows its live viewer, Rabbit Hole its preview clip", () => {
     const { container } = setup();
     const viewer = container.querySelector(".featured-media iframe");
     expect(viewer).toBeTruthy();
     expect(viewer.src).not.toContain("spin=1"); // still until the visitor moves it
-    expect(container.querySelector(".featured-media img.featured-image")).toBeTruthy();
+    const clip = container.querySelector(".featured-media video.featured-image");
+    expect(clip).toBeTruthy();
+    expect(clip.muted).toBe(true);
+    expect(clip.loop).toBe(false); // replays a few times, then rests on its last frame
 });
