@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.706e4c08.css",
-    "main.js": "/static/js/main.bf49179f.js",
+    "main.css": "/static/css/main.22089759.css",
+    "main.js": "/static/js/main.3a69da7b.js",
     "static/media/olly.csplat": "/static/media/olly.c7f9820ca504f0d7f358.csplat",
     "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/colmap_demo.gif": "/static/media/colmap_demo.149654b8b21fa20bfdd5.gif",
@@ -15,6 +15,7 @@
     "static/media/demo_gif.gif": "/static/media/demo_gif.498ef04ef5acf9a257fb.gif",
     "static/media/ai_assist.png": "/static/media/ai_assist.edd66a5ac47cb8c4e575.png",
     "static/media/physics.png": "/static/media/physics.1eea7e192d0d75003f15.png",
+    "static/media/rabbithole-preview.mp4": "/static/media/rabbithole-preview.a3a81680e604ebe9e346.mp4",
     "static/media/gui2.png": "/static/media/gui2.11dfe8232dd89d1482b0.png",
     "static/media/raftwars_recording.webp": "/static/media/raftwars_recording.aa31f7a5fb865ee05abe.webp",
     "static/media/tennis.jpg": "/static/media/tennis.02a3699438afe124beb1.jpg",
@@ -23,6 +24,7 @@
     "static/media/architecture.png": "/static/media/architecture.57d1105a9a4885f963f6.png",
     "static/media/pochita_colmap.jpg": "/static/media/pochita_colmap.e09f439bd548f8f13b0d.jpg",
     "static/media/Benjamin_Avalos_Resume.pdf": "/static/media/Benjamin_Avalos_Resume.965140d8e734484370f8.pdf",
+    "static/media/rabbithole-preview-end.jpg": "/static/media/rabbithole-preview-end.59f0facb17c6d5ebd1ec.jpg",
     "static/media/pochita_frame.jpg": "/static/media/pochita_frame.130f88dba5f3ef6be52f.jpg",
     "static/media/siggy.png": "/static/media/siggy.f05f077e031c09b27594.png",
     "static/media/rabbit_hole.png": "/static/media/rabbit_hole.3d10115ca8af0d31f7a9.png",
@@ -30,11 +32,11 @@
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "static/media/Wordle_Logo.svg.webp": "/static/media/Wordle_Logo.svg.89364c07498b22ffb99c.webp",
     "index.html": "/index.html",
-    "main.706e4c08.css.map": "/static/css/main.706e4c08.css.map",
-    "main.bf49179f.js.map": "/static/js/main.bf49179f.js.map"
+    "main.22089759.css.map": "/static/css/main.22089759.css.map",
+    "main.3a69da7b.js.map": "/static/js/main.3a69da7b.js.map"
   },
   "entrypoints": [
-    "static/css/main.706e4c08.css",
-    "static/js/main.bf49179f.js"
+    "static/css/main.22089759.css",
+    "static/js/main.3a69da7b.js"
   ]
 }
