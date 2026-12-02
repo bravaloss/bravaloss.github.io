@@ -8,11 +8,16 @@ import "../styles.css";
  * `sceneUrl` is an imported asset (src/assets/*.csplat), which CRA turns into a
  * root-absolute URL (/static/media/<name>.<hash>.csplat) that the viewer
  * fetches as-is. `view` is the `up=…&cam=…` string the viewer copies when you
- * press C in it. `spin` slowly orbits the scene when nobody is touching it;
- * turn it off where the framing of `view` matters.
+ * press C in it.
+ *
+ * `spin` slowly orbits the scene until the visitor touches it: `false` keeps
+ * it still until dragged, `true` resumes the orbit after 5 s without input,
+ * and a number resumes it after that many seconds.
  */
-export const splatEmbed = (sceneUrl, view = "", spin = true) =>
-    `${process.env.PUBLIC_URL}/splat/index.html?url=${encodeURIComponent(sceneUrl)}&embed=1${spin ? "&spin=1" : ""}${view ? `&${view}` : ""}`;
+export const splatEmbed = (sceneUrl, view = "", spin = true) => {
+    const orbit = spin === false ? "" : `&spin=1${typeof spin === "number" ? `&idle=${spin}` : ""}`;
+    return `${process.env.PUBLIC_URL}/splat/index.html?url=${encodeURIComponent(sceneUrl)}&embed=1${orbit}${view ? `&${view}` : ""}`;
+};
 
 /**
  * One live 3D viewer with a caption and prev/next controls. Only the current

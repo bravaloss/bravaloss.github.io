@@ -989,6 +989,156 @@ nav ul li:last-child a:hover {
     gap: 6%;
 }
 
+/* Featured projects under the intro: a heading row, then the same cards as /work. */
+.featured {
+    margin-top: 9%;
+}
+
+.featured-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.featured-header h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.featured-all {
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.featured-all:hover {
+    color: var(--purple-light);
+}
+
+/* Featured project rows (FeaturedWork.js): media beside a numbered write-up,
+   alternating sides. Intentionally unlike the /work cards: no card box. */
+.featured-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    margin-top: 28px;
+}
+
+.featured-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    background-color: transparent;
+}
+
+.featured-item:nth-child(even) .featured-media {
+    order: 2;
+}
+
+.featured-media {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    background-color: transparent;
+}
+
+.featured-media .featured-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* The splat gallery brings its own caption and dots; keep them tight here. */
+.featured-media .splat-gallery {
+    background-color: var(--card-bg);
+    padding-bottom: 6px;
+}
+
+.featured-text {
+    background-color: transparent;
+}
+
+.featured-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background-color: transparent;
+}
+
+/* Undo the global h3 (small, centered, uppercase) for project titles. */
+.featured-text .featured-title {
+    margin: 10px 0 12px;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-transform: none;
+    text-align: left;
+    color: var(--text-primary);
+}
+
+.featured-description {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.featured-tools {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.featured-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 20px;
+    background-color: transparent;
+}
+
+.featured-links a {
+    font-size: 0.9rem;
+}
+
+.featured-links a:hover {
+    color: var(--purple-light);
+}
+
+.featured-links .featured-cta {
+    font-weight: 600;
+}
+
+@media (max-width: 800px) {
+    .featured-list {
+        gap: 48px;
+    }
+
+    .featured-item {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .featured-item:nth-child(even) .featured-media {
+        order: 0;
+    }
+
+    .featured-text .featured-title {
+        font-size: 1.6rem;
+    }
+}
+
+/* First visit: the heading arrives with the rest of the intro. */
+.featured-intro .featured-header {
+    opacity: 0;
+    animation: fadeIn 0.5s 3s forwards;
+}
+
 /* Skip the intro animation on repeat visits: show the final state instantly */
 .home-page.no-anim .typed {
     width: 100%;

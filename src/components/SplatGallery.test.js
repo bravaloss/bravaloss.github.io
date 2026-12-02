@@ -59,3 +59,10 @@ test("hideCaption keeps the caption out of the gallery", () => {
     render(<SplatGallery scenes={[scenes[0]]} hideCaption />);
     expect(screen.queryByText("my dog olly :)")).toBeNull();
 });
+
+test("spin: off, default idle, or a custom idle before the orbit resumes", () => {
+    expect(splatEmbed("/a.csplat", "", false)).not.toContain("spin=");
+    expect(splatEmbed("/a.csplat")).toContain("&spin=1");
+    expect(splatEmbed("/a.csplat")).not.toContain("idle=");
+    expect(splatEmbed("/a.csplat", "", 25)).toContain("&spin=1&idle=25");
+});

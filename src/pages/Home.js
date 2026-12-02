@@ -5,8 +5,10 @@ import { Link } from 'react-router-dom';
 import NavBar from '../components/NavBar';
 import Contact from '../components/Contact';
 import NowPlaying from '../components/NowPlaying';
+import FeaturedWork from '../components/FeaturedWork';
 
 import msft from '../assets/msft.png';
+
 
 const Home = () => {
     // Play the intro animation only once per session; skip it on later visits.
@@ -45,7 +47,7 @@ const Home = () => {
                         <li>and a video game & food enthusiast!</li>
                     </ul>
                     <br></br>
-                    <p className="fadein frame2">While you're here, feel free to check out what I've been up to, from <Link to='/work'>professional projects</Link> to <Link to='/about'>personal passions</Link>.</p>
+                    {/* <p className="fadein frame2">While you're here, feel free to check out what I've been up to, from <Link to='/work'>professional projects</Link> to <Link to='/about'>personal passions</Link>.</p>*/}
                 </div>
                 <div className="home-photo">
                     <img className="fadein" src={msft} alt="Benjamin Avalos."></img>
@@ -53,6 +55,13 @@ const Home = () => {
                     <NowPlaying introDelay={skipIntro ? 0 : 5400} />
                 </div>
             </div>
+            <section className={`featured${skipIntro ? "" : " featured-intro"}`} aria-labelledby="featured-title">
+                <div className="featured-header">
+                    <h2 id="featured-title">Featured projects</h2>
+                    <Link to="/work" className="featured-all">All projects &rarr;</Link>
+                </div>
+                <FeaturedWork />
+            </section>
         </div>
         <Contact />
         </>

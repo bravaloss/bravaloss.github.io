@@ -11,7 +11,7 @@ const Media = ({ item, title }) => {
     if (item.kind === "splats") {
         return (
             <div className="project-media project-media-splats">
-                <SplatGallery scenes={item.scenes} />
+                <SplatGallery scenes={item.scenes} spin={25} />
             </div>
         );
     }

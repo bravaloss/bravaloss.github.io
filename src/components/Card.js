@@ -88,7 +88,7 @@ const Card = ({ slug, link, linkText, title, imageUrl, imageUrlDark, imageAlt, i
                 ))}
             </h2>
             {splats && splats.length > 0
-                ? <SplatGallery scenes={splats} />
+                ? <SplatGallery scenes={splats} spin={false} />
                 : video
                 ? (
                     <div className="card-video">
