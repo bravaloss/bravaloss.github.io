@@ -31,6 +31,7 @@ import baristaDark from "../assets/barista_dark.png";
 // import bottleScene from "../assets/bottle.csplat";
 import killjoyScene from "../assets/killjoy.csplat";
 import pochitaScene from "../assets/pochita.csplat";
+import ollyScene from "../assets/olly.csplat";
 import pochitaFrame from "../assets/pochita_frame.jpg";
 import pochitaColmap from "../assets/pochita_colmap.jpg";
 
@@ -120,6 +121,11 @@ export const PROJECTS = [
         scene: killjoyScene,
         view: "up=0.5076,-0.7371,-0.4461&cam=-0.8979,0.6237,1.6892,4.4315,-2.1436,-0.5521",
         caption: "popmart killjoy figure",
+      },
+      {
+        scene: ollyScene,
+        view: "up=-0.0822,-0.0923,-0.9923&cam=0.187,1.0413,3.3137,3.4479,-2.258,0.216",
+        caption: "my dog olly :)",
       },
       // { scene: bottleScene, view: "up=-z", caption: "spicy tamarindo liqueur" },
     ],
