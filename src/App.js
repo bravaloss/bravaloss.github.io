@@ -1,4 +1,5 @@
 import './styles.css';
+import { useEffect, useRef } from "react";
 import {BrowserRouter as Router, Routes, Route, matchPath, useLocation, useNavigate} from "react-router-dom"
 
 import Home from "./pages/Home";
@@ -20,6 +21,17 @@ export const AppRoutes = () => {
   const match = background && matchPath("/work/:slug", location.pathname);
   // An unrecognised slug falls through to the page, which explains itself.
   const popup = match ? getProject(match.params.slug) : null;
+
+  // GoatCounter counts the first page itself; later pages change without a
+  // reload, so each route change is reported here.
+  const firstPage = useRef(true);
+  useEffect(() => {
+    if (firstPage.current) {
+      firstPage.current = false;
+      return;
+    }
+    window.goatcounter?.count?.({ path: location.pathname });
+  }, [location.pathname]);
 
   return (
     <>

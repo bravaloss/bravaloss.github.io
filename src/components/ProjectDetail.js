@@ -105,10 +105,11 @@ const ProjectDetail = ({ project, titleId }) => {
             )}
 
             <div className="project-body">
-                <p>{project.description}</p>
-                {(project.details || []).map((paragraph, i) => (
-                    <p key={i}>{paragraph}</p>
-                ))}
+                {/* The card's short `description` is replaced here by the longer
+                    `details` when a project has them. */}
+                {project.details?.length
+                    ? project.details.map((paragraph, i) => <p key={i}>{paragraph}</p>)
+                    : <p>{project.description}</p>}
             </div>
 
             {media.length > 0 && (

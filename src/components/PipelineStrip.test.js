@@ -23,6 +23,8 @@ test("stills are images and the splat step is a live viewer", () => {
     const frame = container.querySelector(".pipeline-step iframe");
     expect(frame.src).toContain("p.csplat");
     expect(frame.title).toBe("live splat");
+    expect(frame.src).not.toContain("spin=1"); // holds its framing
+    expect(frame.src).toContain("up=-z");
 });
 
 test("the splat project's strip goes video -> COLMAP -> splat", () => {

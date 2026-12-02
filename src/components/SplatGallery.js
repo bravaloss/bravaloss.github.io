@@ -8,10 +8,11 @@ import "../styles.css";
  * `sceneUrl` is an imported asset (src/assets/*.csplat), which CRA turns into a
  * root-absolute URL (/static/media/<name>.<hash>.csplat) that the viewer
  * fetches as-is. `view` is the `up=…&cam=…` string the viewer copies when you
- * press C in it.
+ * press C in it. `spin` slowly orbits the scene when nobody is touching it;
+ * turn it off where the framing of `view` matters.
  */
-export const splatEmbed = (sceneUrl, view = "") =>
-    `${process.env.PUBLIC_URL}/splat/index.html?url=${encodeURIComponent(sceneUrl)}&embed=1&spin=1${view ? `&${view}` : ""}`;
+export const splatEmbed = (sceneUrl, view = "", spin = true) =>
+    `${process.env.PUBLIC_URL}/splat/index.html?url=${encodeURIComponent(sceneUrl)}&embed=1${spin ? "&spin=1" : ""}${view ? `&${view}` : ""}`;
 
 /**
  * One live 3D viewer with a caption and prev/next controls. Only the current
@@ -21,7 +22,7 @@ export const splatEmbed = (sceneUrl, view = "") =>
  * The root carries the `carousel` class so a card treats it like the image
  * carousel — clicks and drags inside it don't open the project.
  */
-const SplatGallery = ({ scenes, hideCaption = false }) => {
+const SplatGallery = ({ scenes, hideCaption = false, spin = true }) => {
     const [index, setIndex] = useState(0);
     const count = scenes.length;
     const go = (to) => setIndex((to + count) % count);
@@ -33,7 +34,7 @@ const SplatGallery = ({ scenes, hideCaption = false }) => {
                 {/* Keyed by index so two slides that share a file still reload. */}
                 <iframe
                     key={index}
-                    src={splatEmbed(scene.scene, scene.view)}
+                    src={splatEmbed(scene.scene, scene.view, spin)}
                     title={scene.caption || "Interactive 3D scene"}
                     loading="lazy"
                     allow="fullscreen"
