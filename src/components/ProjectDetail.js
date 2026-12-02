@@ -120,7 +120,7 @@ const ProjectDetail = ({ project, titleId }) => {
             )}
 
             {project.pipeline && project.pipeline.length > 0 && (
-                <PipelineStrip steps={project.pipeline} />
+                <PipelineStrip steps={project.pipeline} title={project.pipelineTitle} layout={project.pipelineLayout} />
             )}
         </div>
     );

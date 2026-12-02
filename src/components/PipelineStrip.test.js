@@ -32,3 +32,19 @@ test("the splat project's strip goes video -> COLMAP -> splat", () => {
     expect(steps.map((s) => s.label)).toEqual(["iPhone video", "COLMAP", "Gaussian splat"]);
     expect(steps[2].scene).toBeTruthy();
 });
+
+test("Rabbit Hole's features are full-width screen recordings, in order", () => {
+    const project = getProject("rabbit-hole");
+    expect(project.pipeline.map((s) => s.label)).toEqual([
+        "Multimedia search", "Extended search", "Auto-organization", "Color palette generation", "Auto-search + auto-label",
+    ]);
+    const { container } = render(<PipelineStrip steps={project.pipeline} title={project.pipelineTitle} layout={project.pipelineLayout} />);
+    expect(container.querySelector("section").className).toContain("pipeline-stacked");
+    expect(screen.getByText("Features")).toBeTruthy();
+    const videos = container.querySelectorAll(".pipeline-frame video");
+    expect(videos).toHaveLength(5);
+    videos.forEach((v) => {
+        expect(v.muted).toBe(true);
+        expect(v.getAttribute("preload")).toBe("metadata");
+    });
+});

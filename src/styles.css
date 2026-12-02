@@ -2919,6 +2919,39 @@ nav ul li:last-child a:hover {
     color: var(--text-secondary);
 }
 
+.pipeline-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Stacked: one full-width 16:9 step per row, for screen recordings. */
+.pipeline-stacked .pipeline-steps {
+    grid-template-columns: 1fr;
+    gap: 36px;
+}
+
+.pipeline-stacked .pipeline-frame {
+    aspect-ratio: 16 / 9;
+    background-color: #fff;
+}
+
+/* Label and caption above each recording, so they read as its heading. */
+.pipeline-stacked .pipeline-step {
+    display: flex;
+    flex-direction: column;
+}
+
+.pipeline-stacked .pipeline-frame {
+    order: 2;
+    margin-top: 12px;
+}
+
+.pipeline-stacked .pipeline-label {
+    margin-top: 0;
+}
+
 @media (max-width: 720px) {
     .pipeline-steps {
         grid-template-columns: 1fr;

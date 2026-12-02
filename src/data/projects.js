@@ -16,6 +16,11 @@ import wordleGui from "../assets/gui2.png";
 import wordleLogo from "../assets/Wordle_Logo.svg.webp";
 import rabbitHole from "../assets/rabbit_hole.png";
 import rabbitPoster from "../assets/poster.png";
+import rabbitSearch from "../assets/rabbithole-search.mp4";
+import rabbitExtendedSearch from "../assets/rabbithole-extendedsearch.mp4";
+import rabbitAutoOrganize from "../assets/rabbithole-autoorganize.mp4";
+import rabbitColorPalette from "../assets/rabbithole-colorpalette.mp4";
+import rabbitAutoSearch from "../assets/rabbithole-autosearch.mp4";
 import diningDemo from "../assets/demo_gif.gif";
 import diningAiAssist from "../assets/ai_assist.png";
 import architecture from "../assets/architecture.png";
@@ -100,6 +105,40 @@ export const PROJECTS = [
         images, auto-arrange references into a grid, circle, tree, or flow layout, extend
         a search with extra keywords, and get suggested searches from images they upload.
       </>,
+    ],
+    pipelineTitle: "Key Features",
+    pipelineLayout: "stacked",
+    pipeline: [
+      {
+        video: rabbitSearch,
+        alt: "Screen recording of multimedia search in Rabbit Hole.",
+        label: "Multimedia search",
+        caption: "Search Google Images, Pinterest, YouTube, and the web from the canvas, then multi-select results to drop them on the board.",
+      },
+      {
+        video: rabbitExtendedSearch,
+        alt: "Screen recording of extended search in Rabbit Hole.",
+        label: "Extended search",
+        caption: "Extend a search with extra keywords to dig deeper without starting over.",
+      },
+      {
+        video: rabbitAutoOrganize,
+        alt: "Screen recording of auto-organization in Rabbit Hole.",
+        label: "Auto-organization",
+        caption: "Arrange a group of references into a grid, circle, tree, or flow layout in one click.",
+      },
+      {
+        video: rabbitColorPalette,
+        alt: "Screen recording of color palette generation in Rabbit Hole.",
+        label: "Color palette generation",
+        caption: "Generate a color palette from a group of images.",
+      },
+      {
+        video: rabbitAutoSearch,
+        alt: "Screen recording of auto-search and auto-labeling in Rabbit Hole.",
+        label: "Auto-search + auto-label",
+        caption: "Add your own images or links to get them labeled automatically, with suggested searches to keep exploring.",
+      },
     ],
     tools: "TypeScript, React, Excalidraw, Google Search API",
   },
