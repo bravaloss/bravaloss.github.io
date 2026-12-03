@@ -5,12 +5,11 @@ import ColorThief from "colorthief/dist/color-thief.umd.js";
 import "../styles.css";
 import { usePreviewPlayer } from "./PreviewPlayer";
 
-const API_URL = "https://ws.audioscrobbler.com/2.0/";
-const API_KEY = process.env.REACT_APP_LASTFM_API_KEY;
-const USERNAME = process.env.REACT_APP_LASTFM_USER;
-
-// Last.fm serves this placeholder image for tracks with no album art.
-const PLACEHOLDER_ART = "2a96cbd8b46e442fc41c2b86b821562f";
+// ListenBrainz: free, keyless and CORS-enabled, so a static site can call it
+// straight from the browser. (Last.fm moved user.getrecenttracks behind Pro.)
+const API_URL = "https://api.listenbrainz.org/1/user";
+const USERNAME = process.env.REACT_APP_LISTENBRAINZ_USER;
+const PROFILE_URL = USERNAME ? `https://listenbrainz.org/user/${encodeURIComponent(USERNAME)}/` : null;
 
 // Poll faster while something is actually playing.
 const POLL_PLAYING = 30000;
@@ -19,19 +18,6 @@ const POLL_IDLE = 90000;
 // Visualizer geometry: 32 columns of 4 dots that light bottom-up.
 const VIS_COLUMNS = 32;
 const VIS_DOTS = 4;
-
-const pickArt = (images) => {
-    if (!Array.isArray(images)) {
-        return null;
-    }
-    for (const size of ["extralarge", "large", "medium"]) {
-        const match = images.find((img) => img.size === size && img["#text"]);
-        if (match && !match["#text"].includes(PLACEHOLDER_ART)) {
-            return match["#text"];
-        }
-    }
-    return null;
-};
 
 const formatPlayedAt = (uts) => {
     const seconds = Math.floor(Date.now() / 1000) - Number(uts);
@@ -56,23 +42,55 @@ const formatPlayedAt = (uts) => {
     return `${Math.floor(seconds / 31536000)}y ago`;
 };
 
-const parseTrack = (data) => {
-    // With limit=1 the API returns an array, but it collapses to an object for
-    // single-scrobble accounts, so handle both.
-    const raw = data && data.recenttracks && data.recenttracks.track;
-    const track = Array.isArray(raw) ? raw[0] : raw;
-    if (!track || !track.name) {
+// Cover Art Archive, when ListenBrainz has matched the listen to a release.
+// Playing-now listens usually aren't matched yet; iTunes fills in for those.
+const coverArt = (mapping) => {
+    if (!mapping || !mapping.caa_release_mbid) {
+        return null;
+    }
+    const release = mapping.caa_release_mbid;
+    return mapping.caa_id
+        ? `https://coverartarchive.org/release/${release}/${mapping.caa_id}-500.jpg`
+        : `https://coverartarchive.org/release/${release}/front-500`;
+};
+
+const trackLink = (meta) => {
+    const info = meta.additional_info || {};
+    const mapping = meta.mbid_mapping || {};
+    if (info.origin_url) {
+        return info.origin_url;
+    }
+    const spotify = (mapping.url_rels || []).find((rel) => /open\.spotify\.com/.test(rel.url));
+    if (spotify) {
+        return spotify.url;
+    }
+    const recording = mapping.recording_mbid || info.recording_mbid;
+    return recording ? `https://musicbrainz.org/recording/${recording}` : PROFILE_URL;
+};
+
+const parseListen = (data, nowPlaying) => {
+    const listen = data && data.payload && Array.isArray(data.payload.listens) && data.payload.listens[0];
+    const meta = listen && listen.track_metadata;
+    if (!meta || !meta.track_name) {
         return null;
     }
     return {
-        name: track.name,
-        artist: (track.artist && (track.artist["#text"] || track.artist.name)) || "",
-        album: (track.album && track.album["#text"]) || "",
-        url: track.url,
-        art: pickArt(track.image),
-        nowPlaying: Boolean(track["@attr"] && track["@attr"].nowplaying === "true"),
-        playedAt: track.date && track.date.uts ? formatPlayedAt(track.date.uts) : null,
+        name: meta.track_name,
+        artist: meta.artist_name || "",
+        album: meta.release_name || "",
+        url: trackLink(meta),
+        art: coverArt(meta.mbid_mapping),
+        nowPlaying,
+        playedAt: !nowPlaying && listen.listened_at ? formatPlayedAt(listen.listened_at) : null,
     };
+};
+
+const getJson = async (url, signal) => {
+    const res = await fetch(url, { signal });
+    if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+    }
+    return res.json();
 };
 
 const darkenColor = ([r, g, b], amount) => [
@@ -167,13 +185,14 @@ const ITUNES_SEARCH_URL = "https://itunes.apple.com/search";
 
 const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-// Look up a 30-second preview clip on the iTunes Search API (no key needed).
-// Resolves to null when nothing matches the artist closely enough.
-const usePreviewUrl = (artist, name) => {
-    const [previewUrl, setPreviewUrl] = useState(null);
+// Look up a 30-second preview clip, and artwork for listens Cover Art Archive
+// can't cover, on the iTunes Search API (no key needed). Both stay null when
+// nothing matches the artist closely enough.
+const useItunesMatch = (artist, name) => {
+    const [match, setMatch] = useState({ previewUrl: null, art: null });
 
     useEffect(() => {
-        setPreviewUrl(null);
+        setMatch({ previewUrl: null, art: null });
         if (!artist || !name) {
             return undefined;
         }
@@ -197,10 +216,14 @@ const usePreviewUrl = (artist, name) => {
                 // Search is fuzzy, so require the artist to match before
                 // trusting a result — a wrong song is worse than no button.
                 const wanted = normalize(artist);
-                const match = data.results.find((r) => r.previewUrl && r.artistName && (
+                const hit = data.results.find((r) => r.previewUrl && r.artistName && (
                     normalize(r.artistName).includes(wanted) || wanted.includes(normalize(r.artistName))
                 ));
-                setPreviewUrl(match ? match.previewUrl : null);
+                setMatch({
+                    previewUrl: hit ? hit.previewUrl : null,
+                    // The 100px thumbnail URL serves any size on request.
+                    art: hit && hit.artworkUrl100 ? hit.artworkUrl100.replace(/\/\d+x\d+bb\./, "/600x600bb.") : null,
+                });
             } catch (e) {
                 // No preview is a fine outcome; the widget works without it.
             }
@@ -212,7 +235,7 @@ const usePreviewUrl = (artist, name) => {
         };
     }, [artist, name]);
 
-    return previewUrl;
+    return match;
 };
 
 const PlayIcon = () => (
@@ -229,12 +252,15 @@ const PauseIcon = () => (
 
 const NowPlaying = ({ introDelay = 0 }) => {
     const [track, setTrack] = useState(null);
-    const [artLoaded, setArtLoaded] = useState(false);
+    // The art URL that has finished loading, so a new cover fades in afresh.
+    const [loadedArt, setLoadedArt] = useState(null);
     const timerRef = useRef(null);
     const fadeDelayRef = useRef(null);
     const isDark = useIsDark();
-    const dominantColor = useDominantColor(track && track.art);
-    const previewUrl = usePreviewUrl(track && track.artist, track && track.name);
+    const itunes = useItunesMatch(track && track.artist, track && track.name);
+    const previewUrl = itunes.previewUrl;
+    const art = (track && track.art) || itunes.art;
+    const dominantColor = useDominantColor(art);
     // Null when rendered outside PreviewPlayerProvider; the button just hides.
     const player = usePreviewPlayer();
 
@@ -248,7 +274,7 @@ const NowPlaying = ({ introDelay = 0 }) => {
     );
 
     useEffect(() => {
-        if (!API_KEY || !USERNAME) {
+        if (!USERNAME) {
             return undefined;
         }
 
@@ -256,30 +282,19 @@ const NowPlaying = ({ introDelay = 0 }) => {
         const controller = new AbortController();
 
         const load = async () => {
-            const params = new URLSearchParams({
-                method: "user.getrecenttracks",
-                user: USERNAME,
-                api_key: API_KEY,
-                format: "json",
-                limit: "1",
-            });
+            const base = `${API_URL}/${encodeURIComponent(USERNAME)}`;
             try {
-                const res = await fetch(`${API_URL}?${params.toString()}`, { signal: controller.signal });
-                const data = await res.json();
+                const [playing, recent] = await Promise.all([
+                    getJson(`${base}/playing-now`, controller.signal),
+                    getJson(`${base}/listens?count=1`, controller.signal),
+                ]);
                 if (cancelled) {
                     return;
                 }
-                // Last.fm reports its own errors in the body, sometimes with a 200.
-                if (!res.ok || data.error) {
-                    throw new Error(data.message || `HTTP ${res.status}`);
-                }
-                const next = parseTrack(data);
-                setTrack((prev) => {
-                    if (prev && next && prev.art !== next.art) {
-                        setArtLoaded(false);
-                    }
-                    return next;
-                });
+                // Playing-now is only set while a player is reporting it; fall
+                // back to the latest finished listen.
+                const next = parseListen(playing, true) || parseListen(recent, false);
+                setTrack(next);
                 schedule(next && next.nowPlaying ? POLL_PLAYING : POLL_IDLE);
             } catch (e) {
                 if (cancelled || e.name === "AbortError") {
@@ -322,7 +337,7 @@ const NowPlaying = ({ introDelay = 0 }) => {
     }
 
     // Join the landing page's intro sequence. The CSS delay would otherwise
-    // run from mount, which is whenever Last.fm answers, so hold only the time
+    // run from mount, which is whenever ListenBrainz answers, so hold only the time
     // still left until introDelay has elapsed since page load — and nothing at
     // all if the response already arrived later than that.
     if (fadeDelayRef.current === null) {
@@ -356,12 +371,12 @@ const NowPlaying = ({ introDelay = 0 }) => {
                 aria-label={`${label}: ${track.name}${track.artist ? ` by ${track.artist}` : ""}`}
             >
                 <div className="np-art-panel">
-                    {track.art && (
+                    {art && (
                         <img
-                            className={`np-art${artLoaded ? " np-art-loaded" : ""}`}
-                            src={track.art}
+                            className={`np-art${loadedArt === art ? " np-art-loaded" : ""}`}
+                            src={art}
                             alt={`${track.name} album art`}
-                            onLoad={() => setArtLoaded(true)}
+                            onLoad={() => setLoadedArt(art)}
                         />
                     )}
                     {previewUrl && player && (() => {
@@ -384,7 +399,7 @@ const NowPlaying = ({ introDelay = 0 }) => {
                     <div className="np-status">{label}</div>
                     <a
                         className="np-title"
-                        href={track.url || `https://www.last.fm/user/${USERNAME}`}
+                        href={track.url || PROFILE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         title={track.name}

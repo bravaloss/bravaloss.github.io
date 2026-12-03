@@ -40,7 +40,7 @@ test("Rabbit Hole's features are full-width screen recordings, in order", () => 
     ]);
     const { container } = render(<PipelineStrip steps={project.pipeline} title={project.pipelineTitle} layout={project.pipelineLayout} />);
     expect(container.querySelector("section").className).toContain("pipeline-stacked");
-    expect(screen.getByText("Features")).toBeTruthy();
+    expect(screen.getByText(project.pipelineTitle)).toBeTruthy();
     const videos = container.querySelectorAll(".pipeline-frame video");
     expect(videos).toHaveLength(5);
     videos.forEach((v) => {

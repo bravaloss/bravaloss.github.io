@@ -1,109 +1,149 @@
 import "@testing-library/jest-dom";
 import { act, render, screen, waitFor } from "@testing-library/react";
 
-// NowPlaying reads these at module load, so they must be set before the require
+// NowPlaying reads this at module load, so it must be set before the require
 // below (ES imports are hoisted, so this file can't use `import` for it).
-process.env.REACT_APP_LASTFM_API_KEY = "test-key";
-process.env.REACT_APP_LASTFM_USER = "testuser";
+process.env.REACT_APP_LISTENBRAINZ_USER = "testuser";
 
 const NowPlaying = require("./NowPlaying").default;
 const { PreviewPlayerProvider } = require("./PreviewPlayer");
 
 const renderWithPlayer = (ui) => render(ui, { wrapper: PreviewPlayerProvider });
 
-const PLACEHOLDER = "https://lastfm.freetls.fastly.net/i/u/300x300/2a96cbd8b46e442fc41c2b86b821562f.png";
+const SPOTIFY_URL = "https://open.spotify.com/track/abc";
 
-const artwork = (base) => [
-    { size: "small", "#text": `${base}/34s/art.png` },
-    { size: "medium", "#text": `${base}/64s/art.png` },
-    { size: "large", "#text": `${base}/174s/art.png` },
-    { size: "extralarge", "#text": `${base}/300x300/art.png` },
-];
-
-const trackFixture = (overrides = {}) => ({
-    artist: { mbid: "", "#text": "Mitski" },
-    streamable: "0",
-    image: artwork("https://lastfm.freetls.fastly.net/i/u"),
-    mbid: "",
-    album: { mbid: "", "#text": "Be the Cowboy" },
-    name: "Nobody",
-    url: "https://www.last.fm/music/Mitski/_/Nobody",
+// A ListenBrainz listen. `meta` overrides fields of track_metadata.
+const listenFixture = (overrides = {}, meta = {}) => ({
+    listened_at: 1700000000,
+    track_metadata: {
+        track_name: "Nobody",
+        artist_name: "Mitski",
+        release_name: "Be the Cowboy",
+        additional_info: { origin_url: SPOTIFY_URL },
+        mbid_mapping: { caa_release_mbid: "rel-1", caa_id: 42 },
+        ...meta,
+    },
     ...overrides,
 });
 
-const response = (track) => ({
-    recenttracks: {
-        track: [track],
-        "@attr": { user: "testuser", totalPages: "10", page: "1", perPage: "1", total: "10" },
-    },
-});
+const payload = (listens) => ({ payload: { count: listens.length, listens } });
 
-const mockFetch = (body, ok = true) => {
-    global.fetch = jest.fn(() => Promise.resolve({ ok, json: () => Promise.resolve(body) }));
+// Route the two ListenBrainz endpoints and iTunes to separate bodies.
+const mockListens = ({
+    playing = null,
+    recent = null,
+    itunes = {}, // no `results`, so the iTunes hook stays idle
+    ok = true,
+} = {}) => {
+    global.fetch = jest.fn((url) => {
+        let body;
+        if (url.startsWith("https://itunes.apple.com/")) {
+            body = itunes;
+        } else if (url.endsWith("/playing-now")) {
+            body = payload(playing ? [playing] : []);
+        } else {
+            body = payload(recent ? [recent] : []);
+        }
+        return Promise.resolve({ ok, status: ok ? 200 : 500, json: () => Promise.resolve(body) });
+    });
 };
+
+const fetchedUrls = () => global.fetch.mock.calls.map((c) => c[0]);
 
 // Let the fetch promise chain settle. The widget renders nothing on the error
 // and empty paths, so there's no DOM change to wait on there.
-const flush = () => act(async () => { await Promise.resolve(); });
+const flush = () => act(async () => { await Promise.resolve(); await Promise.resolve(); });
 
 afterEach(() => {
     delete global.fetch;
     jest.restoreAllMocks();
 });
 
-test("requests the signed-in user's recent tracks", async () => {
-    mockFetch(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })));
+test("asks ListenBrainz for the user's playing-now and latest listen", async () => {
+    mockListens({ recent: listenFixture() });
     render(<NowPlaying />);
 
     await flush();
-    expect(global.fetch).toHaveBeenCalled();
-    const url = global.fetch.mock.calls[0][0];
-    expect(url).toContain("method=user.getrecenttracks");
-    expect(url).toContain("user=testuser");
-    expect(url).toContain("api_key=test-key");
-    expect(url).toContain("format=json");
+    const urls = fetchedUrls();
+    expect(urls).toContain("https://api.listenbrainz.org/1/user/testuser/playing-now");
+    expect(urls).toContain("https://api.listenbrainz.org/1/user/testuser/listens?count=1");
 });
 
 test("shows a live visualizer while a track is now playing", async () => {
-    mockFetch(response(trackFixture({ "@attr": { nowplaying: "true" } })));
+    // Playing-now listens carry no timestamp and usually no release match.
+    const live = listenFixture({ listened_at: undefined }, { mbid_mapping: undefined });
+    mockListens({ playing: live, recent: listenFixture({}, { track_name: "Older" }) });
     const { container } = render(<NowPlaying />);
 
     expect(await screen.findByText("Nobody")).toBeInTheDocument();
     expect(screen.getByText("Mitski")).toBeInTheDocument();
     expect(screen.getByText("Be the Cowboy")).toBeInTheDocument();
     expect(screen.getByText("NOW PLAYING")).toBeInTheDocument();
+    expect(screen.queryByText("Older")).not.toBeInTheDocument();
     // The visualizer only renders on the live branch: 32 columns of 4 dots.
     expect(container.querySelectorAll(".np-vis-col")).toHaveLength(32);
     expect(container.querySelectorAll(".np-vis-dot")).toHaveLength(128);
-    expect(screen.getByRole("img")).toHaveAttribute(
+    expect(screen.getByRole("link")).toHaveAttribute("href", SPOTIFY_URL);
+});
+
+test("uses Cover Art Archive art when the listen is matched to a release", async () => {
+    mockListens({ recent: listenFixture() });
+    render(<NowPlaying />);
+
+    expect(await screen.findByRole("img")).toHaveAttribute(
         "src",
-        "https://lastfm.freetls.fastly.net/i/u/300x300/art.png"
-    );
-    expect(screen.getByRole("link")).toHaveAttribute(
-        "href",
-        "https://www.last.fm/music/Mitski/_/Nobody"
+        "https://coverartarchive.org/release/rel-1/42-500.jpg"
     );
 });
 
+test("falls back to iTunes artwork, upsized, for unmatched listens", async () => {
+    mockListens({
+        recent: listenFixture({}, { mbid_mapping: undefined }),
+        itunes: itunesResult({ artworkUrl100: "https://is1-ssl.mzstatic.com/image/thumb/x/cover.jpg/100x100bb.jpg" }),
+    });
+    render(<NowPlaying />);
+
+    expect(await screen.findByRole("img")).toHaveAttribute(
+        "src",
+        "https://is1-ssl.mzstatic.com/image/thumb/x/cover.jpg/600x600bb.jpg"
+    );
+});
+
+test("shows no artwork when neither source has any", async () => {
+    mockListens({ recent: listenFixture({}, { mbid_mapping: undefined }) });
+    render(<NowPlaying />);
+
+    expect(await screen.findByText("Nobody")).toBeInTheDocument();
+    await flush();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+});
+
+test("links to the ListenBrainz profile when a listen has no track link", async () => {
+    mockListens({ recent: listenFixture({}, { additional_info: {}, mbid_mapping: undefined }) });
+    render(<NowPlaying />);
+
+    expect(await screen.findByRole("link")).toHaveAttribute("href", "https://listenbrainz.org/user/testuser/");
+});
+
 test("falls back to a relative last-played time when nothing is playing", async () => {
-    const fiveMinutesAgo = String(Math.floor(Date.now() / 1000) - 300);
-    mockFetch(response(trackFixture({ date: { uts: fiveMinutesAgo, "#text": "" } })));
+    const fiveMinutesAgo = Math.floor(Date.now() / 1000) - 300;
+    mockListens({ recent: listenFixture({ listened_at: fiveMinutesAgo }) });
     const { container } = render(<NowPlaying />);
 
     expect(await screen.findByText("LAST PLAYED • 5m ago")).toBeInTheDocument();
     expect(container.querySelector(".np-visualizer")).not.toBeInTheDocument();
 });
 
-test("reports coarser units for older scrobbles, matching the reference widget", async () => {
-    const fortyDaysAgo = String(Math.floor(Date.now() / 1000) - 40 * 86400);
-    mockFetch(response(trackFixture({ date: { uts: fortyDaysAgo, "#text": "" } })));
+test("reports coarser units for older listens, matching the reference widget", async () => {
+    const fortyDaysAgo = Math.floor(Date.now() / 1000) - 40 * 86400;
+    mockListens({ recent: listenFixture({ listened_at: fortyDaysAgo }) });
     render(<NowPlaying />);
 
     expect(await screen.findByText("LAST PLAYED • 1mo ago")).toBeInTheDocument();
 });
 
 test("holds its fade until the intro sequence reaches it", async () => {
-    mockFetch(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })));
+    mockListens({ recent: listenFixture() });
     const { container } = render(<NowPlaying introDelay={4500} />);
 
     expect(await screen.findByText("Nobody")).toBeInTheDocument();
@@ -116,7 +156,7 @@ test("holds its fade until the intro sequence reaches it", async () => {
 });
 
 test("fades in immediately when there is no intro to wait for", async () => {
-    mockFetch(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })));
+    mockListens({ recent: listenFixture() });
     const { container } = render(<NowPlaying />);
 
     expect(await screen.findByText("Nobody")).toBeInTheDocument();
@@ -125,7 +165,7 @@ test("fades in immediately when there is no intro to wait for", async () => {
 
 test("falls back to the plain card until a dominant colour resolves", async () => {
     // jsdom never fires the probe image's load event, so ColorThief never runs.
-    mockFetch(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })));
+    mockListens({ recent: listenFixture() });
     const { container } = render(<NowPlaying />);
 
     expect(await screen.findByText("Nobody")).toBeInTheDocument();
@@ -135,20 +175,8 @@ test("falls back to the plain card until a dominant colour resolves", async () =
     expect(card.style.background).toBe("");
 });
 
-test("ignores Last.fm's missing-artwork placeholder", async () => {
-    mockFetch(response(trackFixture({
-        image: [{ size: "extralarge", "#text": PLACEHOLDER }],
-        date: { uts: "1700000000", "#text": "" },
-    })));
-    render(<NowPlaying />);
-
-    expect(await screen.findByText("Nobody")).toBeInTheDocument();
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
-});
-
-test("renders nothing when Last.fm returns an error body", async () => {
-    // Last.fm reports errors like this with a 200 status.
-    mockFetch({ error: 6, message: "User not found" });
+test("renders nothing when ListenBrainz returns an error", async () => {
+    mockListens({ recent: listenFixture(), ok: false });
     const { container } = render(<NowPlaying />);
 
     await flush();
@@ -181,22 +209,14 @@ test("artwork sizing outranks the landing photo's img rule", () => {
     expect(css).not.toMatch(/\.home-page \.home-photo img \{/);
 });
 
-test("renders nothing when the user has never scrobbled", async () => {
-    mockFetch({ recenttracks: { track: [], "@attr": { user: "testuser", total: "0" } } });
+test("renders nothing when the user has no listens yet", async () => {
+    mockListens();
     const { container } = render(<NowPlaying />);
 
     await flush();
     expect(global.fetch).toHaveBeenCalled();
     expect(container).toBeEmptyDOMElement();
 });
-
-// Route Last.fm and iTunes requests to separate bodies.
-const mockFetchByHost = (lastfmBody, itunesBody) => {
-    global.fetch = jest.fn((url) => Promise.resolve({
-        ok: true,
-        json: () => Promise.resolve(url.startsWith("https://itunes.apple.com/") ? itunesBody : lastfmBody),
-    }));
-};
 
 const itunesResult = (overrides = {}) => ({
     resultCount: 1,
@@ -209,7 +229,7 @@ const itunesResult = (overrides = {}) => ({
 });
 
 test("offers a preview button when iTunes has a matching clip", async () => {
-    mockFetchByHost(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })), itunesResult());
+    mockListens({ recent: listenFixture(), itunes: itunesResult() });
     renderWithPlayer(<NowPlaying />);
 
     const button = await screen.findByRole("button", { name: /play 30-second preview of nobody/i });
@@ -228,7 +248,7 @@ test("toggles preview playback", async () => {
     });
     jest.spyOn(window.HTMLMediaElement.prototype, "paused", "get").mockImplementation(() => pause.mock.calls.length >= play.mock.calls.length);
 
-    mockFetchByHost(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })), itunesResult());
+    mockListens({ recent: listenFixture(), itunes: itunesResult() });
     renderWithPlayer(<NowPlaying />);
 
     const button = await screen.findByRole("button", { name: /play 30-second preview/i });
@@ -242,10 +262,7 @@ test("toggles preview playback", async () => {
 });
 
 test("hides the preview button when iTunes only has other artists", async () => {
-    mockFetchByHost(
-        response(trackFixture({ date: { uts: "1700000000", "#text": "" } })),
-        itunesResult({ artistName: "Someone Else" })
-    );
+    mockListens({ recent: listenFixture(), itunes: itunesResult({ artistName: "Someone Else" }) });
     renderWithPlayer(<NowPlaying />);
 
     expect(await screen.findByText("Nobody")).toBeInTheDocument();
@@ -267,7 +284,7 @@ test("shows a volume slider only while the preview plays", async () => {
     });
     jest.spyOn(window.HTMLMediaElement.prototype, "paused", "get").mockImplementation(() => isPaused);
 
-    mockFetchByHost(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })), itunesResult());
+    mockListens({ recent: listenFixture(), itunes: itunesResult() });
     renderWithPlayer(<NowPlaying />);
 
     const button = await screen.findByRole("button", { name: /play 30-second preview/i });
@@ -302,7 +319,7 @@ test("keeps playing after the widget unmounts, with the dock still in control", 
     });
     jest.spyOn(window.HTMLMediaElement.prototype, "paused", "get").mockImplementation(() => isPaused);
 
-    mockFetchByHost(response(trackFixture({ date: { uts: "1700000000", "#text": "" } })), itunesResult());
+    mockListens({ recent: listenFixture(), itunes: itunesResult() });
     // Stand-in for navigating away: the provider stays, the widget goes.
     const { rerender } = render(<PreviewPlayerProvider><NowPlaying /></PreviewPlayerProvider>);
 
