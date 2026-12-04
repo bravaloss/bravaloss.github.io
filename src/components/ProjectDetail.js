@@ -4,6 +4,7 @@ import "../styles.css";
 import { projectMedia, toolList } from "../data/projects";
 import SplatGallery from "./SplatGallery";
 import PipelineStrip from "./PipelineStrip";
+import Still from "./Still";
 
 
 const Media = ({ item, title }) => {
@@ -55,7 +56,7 @@ const Media = ({ item, title }) => {
 
     return (
         <div className="project-media">
-            <img src={item.src} alt={item.alt} loading="lazy" />
+            <Still src={item.src} alt={item.alt} loading="lazy" />
         </div>
     );
 };

@@ -57,8 +57,17 @@ test("shows the primary link alongside the extra ones", () => {
 test("renders every flattened media item in the gallery", () => {
     const { container } = renderAt("camera-pose-estimation");
 
-    // Four images, one of which ships a dark variant as a second <img>.
-    expect(container.querySelectorAll(".project-gallery img")).toHaveLength(5);
+    // Two diagrams (one ships a dark variant as a second <img>), plus the two
+    // COLMAP demos, which are MP4s played like GIFs.
+    expect(container.querySelectorAll(".project-gallery img")).toHaveLength(3);
+    const clips = container.querySelectorAll(".project-gallery video.loop-clip");
+    expect(clips).toHaveLength(2);
+    clips.forEach((clip) => {
+        expect(clip.muted).toBe(true);
+        expect(clip.loop).toBe(true);
+        expect(clip.autoplay).toBe(true);
+        expect(clip.controls).toBe(false);
+    });
 });
 
 test("frames an embedded video instead of treating it as an image", () => {

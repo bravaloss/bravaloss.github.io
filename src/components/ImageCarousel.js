@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, Fragment } from "react";
 import "../styles.css";
+import Still from "./Still";
 
 const ImageCarousel = ({ images, interval = 9500 }) => {
     const [index, setIndex] = useState(0);
@@ -30,7 +31,7 @@ const ImageCarousel = ({ images, interval = 9500 }) => {
                         return (
                             <div key={i} className={`${className} carousel-row`}>
                                 {item.row.map((sub, j) => (
-                                    <img key={j} src={sub.src} alt={sub.alt} />
+                                    <Still key={j} src={sub.src} alt={sub.alt} />
                                 ))}
                             </div>
                         );
@@ -45,7 +46,7 @@ const ImageCarousel = ({ images, interval = 9500 }) => {
                                             <img className="theme-dark-img" src={sub.srcDark} alt={sub.alt} />
                                         </Fragment>
                                     ) : (
-                                        <img key={j} src={sub.src} alt={sub.alt} />
+                                        <Still key={j} src={sub.src} alt={sub.alt} />
                                     )
                                 ))}
                             </div>
@@ -74,7 +75,7 @@ const ImageCarousel = ({ images, interval = 9500 }) => {
                             />
                         </div>
                     ) : (
-                        <img
+                        <Still
                             key={i}
                             src={item.src}
                             alt={item.alt}
