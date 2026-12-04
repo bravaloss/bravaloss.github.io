@@ -38,7 +38,7 @@ import killjoyScene from "../assets/killjoy.csplat";
 import pochitaScene from "../assets/pochita.csplat";
 import ollyScene from "../assets/olly.csplat";
 import pochitaVideo from "../assets/pochita-walkaround.mp4";
-import pochitaColmap from "../assets/pochita_colmap.jpg";
+import pochitaPoints from "../assets/pochita_points.csplat";
 
 // icp.svg is an Inkscape SVG with namespace tags that break CRA's SVGR loader,
 // so it is served as a static file from public/ instead of imported.
@@ -172,13 +172,16 @@ export const PROJECTS = [
     pipeline: [
       {
         video: pochitaVideo,
+        plays: 2,
         alt: "Sped-up iPhone walk-around video of the Pochita figure.",
         label: "iPhone video",
         caption: "A 45-second walk-around video, split into 225 frames.",
       },
       {
-        src: pochitaColmap,
-        alt: "COLMAP sparse point cloud of the Pochita figure.",
+        // COLMAP's sparse points, drawn as tiny dots by the same viewer.
+        scene: pochitaPoints,
+        view: "up=-0.3677,-0.451,-0.8133&cam=-3.5225,3.212,2.5223,7.7235,-2.7206,0.0606",
+        alt: "Interactive COLMAP sparse point cloud of the Pochita figure.",
         label: "COLMAP",
         caption:
           "Features matched across frames give every camera's position and 28,304 sparse 3D points.",
