@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.73c374d0.css",
-    "main.js": "/static/js/main.92ca437c.js",
+    "main.js": "/static/js/main.9ba7dfb7.js",
     "static/media/olly.csplat": "/static/media/olly.c7f9820ca504f0d7f358.csplat",
     "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/rabbithole-search.mp4": "/static/media/rabbithole-search.3ca114856a254c999adf.mp4",
@@ -12,6 +12,7 @@
     "static/media/poster.png": "/static/media/poster.01eb72c7983c255417c9.png",
     "static/media/pochita.csplat": "/static/media/pochita.ccaa95689ed4dd30d30a.csplat",
     "static/media/rabbithole-extendedsearch.mp4": "/static/media/rabbithole-extendedsearch.7c4e5eb02fddbe2c0d42.mp4",
+    "static/media/pochita-walkaround.mp4": "/static/media/pochita-walkaround.0a796459e2202d25d92a.mp4",
     "static/media/rabbithole-autoorganize.mp4": "/static/media/rabbithole-autoorganize.b2076ed4ace2a7aed1e1.mp4",
     "static/media/icp2.gif": "/static/media/icp2.93bf1d33d32047f6cbc1.gif",
     "static/media/title.png": "/static/media/title.76b169b85fc53dcc9a54.png",
@@ -24,13 +25,12 @@
     "static/media/gui2.png": "/static/media/gui2.11dfe8232dd89d1482b0.png",
     "static/media/raftwars_recording.webp": "/static/media/raftwars_recording.aa31f7a5fb865ee05abe.webp",
     "static/media/tennis.jpg": "/static/media/tennis.02a3699438afe124beb1.jpg",
+    "static/media/pochita_points.csplat": "/static/media/pochita_points.12893cdf51bea97064fb.csplat",
     "static/media/barista.png": "/static/media/barista.98be14e0f30ea467d671.png",
     "static/media/barista_dark.png": "/static/media/barista_dark.cad0f36815f23b2a3d42.png",
     "static/media/architecture.png": "/static/media/architecture.57d1105a9a4885f963f6.png",
-    "static/media/pochita_colmap.jpg": "/static/media/pochita_colmap.e09f439bd548f8f13b0d.jpg",
     "static/media/Benjamin_Avalos_Resume.pdf": "/static/media/Benjamin_Avalos_Resume.965140d8e734484370f8.pdf",
     "static/media/rabbithole-preview-end.jpg": "/static/media/rabbithole-preview-end.59f0facb17c6d5ebd1ec.jpg",
-    "static/media/pochita_frame.jpg": "/static/media/pochita_frame.130f88dba5f3ef6be52f.jpg",
     "static/media/siggy.png": "/static/media/siggy.f05f077e031c09b27594.png",
     "static/media/rabbit_hole.png": "/static/media/rabbit_hole.3d10115ca8af0d31f7a9.png",
     "static/media/email.png": "/static/media/email.ac53f9a0f6f8afb24968.png",
@@ -38,10 +38,10 @@
     "static/media/Wordle_Logo.svg.webp": "/static/media/Wordle_Logo.svg.89364c07498b22ffb99c.webp",
     "index.html": "/index.html",
     "main.73c374d0.css.map": "/static/css/main.73c374d0.css.map",
-    "main.92ca437c.js.map": "/static/js/main.92ca437c.js.map"
+    "main.9ba7dfb7.js.map": "/static/js/main.9ba7dfb7.js.map"
   },
   "entrypoints": [
     "static/css/main.73c374d0.css",
-    "static/js/main.92ca437c.js"
+    "static/js/main.9ba7dfb7.js"
   ]
 }
