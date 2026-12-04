@@ -37,7 +37,7 @@ import baristaDark from "../assets/barista_dark.png";
 import killjoyScene from "../assets/killjoy.csplat";
 import pochitaScene from "../assets/pochita.csplat";
 import ollyScene from "../assets/olly.csplat";
-import pochitaFrame from "../assets/pochita_frame.jpg";
+import pochitaVideo from "../assets/pochita-walkaround.mp4";
 import pochitaColmap from "../assets/pochita_colmap.jpg";
 
 // icp.svg is an Inkscape SVG with namespace tags that break CRA's SVGR loader,
@@ -171,8 +171,8 @@ export const PROJECTS = [
 
     pipeline: [
       {
-        src: pochitaFrame,
-        alt: "Frame 21 of the iPhone video of the Pochita figure.",
+        video: pochitaVideo,
+        alt: "Sped-up iPhone walk-around video of the Pochita figure.",
         label: "iPhone video",
         caption: "A 45-second walk-around video, split into 225 frames.",
       },

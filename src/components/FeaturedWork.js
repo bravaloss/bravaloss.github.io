@@ -9,8 +9,8 @@ import rabbitHoleVideo from "../assets/rabbithole-preview.mp4";
 import rabbitHoleEnd from "../assets/rabbithole-preview-end.jpg";
 
 export const FEATURED = [
-  { slug: "gaussian-splatting", eyebrow: "Graphics · 3D vision" },
-  { slug: "rabbit-hole", eyebrow: "HCI · User Research", video: rabbitHoleVideo, still: rabbitHoleEnd, imageAlt: "Animated preview: the Rabbit Hole logo and the app on a laptop, showing a moodboard of searched images and color palettes." },
+    { slug: "rabbit-hole", eyebrow: "HCI · User Research", video: rabbitHoleVideo, still: rabbitHoleEnd, imageAlt: "Animated preview: the Rabbit Hole logo and the app on a laptop, showing a moodboard of searched images and color palettes." },
+    { slug: "gaussian-splatting", eyebrow: "Graphics · 3D vision" },
     
 ];
 
@@ -105,7 +105,7 @@ const FeaturedWork = ({ items = FEATURED }) => {
                                 state={{ backgroundLocation: location }}
                                 className="featured-cta"
                             >
-                                Read
+                                Read More
                             </Link>
                             {project.link && (
                                 <a href={project.link} target="_blank" rel="noopener noreferrer">
