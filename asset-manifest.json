@@ -1,18 +1,18 @@
 {
   "files": {
-    "main.css": "/static/css/main.73c374d0.css",
-    "main.js": "/static/js/main.9ba7dfb7.js",
+    "main.css": "/static/css/main.b08bc7c4.css",
+    "main.js": "/static/js/main.e507c380.js",
     "static/media/olly.csplat": "/static/media/olly.c7f9820ca504f0d7f358.csplat",
-    "static/media/colmap_demo2.gif": "/static/media/colmap_demo2.fe93d48d087b07161f1a.gif",
     "static/media/rabbithole-search.mp4": "/static/media/rabbithole-search.3ca114856a254c999adf.mp4",
     "static/media/rabbithole-autosearch.mp4": "/static/media/rabbithole-autosearch.36c30acb06177ab6bad2.mp4",
-    "static/media/colmap_demo.gif": "/static/media/colmap_demo.149654b8b21fa20bfdd5.gif",
     "static/media/killjoy.csplat": "/static/media/killjoy.ed8743e240baf25007d4.csplat",
     "static/media/rabbithole-colorpalette.mp4": "/static/media/rabbithole-colorpalette.21fdc7e1876ea44c29c3.mp4",
     "static/media/poster.png": "/static/media/poster.01eb72c7983c255417c9.png",
     "static/media/pochita.csplat": "/static/media/pochita.ccaa95689ed4dd30d30a.csplat",
+    "static/media/colmap_demo2.mp4": "/static/media/colmap_demo2.6303ec0b385f468b366b.mp4",
     "static/media/rabbithole-extendedsearch.mp4": "/static/media/rabbithole-extendedsearch.7c4e5eb02fddbe2c0d42.mp4",
     "static/media/pochita-walkaround.mp4": "/static/media/pochita-walkaround.0a796459e2202d25d92a.mp4",
+    "static/media/colmap_demo.mp4": "/static/media/colmap_demo.326d667ee76ac390d4ac.mp4",
     "static/media/rabbithole-autoorganize.mp4": "/static/media/rabbithole-autoorganize.b2076ed4ace2a7aed1e1.mp4",
     "static/media/icp2.gif": "/static/media/icp2.93bf1d33d32047f6cbc1.gif",
     "static/media/title.png": "/static/media/title.76b169b85fc53dcc9a54.png",
@@ -37,11 +37,11 @@
     "static/media/github.png": "/static/media/github.fcf4e69175f8776e898a.png",
     "static/media/Wordle_Logo.svg.webp": "/static/media/Wordle_Logo.svg.89364c07498b22ffb99c.webp",
     "index.html": "/index.html",
-    "main.73c374d0.css.map": "/static/css/main.73c374d0.css.map",
-    "main.9ba7dfb7.js.map": "/static/js/main.9ba7dfb7.js.map"
+    "main.b08bc7c4.css.map": "/static/css/main.b08bc7c4.css.map",
+    "main.e507c380.js.map": "/static/js/main.e507c380.js.map"
   },
   "entrypoints": [
-    "static/css/main.73c374d0.css",
-    "static/js/main.9ba7dfb7.js"
+    "static/css/main.b08bc7c4.css",
+    "static/js/main.e507c380.js"
   ]
 }
